@@ -1,0 +1,62 @@
+# V3.1 acceptance ledger
+
+2026-12-25 · [多模态感知与操作理解路线](aerial-progress.md)已恢复，首轮为 [J01 双端数据与实时基线](aerial-claude.md)。此页保留 M 系列原工程验收。
+
+Hardware checkpoint: 2026-11-16, Asia/Shanghai. This ledger applies to the new
+jetson-inference fork. Old M/J/F milestones in the two legacy repositories have
+different definitions and are not carried over as completed stages.
+
+| Stage | Current evidence state | Actual result / remaining gate |
+|---|---|---|
+| M0 environment and audit | board_verified | Locked upstream/gitlinks, real hardware and dependencies collected; Humble vision_msgs 4.1.1 installed without SDK upgrades |
+| M1-A unmodified upstream | board_verified (build/camera); blocked (inference) | Build succeeds after missing dev dependency installation; original TensorRT 10 loader crashes; raw failure retained |
+| M1-B compatibility repair | board_verified, short runs only | Fixed image, 60s USB inference, restart, negative tensor-name test, two real GPU probes pass |
+| M1 longer repaired baseline | board_verified | 1800.6016s process lifetime, 53,898 inference/output calls, normal shutdown; M1-A failure remains a failure |
+| M2 capture/task framework | board_verified (baseline gates complete) | Windows 9/9; Jetson sanitizer 11/11. R3 capture 100 cycles/30min, R8 direct-input 60s, R10 shared task API, real GPU timeout/cancel/stop/shutdown, model failure and joint USB recovery all verified. Component source versions remain separate; no final-stack endurance claim |
+| M3 model and kernel preparation | board_verified | Matched unchanged UVC build, 155 import CRCs and actual stock rollback pass. 200-image FP16 AP drop 0.047 percentage point, fixed-box match 99.5%; 24 CPU letterbox cases byte-exact; 60s YOLO video, YOLO/SSD seven-case task retests, Windows10/10 and Jetson sanitizer12/12 pass; source and original failures archived |
+| M4 UVC extension | board_verified | GPL frame/stream patch, 172 import CRCs, stock/disabled/enabled normal/slow/start-stop matrices, raw traces and parser; real unplug 7.3799s recovery, 1,803 consumed records correlated; actual stock rollback after all phases. Observational overhead only; no driver bug-fix or precise overhead-bound claim |
+| M5 CUDA and async optimization | board_verified (numerical/functional and duration/repetition performance); resource comparison pending | 48 preprocess cases and 200-image model gates; real GPU timeline and seven lifecycle cases pass. Five offline configurations ×3×300s, 646,305 completions; raw rows/percentiles verified. Runtime P1; P2 offline. CPU/GPU utilization, per-process RSS and readable-power comparison remain; missing telemetry is explicit |
+| M6 ROS2 | board_verified (functional); formal performance pending | Three native Humble packages; actual topics, paired source image, diagnostics, service and Action success/failure/GPU cancel/deadline; slow subscriber and private bag/replay pass. Windows 11/11, target sanitizer13/13. Four 20s exploratory publication comparisons retained; ≥5-minute formal gates remain |
+| M7 VLM/Agent | board_verified (partial tool chain); Agent acceptance incomplete | R2 native 15/15 and three ROS packages; real snapshot/same-frame detect/VQA/detector restoration and physical shutdown. Original OOM and planner failures retained; model still chooses incorrect/repeated tools. Fixed 22 tasks, three complete traces, model-task cancel/deadline/competition and formal resource/interference gates remain |
+| M8 system delivery | planned | Live Web/RTSP, bounded logs, deployment and failure recovery; 30min/2h/12h endurance |
+
+The static showcase is documentation, not the M8 live device console. Existing
+ROS installation is not project integration. The regression probe uses real GPU
+execution but is not a model-accuracy or optimization benchmark.
+
+## Verified checkpoint
+
+- Code repair: `afee2497c7fef43eb8b86f1ad845fbe76a8c5dfe`.
+- Evidence: [manifest](https://github.com/21Liujj/jetson-inference/blob/b0a7aaf689f49eaaae157bb496c076a7555c9a44/projects/edgevision/evidence/2026-11-15/manifest.json),
+  [complete text logs](https://github.com/21Liujj/jetson-inference/blob/b0a7aaf689f49eaaae157bb496c076a7555c9a44/projects/edgevision/evidence/2026-11-15/raw-text-evidence.zip).
+- Commands, results and restrictions: [baseline.md](baseline.md).
+- Existing work preserved: [repo-audit.md](repo-audit.md).
+- M2 core implementation and limits: [m2-core.md](m2-core.md).
+- M2 real capture and original failure/retest: [m2-capture.md](m2-capture.md).
+- Shared execution lifecycle and M2 acceptance: [m2-executor.md](m2-executor.md).
+- Matched-source UVC build and actual stock rollback: [m3-kernel.md](m3-kernel.md).
+- YOLO model and fixed-input accuracy baseline: [m3-model.md](m3-model.md).
+- UVC extension and real frame correlation: [m4-uvc-trace.md](m4-uvc-trace.md).
+- CUDA numerical regression, memory paths and real timeline: [m5-gpu-pipeline.md](m5-gpu-pipeline.md).
+- Five-configuration, three-repeat, five-minute GPU comparison: [formal evidence](https://github.com/21Liujj/jetson-inference/blob/b0a7aaf689f49eaaae157bb496c076a7555c9a44/projects/edgevision/evidence/2026-11-16-gpu-formal/manifest.json).
+- ROS2 common control, real data and original runtime-loader failure: [m6-ros2.md](m6-ros2.md).
+- Local model/shared tools, actual partial runtime and remaining Agent gates: [m7-agent.md](m7-agent.md).
+- Serial upstream GPU input adapter: [m2-inference.md](m2-inference.md).
+- Runtime recovery/health and R3 capture endurance: [m2-runtime.md](m2-runtime.md).
+- 30-minute repaired baseline: [summary and raw evidence](https://github.com/21Liujj/jetson-inference/blob/b0a7aaf689f49eaaae157bb496c076a7555c9a44/projects/edgevision/evidence/2026-11-15-30min/summary.json).
+- Failure/root-cause record: [debugging_journal.md](debugging_journal.md).
+
+## M 系列待补验收 · 与 J 系列业务并行
+
+1. Preserve the verified M5 duration and repetition comparison. Add the missing
+   M5 resource data and formal M6 windows (at least 5 min, 3 key repetitions).
+2. Integrate the independently tested local Qwen3-VL runtime with bounded shared
+   tools, constrained model planning, reports and the fixed 22 tasks documented in M7.
+3. Deliver the live console/RTSP, recovery and all final-stack endurance windows.
+
+Historical handoff from 2026-11-16. The M2 gates above have since been recorded.
+Continue from the dated [current handoff](learning_checkpoint.md), preserving the
+remaining M5–M8 requirements.
+
+First interview checkpoint is the real TensorRT 10 loader failure and repair.
+It does not assert that the learner has already mastered the remaining stages.

@@ -1,0 +1,5 @@
+# J01 RTX 5070 reference (WSL Ubuntu-24.04). Python 3.10-3.12.
+# onnxruntime-gpu extras pull the matching CUDA 12 / cuDNN 9 runtime wheels.
+onnxruntime-gpu[cuda,cudnn]==1.22.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84

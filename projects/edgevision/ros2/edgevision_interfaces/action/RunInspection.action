@@ -1,0 +1,20 @@
+# Operations: detect, snapshot, describe, plan, resume_detector.
+# All use the same ControlRouter and bounded physical executor.
+string<=64 request_id
+uint64 generation
+string<=32 operation
+uint32 timeout_ms
+string<=64 snapshot_id
+string<=1600 prompt
+uint32 freshness_ms 500
+---
+bool success
+uint64 task_id
+string<=32 state
+string<=128 error_code
+string<=16384 result_json
+---
+uint64 task_id
+uint64 generation
+string<=32 state
+bool execution_pending

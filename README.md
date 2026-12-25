@@ -1,5 +1,11 @@
 # EdgeVisionRT — Jetson Orin Nano 端侧三级级联感知系统
 
+## 当前开发 · 机器人端侧视觉感知
+
+J01–J05 的源码、测试和优化实验入口在 [projects/edgevision](projects/edgevision/README.md)。换电脑请先看 [新窗口接管](projects/edgevision/docs/prompts/HANDOFF.md)，周末任务是 [J02 相机标定与 J06-C0/C1 串口](projects/edgevision/docs/prompts/Weekend_2026-12-26_27_J02-calibration-and-F407.md)。
+
+以下记录仓库根目录原有的三级级联工程。
+
 > 单 Jetson Orin Nano Super 8GB + 单 USB 摄像头，完成 **4ms 常驻检测 → 开放词汇补检 → VLM 语义确认** 的三级级联。
 > 融合三个边缘 AI 项目为单一仓库，COCO val2017 全量实测，Docker 单容器交付。
 >

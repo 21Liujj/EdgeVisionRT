@@ -39,7 +39,17 @@
 </section>
 <section class="wrap block" id="deploy">
 <div class="eyebrow">01 <b>/</b> INFERENCE</div>
-<h2>量化后，模型更快了吗？</h2>
+<h2>公开精度基准与同板速度对照</h2>
+<div class="grid"><article><div class="between"><h3>COCO val2017 · 全量</h3><span class="flag">5,000 张</span></div>
+<div class="value">37.33<small>% AP</small></div>
+<p>Jetson FP16 的 YOLOv8n 640 检测精度与官方公布的 37.3% 在一位小数上相同。小目标 AP 为 18.72%，杯子为 34.70%，瓶子为 30.58%。</p>
+<div class="between"><a href="https://docs.ultralytics.com/models/yolov8">官方基准 ↗</a><a data-doc="j01-coco-full">复现记录 ↗</a></div></article>
+<article><div class="between"><h3>CUDA Graph · 单流吞吐</h3><span class="flag sim">固定输入</span></div>
+<div class="value">+12.67<small>%</small></div>
+<p>同一 FP16 引擎，普通提交 250.34 请求/秒，图重放 282.07 请求/秒。含拷贝的推理延迟 P95 从 4.490 降至 4.045 ms。</p>
+<p class="note">每组 3 轮，固定图输出一致。未计相机与后处理，图重放路径的全量精度仍待复核。</p></article></div>
+<div class="spacer"></div>
+<div class="eyebrow">01B <b>/</b> QUANTIZATION</div><h2>量化后，模型更快了吗？</h2>
 <p class="lead">保留 FP16。首版 INT8 混合精度引擎缩小了 33.1%，但 GPU 计算慢了 2.5%，检测 AP 下降 2.59 个百分点。</p>
 <div class="grid">
 <article><h3>同板性能与精度</h3><div class="legend"><span>FP16</span><span>INT8 混合</span></div><div id="compare"></div>
@@ -62,7 +72,7 @@
 <p class="note">每组 130 条。按时答对指在 300 ms 内返回正确等级，时限是事后敏感性分析的示例，仅计桥接层耗时。</p></article>
 <article><h3>5 张终帧的杯瓶检出结果改变</h3><p>FP16 与混合精度在 77 张终帧中，有 4 张对杯子、1 张对瓶子的检出状态不同。没有逐框真值，不能把分歧当成误检率。</p>
 <p>评分模型 Qwen3-VL-2B 直接看图片和指令。检测框还没接入评分流程，两组结果按样本编号关联，无法据此判断量化对任务成功率的影响。</p>
-<div class="between"><a data-doc="j13-linked">同视频核对 ↗</a><a data-doc="j13-droid28">评分实验 ↗</a></div></article></div>
+<div class="between"><a data-doc="j13-linked">同视频核对 ↗</a><a data-doc="robot-video-benchmark">逐帧评测方案 ↗</a></div></article></div>
 </section>
 <section id="device" class="wrap block">
 <div class="eyebrow">03 <b>/</b> DUAL DISPLAY</div><h2>一份检测结果，两个显示端</h2>

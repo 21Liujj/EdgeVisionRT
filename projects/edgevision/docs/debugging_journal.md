@@ -730,3 +730,12 @@ Jetson 的 USB 口 1-2.3 出现 1a86:7523。系统内核启用了 USB_SERIAL，�
 17:35 Jetson 的 1-2.1 出现 USB 错误 -71，多次枚举失败，/dev/video0 消失，CH340 仍在线。17:40 人工重新插回摄像头后恢复 4a54:5232 和两路视频节点。YUYV 640×360、30 fps 预热 20 帧和 100 帧后取图均极暗。驱动层恢复与画面内容可用需要分别核验。保留本轮 desk02、desk03 和日志。没有证据说明串口或供电是掉线原因。
 
 用户移开遮挡后 desk05 显示纸箱、蓝瓶和天花板，无法确认桌面映射。原机位标定只用于匹配的历史素材，重新使用前需要独立检查点验证。
+
+<a id="ev-j01-005"></a>
+## EV-J01-005 · 2026-12-27 · YOLOv8n 逐通道量化先后在 ONNX 校验和 TensorRT 导入失败
+
+Jetson Orin Nano 8GB，ONNX 1.17.0、ORT 1.23.2、TensorRT 10.3、CUDA 12.6。使用 M3 的 opset 12 原图，对 Conv 执行 `quantize_static`，选择 QDQ、逐通道权重和默认偏置量化。预期导出后可通过 `onnx.checker.check_model` 并构建引擎，实际偏置的 `DequantizeLinear` 带有该版本不支持的 `axis` 属性。用 `onnx.version_converter.convert_version` 转为 opset 13 后通过校验，随后 TensorRT 10.3 在导入 INT32 偏置的反量化节点时失败。这两道检查覆盖不同的兼容条件。
+
+[修订脚本](../tools/j01_ptq.py)保存转换后的 FP32 对照，并在 ORT 的 `extra_options` 设置 `QuantizeBias=False`，保留浮点偏置。复测 168 张图的两个 FP32 版本输出哈希逐张相同。最终 QDQ 图有 64 个 Conv、123 个 QuantizeLinear 和 187 个 DequantizeLinear，成功构建混合精度引擎。此调整绕过了当前导入限制，未验证 INT32 偏置路径。候选在耗时和 AP 上均未优于现有 FP16，继续使用原引擎。
+
+[复跑命令与决策](j01-ptq.md) · [分组、模型及引擎哈希](../evidence/2026-12-27/ptq/metrics.json)。归档汇总不含首两次失败的原始 stderr。复盘时应能解释为何 ONNX 校验通过仍需在目标 TensorRT 版本构建并做同输入对照。

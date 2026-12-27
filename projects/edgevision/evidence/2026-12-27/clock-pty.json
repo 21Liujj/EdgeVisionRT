@@ -1,0 +1,74 @@
+[
+  {
+    "test": "1-probe",
+    "log_sha256": "72f25a74e8856857ff891bb3691dc5179681e0a06317ff0873caf67efd6964cc",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      1008627,
+      2017345
+    ],
+    "third_reply_since_first_us": 2022835
+  },
+  {
+    "test": "1-start-200",
+    "log_sha256": "e87a49102b0924f95fbdf4515277d27f7ad816fa27a8b80cf705974426456d1c",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      206057,
+      412358
+    ],
+    "third_reply_since_first_us": 417799
+  },
+  {
+    "test": "2-probe",
+    "log_sha256": "a4a5dade5f91d68f6dacb294926dfa389a80f5b635c3e64d8f301c911cfaa456",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      1008674,
+      2017414
+    ],
+    "third_reply_since_first_us": 2022855
+  },
+  {
+    "test": "2-start-200",
+    "log_sha256": "c1dc7df969a9d84b6f94ffd3d58f3cdedc385d16f932e6b10cd11f672724a2b4",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      206038,
+      412093
+    ],
+    "third_reply_since_first_us": 417502
+  },
+  {
+    "test": "3-probe",
+    "log_sha256": "ceda658a83359a084faa4990611cc518f609c135b87c0018428d85644639ff39",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      1008872,
+      2017784
+    ],
+    "third_reply_since_first_us": 2023281
+  },
+  {
+    "test": "3-start-200",
+    "log_sha256": "416f7ea09ba88d564b633693e75170da26319c9394e94079fb04b5c893e2e0c5",
+    "accepted": 5,
+    "timeouts": 0,
+    "tx_since_first_us": [
+      0,
+      206033,
+      412114
+    ],
+    "third_reply_since_first_us": 417558
+  }
+]

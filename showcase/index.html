@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeVisionRT · 机器人端侧感知实验室</title>
+<meta name="description" content="Jetson Orin Nano 和 STM32F407 的公开实验记录。对照 FP16、INT8 的精度与延迟，核验机器人任务进度和设备反馈。">
+<meta name="theme-color" content="#0b1014">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script src="./data.js" defer></script>
+<script src="./main.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#overview"><img src="./mark.svg" alt="">EdgeVision<span>RT</span></a>
+<nav aria-label="章节"><a href="#overview" class="active">总览</a><a href="#deploy">部署对照</a><a href="#task">任务评测</a><a href="#device">设备时序</a><a href="#stages">进度</a></nav>
+<a class="git" href="https://github.com/21Liujj/EdgeVisionRT" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+</div></header>
+<main>
+<section id="overview"><div class="wrap hero">
+<div class="intro">
+<div class="tag"><i></i> JETSON ORIN NANO 8GB <b>+</b> STM32F407</div>
+<h1>机器人端侧感知<br><em>部署实验室</em></h1>
+<p>把同一段机器人操作交给两种精度的模型。看一只杯子的检测分数如何变化，再追踪任务判断和设备反馈。</p>
+<div class="actions"><a class="primary" href="#deploy">查看实测对照 <span>↓</span></a><a data-doc="milestone-2026-12-27">阶段报告 ↗</a></div>
+</div>
+<div class="viewer">
+<div class="viewhead"><span class="mono"><i></i> DROID <span id="frameid"></span></span><div class="switch" id="engines" aria-label="切换检测精度"><button aria-pressed="true">FP16</button><button aria-pressed="false">INT8 混合</button></div></div>
+<div class="frame"><img id="image" src="./media/2196-last.jpg" alt="机器人操作终帧"><div id="bbox"><strong id="label"></strong></div><span id="badge"></span></div>
+<div class="caption"><div><strong id="caseName"></strong><span id="caseNote"></span></div><div class="arrows"><button aria-label="上一例" id="prev">←</button><small id="page"></small><button aria-label="下一例" id="next">→</button></div></div>
+</div></div>
+<div class="wrap metrics">
+<div><span>轻量检测 · 稳态</span><b>30 <small>FPS</small></b><p>USB 单路短测 · 80 秒</p></div>
+<div><span>FP16 · GPU 计算</span><b>3.982 <small>ms</small></b><p>固定输入 · 三轮 P50 中位数</p></div>
+<div><span>机器人任务</span><b>130 <small>条</small></b><p>28 个源组 · 77 个视频</p></div>
+<div><span>实板对时配对</span><b>238 <small>/ 239</small></b><p>串口测试 · 1 次运行中复位</p></div>
+</div>
+</section>
+<section class="wrap block" id="deploy">
+<div class="eyebrow">01 <b>/</b> INFERENCE</div>
+<h2>量化后，模型更快了吗？</h2>
+<p class="lead">保留 FP16。首版 INT8 混合精度引擎缩小了 33.1%，但 GPU 计算慢了 2.5%，检测 AP 下降 2.59 个百分点。</p>
+<div class="grid">
+<article><h3>同板性能与精度</h3><div class="legend"><span>FP16</span><span>INT8 混合</span></div><div id="compare"></div>
+<p class="note">COCO 固定子集划出 32 张用于校准，168 张用于独立计分。性能使用单个固定输入，不含相机、排队与后处理。</p></article>
+<article><div class="between"><h3>引擎层耗时</h3><div class="switch" id="profile"><button aria-pressed="true">FP16</button><button aria-pressed="false">INT8 混合</button></div></div>
+<div class="between note"><span id="layercount"></span><span>三轮均值的中位数 · ms</span></div>
+<div id="layers"></div>
+<div class="between"><button class="text" id="inspect">查全部引擎层 ↗</button><a data-doc="j01-ptq">量化实验报告 ↗</a></div></article>
+</div>
+</section>
+<section id="task" class="wrap block">
+<div class="eyebrow">02 <b>/</b> TASK REVIEW</div><h2>检测到杯子，任务就完成了吗？</h2>
+<p class="lead">同一个视频可以对应不同指令。选一条任务，核对终帧检测、六帧证据和参考评分。5 分代表完全完成。</p>
+<div class="samples" id="examples"></div>
+<article class="review"><div><img id="strip" src="./media/2196-six.jpg" alt="按时间从左到右、从上到下排列的六帧输入"></div>
+<div class="detail"><div class="mono" id="sample"></div><h3 id="instruction"></h3><div id="scores"></div><p id="explain"></p></div></article>
+<div class="grid"><article><h3>同一批任务，三种输入</h3>
+<table><thead><tr><th>条件</th><th>已答</th><th>按时答对</th><th>完成召回</th></tr></thead>
+<tbody><tr><td>终帧</td><td>95</td><td>14</td><td>1 / 21</td></tr><tr><td>六帧</td><td>107</td><td>17</td><td>0 / 21</td></tr><tr><td>六帧加提示</td><td>111</td><td>0</td><td>1 / 21</td></tr></tbody></table>
+<p class="note">每组 130 条。按时答对指在 300 ms 内返回正确等级，时限是事后敏感性分析的示例，仅计桥接层耗时。</p></article>
+<article><h3>5 张终帧的杯瓶检出结果改变</h3><p>FP16 与混合精度在 77 张终帧中，有 4 张对杯子、1 张对瓶子的检出状态不同。没有逐框真值，不能把分歧当成误检率。</p>
+<p>评分模型 Qwen3-VL-2B 直接看图片和指令。检测框还没接入评分流程，两组结果按样本编号关联，无法据此判断量化对任务成功率的影响。</p>
+<div class="between"><a data-doc="j13-linked">同视频核对 ↗</a><a data-doc="j13-droid28">评分实验 ↗</a></div></article></div>
+</section>
+<section id="device" class="wrap block">
+<div class="eyebrow">03 <b>/</b> DUAL DISPLAY</div><h2>一份检测结果，两个显示端</h2>
+<p class="lead">切换精度或样例，观察网页与屏幕如何处理同一帧。网页保留阈值以下的虚线候选，屏幕模拟器收到无框消息后清除上一次结果。</p>
+<article class="grid screenpair"><div><div class="between"><h3 id="lcdtitle">网页 · 终帧</h3><div class="switch" id="pairModes"><button aria-pressed="true">FP16</button><button aria-pressed="false">INT8 混合</button></div></div>
+<div class="frame"><img id="pairImg" alt="同步预览源图"><div id="mirror"><strong></strong></div></div>
+<div class="between"><button class="text" id="swap">切换样例 →</button><span class="note" id="frameCode"></span></div></div>
+<div><div class="between"><h3>F407 LCD · 离线预览</h3><span class="flag sim">未接实屏</span></div>
+<canvas width="640" height="480" id="lcd" aria-label="串口仅传矩形和类别，不传原图"></canvas>
+<div class="between"><span class="note">DP v1 · 30 字节</span><a data-doc="j07-dual-display">双屏设计 ↗</a></div></div>
+</article>
+<div class="spacer"></div>
+<div class="eyebrow">04 <b>/</b> HARDWARE</div><h2>重启后，要等多久才能用新数据？</h2>
+<div class="grid"><article><div class="between"><h3>STM32F407 串口</h3><span class="flag">实板</span></div>
+<div class="value">2,095 <small>ms</small></div><p>从收到新 HELLO 到首次观察到时间估计。握手只用了 8 ms，前三次对时请求的发出时刻相隔 2,006.779 ms。</p>
+<p class="note">运行中复位仅一次，未计按键到 HELLO。23,611 条 IMU 数据均未通过当前有效性检查。</p><a data-doc="j06-hardware">查看串口记录 ↗</a></article>
+<article><div class="between"><h3>缩短前两个对时间隔</h3><span class="flag sim">虚拟串口</span></div>
+<div class="value">−79.36<small>%</small></div><div id="clockbars"></div>
+<p class="note">Jetson Linux PTY，每组 3 次。从首次请求到第三个有效回复，取中位数。与左侧实板计时起止点不同，实板收益待测。</p><a data-doc="j06-clock-start">查看主机补丁与复测 ↗</a></article></div>
+</section>
+<section class="wrap block" id="stages"><div class="eyebrow">05 <b>/</b> ROADMAP</div><h2>阶段进度与验证边界</h2>
+<p class="lead">按阶段查看已有证据和下一项验收。离线回放、虚拟总线和实物测试分别记录。</p>
+<div id="stageList"></div><div class="actions"><a class="primary" data-doc="aerial-progress">查看完整台账 ↗</a><a href="https://github.com/21Liujj/EdgeVisionRT/tree/main/projects/edgevision/evidence/2026-12-27">数据与复算脚本 ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>EdgeVisionRT <span> / 2026.12.27</span></strong><p>机器人片段来自 <a href="https://huggingface.co/datasets/teetone/RoboReward/tree/469b9af76e8539e8d2ac553b081307738fd92ca5">teetone / RoboReward</a> 的 <a href="https://droid-dataset.github.io/">DROID</a> 验证子集，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 选帧、缩放、填边、拼接并叠加模型预测。指令已译为中文。所有演示均为离线记录。</p></div></footer>
+<dialog id="dialog"><div class="between"><h3 id="dlgtitle">引擎层</h3><button id="close" aria-label="关闭">×</button></div>
+<input id="search" aria-label="搜索引擎层" placeholder="搜索层名称，如 Softmax"><div id="results"></div></dialog>
+</body></html>

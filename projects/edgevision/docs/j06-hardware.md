@@ -20,6 +20,12 @@
 | IMU | 两代分别 12,506 与 11,105 条，各自从序号 0 开始，代内无序号缺口，无跨会话归属错误。已知偏差策略下 23,611 条的 valid 均为 false，3 条出现饱和。未验收姿态融合。 |
 | 未覆盖 | USB 物理拔插、MCU 记录 LED 切换及收到视觉回执的同钟耗时、CAN/RS-485 实总线、长稳。 |
 
+## 2026-12-27 · 主机启动对时补丁的独立 PTY 复测
+
+Jetson 上用同一 Linux 探针交错运行 AB、BA、AB，每组 3 次。每次接受 5 个 TIME 对，均无超时。末代首个 `t1` 到第三个 `t4` 的组内中位数从默认间隔的 2,022.855 ms 降至缩短前两个间隔后的 417.558 ms。见[逐轮数据与构建哈希](j06-clock-start.md)和[汇总](../evidence/2026-12-27/clock-pty.json)。
+
+这次 PTY 没有物理复位 F407。上表实板运行中复位从新 HELLO 到首次观察到时钟关联为 2,095 ms，仅测到 1 次。两项计时起止点不同，补丁的实板收益尚待验证。
+
 ## 独立复算
 
 Jetson 上的运行目录在 `~/edgevision-evidence/perception/J06/J06-hw-20261227-R9zDLT`。保留失败的 `board01.jsonl` 以及正式的 `board02.jsonl`、`audit02/report.json`、`verify-v2/board-audit/report.json`。以下命令在感知项目目录或本次 `verify-v2` 目录执行，只读日志，不打开串口。

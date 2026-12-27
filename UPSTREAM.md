@@ -2,6 +2,8 @@
 
 ## 2026-12-27 · 公开机器人评测、工位总线与离线交付
 
+- [交互展示](showcase/)在 GitHub Pages 公开 3 个任务的匿名终帧与六帧拼图。图像来自 [teetone/RoboReward 固定版本](https://huggingface.co/datasets/teetone/RoboReward/tree/469b9af76e8539e8d2ac553b081307738fd92ca5) 的 [DROID](https://droid-dataset.github.io/) 子集，沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，验证行号 2196、2396、2494。已抽帧、缩放、填边和拼图，网页动态叠加预测，任务文本译为中文。其余图片、个人相机内容、模型和原始日志仍留在本地。新增 [PTQ 实验](projects/edgevision/docs/j01-ptq.md) 复用 M3 冻结模型和解析器。实验、[DP v1 离线协议](projects/edgevision/docs/j07-dual-display.md)与前端为本项目 AI 辅助实现。
+
 - [实验摘录](projects/edgevision/evidence/2026-12-27/README.md)保留 teetone/RoboReward 的 CC BY 4.0 参考分数及行号，附本项目预测、相对时间和复算程序。新写逐张量误差工具、测试与[部署对照设计](projects/edgevision/docs/edge-deployment.md)，AI 辅助实现。J06 [可选主机补丁](projects/edgevision/docs/j06-clock-start.md)基于个人 J12 source-v2 探针，文中记录修改前后文件摘要，未纳入外部源码树或修改板上固件。
 
 - [DROID 扩展实验](projects/edgevision/docs/j13-droid28.md) 沿用上述公开验证集和原生桥，新增同进程串行推理、源轨迹分组对照、输入与时间戳核验及本机审阅工具，AI 辅助实现。公开数据、模型和派生图片未纳入源码。

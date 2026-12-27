@@ -1,6 +1,6 @@
 # EdgeVisionRT · 基于 Jetson Orin Nano 的机器人多模态视觉感知与操作理解系统
 
-**2026-12-25 · perception-v2 · J01 READY**
+**2026-12-27 · perception-v2 · J13 公开数据实验与 J06 设备联调**
 
 EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 
@@ -9,9 +9,9 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 <a id="mission"></a>
 ## 用一条指令贯穿全项目
 
-> 把带蓝色标签的杯子从左边移到红色区域。现在完成了吗？
+> 把蓝杯放到银色碗里。机器人完成了多少？
 
-室内工作台上放两只同类杯子。操作员完成移动，Jetson 作为服务机器人的视觉子系统，向上层任务程序报告目标 ID、位置、手物事件、最后状态和证据帧。移动了另一只、目标只经过区域、手还挡住杯底、无法确认身份时，结果应能区分。早期的指示、停留、确认与取消保留作对照。首版没有机械臂执行环节。
+以[公开数据实验](j13-public.md)串联 J13、J05、J10、J11 与 J14。光轮智能的数据用于双视角和动作状态对齐，RoboReward 中的机器人视频用于任务进度评估。操作员移杯到红区的旧案例保留作规则回归。无需用户实拍机器人场景。USB 相机用于 Jetson 采集、内核、传输和恢复调试，IMX415 在 RK3588 工程单列同类验证。仿真示范、真机录像、重标或截短样例、实时链路均分组报告。
 
 <a id="questions"></a>
 ## 三个核心问题
@@ -27,7 +27,7 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 
 - **先取得可复用输入。** J01 用 RTX 5070 12GB / 64GB 主机做 CPU 参考与真实 GPU 执行，Jetson 运行同图 TensorRT 和 USB 全窗。留存可在板端独立复算的证据。周末无需 5070，优先做 J02 标定和 J06-C0/C1 串口。二者独立计分。
 - **先交付可解释结果，再测模型收益。** J03 与 J04 可并行，J05 合并，J07 输出。J08 在姿态基线后开展。J10 可先核验 M7 资产及单模型数据，在线协同依赖 J09 资源测量。J11 复核最终状态并制作训练和回归样本。
-- **P0 必交，P1 扩展，P2 另立项。** J14 验收所有 P0，J12/J13 可用公开数据并行验证，J15 不阻塞交付。当前新增硬件预算 0 元。使用单目 USB、Jetson、5070 与已有 F407，不要求新相机、轮子、机械臂或仿真平台。
+- **P0 必交，P1 扩展，P2 另立项。** J13 提前作为 P0 输入。物理 CAN 计划外接 USB-CAN，设备未到时可复跑软件台架。J12 可用公开 RGB-D 并行验证，J15 独立立项。
 - 时间分配建议为视觉与空间几何 30%、TensorRT / CUDA 与推理系统 25%、多模态模型 20%、操作理解与数据闭环 15%、F407 / ROS 2 与联调 10%。按实际失败调整。
 
 <a id="route"></a>
@@ -47,7 +47,7 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 | [J10](aerial-vlm.md) | P0 | Qwen3-VL-2B-Instruct 部署与模型优化 | 复用 M7，实测原版与至少一项模型级变体，取证精度、首 token、资源和对实时流的影响 |
 | [J11](aerial-task.md) | P0 | 任务理解与数据闭环 · 语言定位、完成判断、动作切片、质检 | J05/J07/J10。分辨错拿、未完成与不可判，导出片段、人工复核和留出集回归 |
 | [J12](aerial-robotics.md) | P1 | 单目相对深度、公开 RGB-D、点云、6DoF | J02+J04。先做单目和公开数据回放。分栏报告深度来源、配准和位姿真值 |
-| [J13](aerial-manipulation.md) | P1 | 机器人操作数据与示教验证 · DROID、RoboReward、LeRobot | 用 J11 输出约定评测公开机器人视频，分开统计域差异、任务评分和失败 |
+| [J13](j13-public.md) | P0 | 主实验数据 · 光轮智能、RoboReward、DROID、LeRobot | 记录版本、许可、源轨迹和时间轴。盲评任务进度，独立核对指令与截断对照 |
 | [J14](aerial-metrics.md#delivery) | P0 | 交付与长稳 · 回归、功耗、故障恢复、SDK | 冻结 P0 路径，独立复算，分轮完成 30 分钟、2 小时、12 小时及故障演示 |
 | [J15](aerial-manipulation.md) | P2 | 真实机器人操作 · 机械臂、视觉引导、VLA | 后续有平台和标定条件再立项。实物执行和干预单独验收 |
 

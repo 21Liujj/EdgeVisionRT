@@ -8,6 +8,7 @@ option(EDGEVISION_ENABLE_UPSTREAM_INFERENCE "Link the repaired upstream DetectNe
 option(EDGEVISION_BUILD_GPU_ACCEPTANCE "Build explicit GPU delay-injection acceptance tools" OFF)
 option(EDGEVISION_ENABLE_CUDA_PIPELINE "Build the numerically checked CUDA preprocessing/pipeline" OFF)
 option(EDGEVISION_ENABLE_AGENT_BACKEND "Build bounded snapshots and the owned local VLM process adapter" OFF)
+option(EDGEVISION_INSTALL_PERCEPTION_SDK "Install the standalone C++ perception result SDK" OFF)
 set(EDGEVISION_UPSTREAM_PREFIX "" CACHE PATH "Own upstream build's aarch64 directory (include/ and lib/)")
 
 add_library(edgevision_core src/frame/frame.cc src/frame/preview_cache.cc src/frame/snapshot_store.cc src/task_manager.cc src/control_router.cc src/health_monitor.cc)
@@ -102,14 +103,41 @@ if(EDGEVISION_BUILD_GPU_ACCEPTANCE)
   target_link_libraries(edgevision_executor_recovery_probe PRIVATE edgevision_inference edgevision_gpu_acceptance_delay)
   set_target_properties(edgevision_executor_recovery_probe PROPERTIES CUDA_RUNTIME_LIBRARY Shared)
 endif()
-find_package(nlohmann_json QUIET)
+if(EDGEVISION_INSTALL_PERCEPTION_SDK)
+  find_package(nlohmann_json CONFIG REQUIRED)
+else()
+  find_package(nlohmann_json QUIET)
+endif()
 if(nlohmann_json_FOUND)
   add_library(edgevision_perception_result src/perception/perception_result.cc)
-  target_include_directories(edgevision_perception_result PUBLIC include)
+  target_include_directories(edgevision_perception_result PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>")
   target_compile_features(edgevision_perception_result PUBLIC cxx_std_17)
   target_link_libraries(edgevision_perception_result PRIVATE nlohmann_json::nlohmann_json)
   add_executable(edgevision_perception_consumer tools/perception_consumer.cpp)
   target_link_libraries(edgevision_perception_consumer PRIVATE edgevision_perception_result)
+
+  if(EDGEVISION_INSTALL_PERCEPTION_SDK)
+    include(GNUInstallDirs)
+    include(CMakePackageConfigHelpers)
+    set(_perception_config_dir "${CMAKE_INSTALL_LIBDIR}/cmake/EdgeVisionPerception")
+    set_target_properties(edgevision_perception_result PROPERTIES EXPORT_NAME PerceptionResult)
+    target_include_directories(edgevision_perception_result PUBLIC
+      "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+    configure_package_config_file(cmake/EdgeVisionPerceptionConfig.cmake.in
+      "${CMAKE_CURRENT_BINARY_DIR}/EdgeVisionPerceptionConfig.cmake"
+      INSTALL_DESTINATION "${_perception_config_dir}")
+    install(TARGETS edgevision_perception_result EXPORT EdgeVisionPerceptionTargets
+      ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT PerceptionSDK
+      LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT PerceptionSDK
+      RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT PerceptionSDK)
+    install(FILES include/edgevision/perception_result.h
+      DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/edgevision" COMPONENT PerceptionSDK)
+    install(EXPORT EdgeVisionPerceptionTargets NAMESPACE EdgeVision::
+      DESTINATION "${_perception_config_dir}" COMPONENT PerceptionSDK)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/EdgeVisionPerceptionConfig.cmake"
+      DESTINATION "${_perception_config_dir}" COMPONENT PerceptionSDK)
+  endif()
 endif()
 if(BUILD_TESTING)
   if(TARGET edgevision_perception_result)

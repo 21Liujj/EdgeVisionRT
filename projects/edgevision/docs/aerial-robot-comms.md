@@ -1,5 +1,9 @@
 # J06 · STM32F407 感知时序与设备联调
 
+**2026-12-27 路线更新**　保留 USB 串口，采用外接 USB-CAN。新增 [CAN 与 Modbus 联合验证](j06-workcell.md)、[Linux vcan](j06-socketcan.md) 和 [Modbus RTU 模拟](j06-modbus.md)。实板验收与仿真分开记录。
+
+[实板握手与运行中复位](j06-hardware.md) · [串口故障仿真](j06-serial.md) · [CAN 台架心跳提案](j06-can.md) · [接口取舍与项目演示](roadmap-2027.md)
+
 <a id="priorities"></a>
 ## 准入与优先级
 

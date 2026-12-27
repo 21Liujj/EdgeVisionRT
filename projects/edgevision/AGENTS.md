@@ -1,5 +1,7 @@
 # EdgeVisionRT · 机器人多模态视觉感知与操作理解开发入口
 
+**2026-12-27 当前方向**　[公开机器人数据](docs/j13-public.md)是主要实验输入。优先 J13 + J10/J11，硬件并行 J06。USB 和 IMX415 仅承担各自平台的设备链路验证。不要把个人实拍任务或重做桌面标定设为离线实验前提。以下早期阶段说明按[最新台账](docs/aerial-progress.md)更新理解。
+
 **2026-12-25 · perception-v2 · ACTIVE J01**　[完整任务](docs/aerial-claude.md) · [业务进度](docs/aerial-progress.md) · [路线](docs/aerial-roadmap.md) · [知识清单](docs/vision-knowledge.md)
 
 - 固定 USB 相机理解室内物体、手物操作和任务结果。J10 [模型级优化](docs/aerial-vlm.md)与 J11 [任务判断和数据闭环](docs/aerial-task.md)属 P0。J14 验收长稳，J15 另立项。J01 先在 5070 主机与 Jetson 做固定图回放、真实相机和时序基线。STM32F407 在 J06 接入外部测量。按[架构](docs/aerial-indoor.md)、[采集协议](docs/aerial-data.md)和[指标](docs/aerial-metrics.md)执行。

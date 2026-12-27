@@ -19,6 +19,8 @@ import pathlib
 import sys
 import time
 import zipfile
+from contextlib import ExitStack, contextmanager
+from itertools import chain, islice
 
 import cv2
 import numpy as np
@@ -239,88 +241,152 @@ def draw(image, record, fused, recent):
     return canvas
 
 
-def process(records, images, out, perception_labels, timings, hand_dedup):
+def process(samples, out, perception_labels, timings, hand_dedup, fps=None):
+    """Consume (record, image) pairs in order. Only scalar timings grow with clip length."""
     fusion = Fusion(hand_dedup)
     out.mkdir(parents=True, exist_ok=False)  # never write into an earlier run
-    files = {name: (out / f'{name}.jsonl').open('x') for name in ('frames', 'tracks', 'events', 'rejects')}
     writer, recent, counts = None, [], {'frames_in': 0, 'accepted': 0, 'events': {}, 'rejects': {},
                                         'hand_frames': 0, 'hand_frames_5_valid': 0, 'object_frames': 0}
     fusion_ms = []
-    for record, image in zip(records, images):
-        counts['frames_in'] += 1
-        start = time.perf_counter()
-        fused, events, rejects = fusion.step(record)
-        fusion_ms.append((time.perf_counter() - start) * 1000)
-        files['frames'].write(json.dumps(record) + '\n')
-        for r in rejects:
-            counts['rejects'][r['reason']] = counts['rejects'].get(r['reason'], 0) + 1
-            files['rejects'].write(json.dumps(r) + '\n')
-        if fused is None:
-            continue
-        counts['accepted'] += 1
-        counts['hand_frames'] += bool(record['hands'])
-        counts['hand_frames_5_valid'] += any(sum(h['valid']) >= 5 for h in record['hands'])
-        counts['object_frames'] += bool(record['detections'])
-        files['tracks'].write(json.dumps(fused) + '\n')
-        for e in events:
-            key = f"{e['geometry']}:{e['kind']}" + (f"/{e['reason']}" if e['reason'] else '')
-            counts['events'][key] = counts['events'].get(key, 0) + 1
-            files['events'].write(json.dumps(e) + '\n')
-            recent.append(f"{e['geometry']} {e['kind']} {e['reason'] or ''} #{e['track_id']} @{e['t_s']:.2f}")
-        if image is not None:
-            canvas = draw(image, record, fused, recent)
-            if writer is None:
-                writer = cv2.VideoWriter(str(out / 'overlay.mp4'), cv2.VideoWriter_fourcc(*'mp4v'), 15,
-                                         (canvas.shape[1], canvas.shape[0]))
-            writer.write(canvas)
-    if writer is not None:
-        writer.release()
-    for f in files.values():
-        f.close()
+    with ExitStack() as resources:
+        files = {name: resources.enter_context((out / f'{name}.jsonl').open('x'))
+                 for name in ('frames', 'tracks', 'events', 'rejects')}
+        for record, image in samples:
+            counts['frames_in'] += 1
+            start = time.perf_counter()
+            fused, events, rejects = fusion.step(record)
+            fusion_ms.append((time.perf_counter() - start) * 1000)
+            files['frames'].write(json.dumps(record) + '\n')
+            for r in rejects:
+                counts['rejects'][r['reason']] = counts['rejects'].get(r['reason'], 0) + 1
+                files['rejects'].write(json.dumps(r) + '\n')
+            if fused is not None:
+                counts['accepted'] += 1
+                counts['hand_frames'] += bool(record['hands'])
+                counts['hand_frames_5_valid'] += any(sum(h['valid']) >= 5 for h in record['hands'])
+                counts['object_frames'] += bool(record['detections'])
+                files['tracks'].write(json.dumps(fused) + '\n')
+                for e in events:
+                    key = f"{e['geometry']}:{e['kind']}" + (f"/{e['reason']}" if e['reason'] else '')
+                    counts['events'][key] = counts['events'].get(key, 0) + 1
+                    files['events'].write(json.dumps(e) + '\n')
+                    recent.append(f"{e['geometry']} {e['kind']} {e['reason'] or ''} #{e['track_id']} @{e['t_s']:.2f}")
+                    recent = recent[-4:]
+            # Keep one overlay frame per input, even if fusion rejects a record.
+            if image is not None:
+                canvas = draw(image, record, fused, recent)
+                if writer is None:
+                    size = (canvas.shape[1], canvas.shape[0])
+                    writer = cv2.VideoWriter(str(out / 'overlay.partial.mp4'), cv2.VideoWriter_fourcc(*'mp4v'),
+                                             fps, size)
+                    resources.callback(writer.release)
+                    if not writer.isOpened():
+                        raise RuntimeError('OVERLAY_OPEN_FAILED')
+                if canvas.shape[:2] != size[::-1]:
+                    raise RuntimeError('FRAME_SIZE_CHANGED')
+                if writer.write(canvas) is False or not writer.isOpened():
+                    raise RuntimeError('OVERLAY_WRITE_FAILED')
 
     def stats(values):
         return {'p50': round(float(np.median(values)), 2), 'p95': round(float(np.quantile(values, .95)), 2)} \
             if values else 'NA'
-    summary = {**counts, 'perception': perception_labels,
-               'latency_ms': {**{k: stats([t[k] for t in timings]) for k in (timings[0] if timings else {})},
-                              'fusion': stats(fusion_ms)},
-               'note': 'events are pipeline behaviour; no real action ground truth, no accuracy claim'}
+    return {**counts, 'perception': perception_labels,
+            'latency_ms': {**{k: stats([t[k] for t in timings]) for k in (timings[0] if timings else {})},
+                           'fusion': stats(fusion_ms)},
+            'note': 'events are pipeline behaviour; no real action ground truth, no accuracy claim'}
+
+
+def publish(out, summary):
     save(out / 'summary.json', summary)
     print(json.dumps(summary, indent=2))
 
 
-def read_inputs(args):
-    if args.images:
-        paths = sorted(p for p in args.images.iterdir() if p.suffix.lower() in ('.jpg', '.png'))
-        return [cv2.imread(str(p)) for p in paths], args.fps
-    capture = cv2.VideoCapture(str(args.video))
-    fps = capture.get(cv2.CAP_PROP_FPS) or args.fps
-    frames = []
-    while True:
+def checked_frames(capture, count):
+    """OpenCV reports both EOF and decode failure as False. Require the declared frame count."""
+    for n in range(count):
         ok, frame = capture.read()
-        if not ok:
-            break
-        frames.append(frame)
-    return frames, fps
+        if not ok or frame is None or not frame.size:
+            raise RuntimeError(f'VIDEO_READ_FAILED frame={n + 1} expected={count}')
+        yield frame
+    if capture.read()[0]:
+        raise RuntimeError(f'VIDEO_FRAME_COUNT_MISMATCH expected={count}')
+
+
+def read_images(paths):
+    for path in paths:
+        image = cv2.imread(str(path))
+        if image is None or not image.size:
+            raise RuntimeError(f'IMAGE_READ_FAILED {path}')
+        yield image
+
+
+@contextmanager
+def read_inputs(args):
+    with ExitStack() as resources:
+        fps = args.fps
+        if args.images:
+            paths = sorted(p for p in args.images.iterdir() if p.suffix.lower() in ('.jpg', '.png'))
+            frames = read_images(paths)
+        else:
+            capture = cv2.VideoCapture(str(args.video))
+            resources.callback(capture.release)
+            if not capture.isOpened():
+                raise RuntimeError(f'VIDEO_OPEN_FAILED {args.video}')
+            reported = capture.get(cv2.CAP_PROP_FPS)
+            if math.isfinite(reported) and reported > 0:
+                fps = reported
+            count = capture.get(cv2.CAP_PROP_FRAME_COUNT)
+            if not math.isfinite(count) or count < 1:
+                raise RuntimeError('VIDEO_FRAME_COUNT_UNAVAILABLE')
+            frames = checked_frames(capture, round(count))
+        if not math.isfinite(fps) or fps <= 0:
+            raise ValueError('INVALID_FPS')
+        yield frames, fps
+
+
+def verify_overlay(out, fps, count, size):
+    # VideoWriter.write normally returns None even when the backend drops frames.
+    path = out / 'overlay.partial.mp4'
+    capture = cv2.VideoCapture(str(path))
+    try:
+        if not capture.isOpened():
+            raise RuntimeError('OVERLAY_REOPEN_FAILED')
+        actual_fps = capture.get(cv2.CAP_PROP_FPS)
+        if not math.isclose(actual_fps, fps, abs_tol=0.001):
+            raise RuntimeError(f'OVERLAY_FPS_MISMATCH expected={fps} got={actual_fps}')
+        for image in checked_frames(capture, count):
+            if image.shape[:2] != size:
+                raise RuntimeError('OVERLAY_SIZE_MISMATCH')
+    finally:
+        capture.release()
+    path.rename(out / 'overlay.mp4')
+    return {'input_fps': fps, 'overlay_fps': actual_fps, 'overlay_frames': count}
 
 
 def run(args):
-    images, fps = read_inputs(args)
-    if not images:
-        raise SystemExit('NO_FRAMES')
-    perception = Perception(args)
-    for image in images[:3]:
-        perception(image)
-    records, timings = [], []
-    for n, image in enumerate(images):
-        hands, detections, ms = perception(image)
-        ms['perception_total'] = sum(ms.values())
-        timings.append(ms)
-        records.append({'session': args.session, 'generation': args.generation, 'frame_id': n + 1,
-                        't_s': round(n / fps, 6), 't_ns': int(round(n / fps * 1e9)),
-                        'completed_mono_ns': time.monotonic_ns(),
-                        'size': [image.shape[1], image.shape[0]], 'hands': hands, 'detections': detections})
-    process(records, images, args.out, perception.labels, timings, args.hand_dedup)
+    with read_inputs(args) as (images, fps):
+        warmup = list(islice(images, 3))
+        if not warmup:
+            raise SystemExit('NO_FRAMES')
+        perception = Perception(args)
+        for image in warmup:
+            perception(image)
+        timings = []
+
+        def samples():
+            for n, image in enumerate(chain(warmup, images)):
+                hands, detections, ms = perception(image)
+                ms['perception_total'] = sum(ms.values())
+                timings.append(ms)
+                record = {'session': args.session, 'generation': args.generation, 'frame_id': n + 1,
+                          't_s': round(n / fps, 6), 't_ns': int(round(n / fps * 1e9)),
+                          'completed_mono_ns': time.monotonic_ns(),
+                          'size': [image.shape[1], image.shape[0]], 'hands': hands, 'detections': detections}
+                yield record, image
+
+        summary = process(samples(), args.out, perception.labels, timings, args.hand_dedup, fps)
+    summary.update(verify_overlay(args.out, fps, summary['frames_in'], warmup[0].shape[:2]))
+    publish(args.out, summary)
 
 
 FAULTS = ('stream', 'hand-points', 'object-short', 'object-long', 'cancel', 'second-hand')
@@ -376,7 +442,8 @@ def replay(args):
     labels = {'source': f'cache {args.cache}', 'sha256': sha(args.cache)}
     if args.fault:
         records, labels['fault'] = inject_fault(records, args.fault, args.fault_at)
-    process(records, [None] * len(records), args.out, labels, [], args.hand_dedup)
+    summary = process(((r, None) for r in records), args.out, labels, [], args.hand_dedup)
+    publish(args.out, summary)
 
 
 # ---------- semi-synthetic composition ----------

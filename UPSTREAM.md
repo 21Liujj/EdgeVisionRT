@@ -1,5 +1,26 @@
 # Upstream & contribution ledger
 
+## 2026-12-27 · 公开机器人评测、工位总线与离线交付
+
+- [实验摘录](projects/edgevision/evidence/2026-12-27/README.md)保留 teetone/RoboReward 的 CC BY 4.0 参考分数及行号，附本项目预测、相对时间和复算程序。新写逐张量误差工具、测试与[部署对照设计](projects/edgevision/docs/edge-deployment.md)，AI 辅助实现。J06 [可选主机补丁](projects/edgevision/docs/j06-clock-start.md)基于个人 J12 source-v2 探针，文中记录修改前后文件摘要，未纳入外部源码树或修改板上固件。
+
+- [DROID 扩展实验](projects/edgevision/docs/j13-droid28.md) 沿用上述公开验证集和原生桥，新增同进程串行推理、源轨迹分组对照、输入与时间戳核验及本机审阅工具，AI 辅助实现。公开数据、模型和派生图片未纳入源码。
+
+- [J13](projects/edgevision/docs/j13-public.md) 使用 LightwheelAI 发布的两个 Apache-2.0 数据集和 teetone/RoboReward 的 CC BY 4.0 验证样本。工具新增双视角检查、匿名抽帧、盲评与分级复算。生成图像做了缩放、填边和拼图，均留在本地证据目录。推理沿用现有 J10 Qwen3-VL 桥接接口。
+- [工位台架](projects/edgevision/docs/j06-workcell.md) 增加经典 CAN 心跳、Modbus RTU 输入寄存器、C99 编解码与跨语言回归。Linux v5.15.148 上游 gs_usb.c 按 GPL-2.0-only 在板端独立编译，未收入仓库或加载。
+- J05 使用有界解码。J07 增加可安装 SDK、外部消费者和 ROS 2 录包回读。J10、J11、J14 增加离线指令绑定、证据校验、缓存重复回放与本地审阅页面。代码、测试和文档有 AI 辅助，保留模型及数据归属。软件测试和实物验证分表。
+
+## 2026-12-27 · 实拍回放与串口验证
+
+- J02 新增 `tools/j02_desk_check.py`，复用原有标定加载和 `verify`，仅对已保存的四点 A4 参考画面做复核。未重写标定结果。
+
+- J06 实物复验在原生探针外扩展离线检查，核对新会话的时钟有效性与未配对请求。临时加载的 Linux 5.15.148 CH341 驱动来自上游，来源见[硬件记录](projects/edgevision/docs/j06-hardware.md)。不包含内核模块或固件二进制。新增 `tools/j06_can.py`、`tests/test_j06_can.py` 独立台架协议模拟。
+- J11 新增 `tools/j11_task.py`、`tests/test_j11_task.py` 和规则说明，使用 J05 结果和显式任务观测做保守离线判定。J05、J06、J11 本轮工具与文档有 AI 辅助开发，硬件复位由用户完成。
+
+- J01、J02 复用已有采集、推理和标定工具。新增 12 张自采图参与板侧 28 张对照，桌面定位使用 4 个独立检查点。详见[实测台账](projects/edgevision/docs/aerial-progress.md)。
+- J05 新增 `tools/j05_mask_dedup.py`、`tools/j05_clearance.py` 及对应单测，分别审计同类掩膜重复和放置后的可见手分离。复用原始感知缓存与跟踪状态机，默认流水线保持原样。[实拍回放](projects/edgevision/docs/j05-real-replay.md)保留原版与可选变体的区别。
+- J06 沿用 J12 `source-v2` 快照的 wire v1 和原生 `mcu_bridge_probe`，新增 `tools/j06_protocol.py`、`tools/j06_pty.py`、`tools/j06_serial.py` 及 `tests/test_j06_serial.py`。原探针来源与哈希见[串口仿真记录](projects/edgevision/docs/j06-serial.md)。本项只覆盖 Linux 伪终端和日志复核。
+
 ## 机器人多模态视觉感知与操作理解 · 2026-12-25
 
 [技术分工](projects/edgevision/docs/aerial-decisions.md) · [跨平台协议](projects/edgevision/docs/aerial-cross-platform-ai.md) · [历史版本](projects/edgevision/docs/archive/2026-12-24-wheeled.md)

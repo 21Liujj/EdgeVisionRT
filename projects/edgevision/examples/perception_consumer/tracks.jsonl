@@ -1,0 +1,2 @@
+{"session":"example","generation":0,"frame_id":1,"t_ns":100,"size":[640,480],"hands":[],"tracks":[{"track_id":7,"class_id":41,"box":[10,20,40,80],"anchor_px":[25,80],"visible":true,"confirmed":true,"conflicted":false,"identity":"known","score":0.92}]}
+{"session":"example","generation":0,"frame_id":2,"t_ns":200,"size":[640,480],"hands":[],"tracks":[{"track_id":7,"class_id":41,"box":[10,20,40,80],"anchor_px":[25,80],"visible":false,"confirmed":true,"conflicted":false,"identity":"unknown","score":null}]}

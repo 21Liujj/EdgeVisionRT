@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(edgevision_replay)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS scripts/j07_replay.py DESTINATION lib/${PROJECT_NAME} RENAME j07_replay)
+ament_package()

@@ -1,5 +1,25 @@
 # EdgeVisionRT · 学习与开发交接
 
+## 2026-12-27 · 当前优先级
+
+先用[公开摘录](../evidence/2026-12-27/README.md)核对[本版结果](milestone-2026-12-27.md)。下一轮按[端侧部署对照](edge-deployment.md)重跑同板 30 FPS 纯检测，然后独立比较定时与事件复核、精度变体、设备启动和驱动。
+
+先复盘[J13 第二轮结果](j13-droid28.md)。从同视频换指令的柜门样例 42113 入手。检查动作、容器、位置关系，解释为什么六帧的平均误差下降仍不能确认任务完成。更详细的分级提示没有改善结果。进一步方案需独立数据验证。
+
+1. 先看[公开数据实验](j13-public.md)。用同一条 DROID 轨迹演示换目标指令和截短视频造成的评分变化。检查指标分母是样例数还是源轨迹数。
+2. 对照[离线全流程](j14-replay.md)与[工业台架](j06-workcell.md)复算串口、虚拟 CAN 和 Modbus 证据。接下来验 USB-CAN 实物。硬件链路与机器人数据没有共同时间轴。
+3. USB 和 IMX415 用于调试设备链路。当前不需要用户拍摄任务、恢复机位或重做桌面标定。下方实拍笔记用于回顾。
+
+## 2026-12-27 · 从实拍结果继续
+
+1. 查[进度台账](aerial-progress.md)。J01 的 12 张自采和原 16 张已在 Jetson 完成同图对照。保留输入与哈希，在 [5070 复测](j01-host-retest.md)时复用这 28 张。
+2. J02 复算时配套使用原机位的 `calibration.yaml`、`current-fit.csv`、`current-holdout.csv`。四个检查点均不参与拟合。当前机位已经变化，按[四点复核说明](j02-desk-check.md)重新建立桌面映射后再量毫米。
+3. 按[单瓶回放步骤](j05-real-replay.md)对照第 235、269、416–428、441 帧。解释为什么瓶子静止后仍需检查原手身份。下一轮用独立双瓶、错拿和遮挡样本检查误合并与误报完成。
+4. 按[J06 实板记录](j06-hardware.md)复算第 127 次请求，解释为什么 TIME 超时为零仍有一条未配对。复位后不得复用旧的时钟映射。Jetson 的临时驱动和 udev 规则重启后会失效。
+5. 先检查相机枚举与当前机位，再做 LED 光学试验。按[J11 离线规则](j11-task-baseline.md)补两只同类杯子与目标区的完整试次。后续按[投递与验证建议](roadmap-2027.md)交付独立消费者和回放。
+
+## 2026-12-25 · 历史检查点
+
 **2026-12-25 · perception-v2 · J01 PARTIAL**　先读[当前进度](aerial-progress.md)、[完整开发任务](aerial-claude.md)及[学习顺序](vision-knowledge.md#focus)。主机与 Jetson 以相同输入建立检测基线，另测真实 USB。首轮 J01-20261225-r1 的板端部分已归档。J01 场景集的板端 TensorRT 对照为 BLOCKED；5070 参考、自采场景、相机参考画面和有画面的 USB 轮待补（问题 EV-J01-001/002/003）。J06 再接 MCU。 J10 是模型优化主线，J11 做任务与质检，J14 验收全系统。
 
 续接：J01 晚间按 [j01-evening.md](j01-evening.md)；J02 实拍按 `templates/j02_capture.md`；J02–J05 结果见
@@ -26,7 +46,7 @@
 - 自有板端测试均退出，最后仅原有edgevisiond服务；原服务未动。22:29已通知可正常关机后断电。
 - M5/M7日志已下载核验；SSH helper 26078/82434均退出，凭据未入库。本机localhost8769预览也已停止。
 - Windows XML_8h、Python Jetson大小写路径和utils是既有噪声，不暂存、不反转。
-- 板端/home/nvidia/jetson-inference-edgevision为固定父HEAD+SFTP源码，禁止pull/reset/clean；以source ZIP/hash为准。
+- 板端$HOME/jetson-inference-edgevision为固定父HEAD+SFTP源码，禁止pull/reset/clean；以source ZIP/hash为准。
 
 ## 代码与证据
 
@@ -53,7 +73,7 @@
 ## 原 M 系列续做注意（2026-11-16）
 
 - AgentTools/SnapshotStore/VlmProcess和Python Agent共享同一TaskManager/相机owner；最多6步，一活跃一待排、64保留记录；快照16张/32MiB raw+PNG预算。
-- donor /home/nvidia/edgeqwen只读；owned bridge build/vlm-native-r1/edgevision_vlm_bridge，SHA45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9。
+- donor $HOME/edgeqwen只读；owned bridge build/vlm-native-r1/edgevision_vlm_bridge，SHA45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9。
 - assets-r3保持original profile、排除不用的可选action；KV/input缩减被固定profile拒绝，不得跳过检查。
 - Qwen3-VL-2B架构，cached engine完整导出谱系未重建；base权重/HF cache匹配不能证明engine来源，不继承旧性能。
 - context释放仅限唯一CUDA owner销毁全部对象、前序物理完成后；绝不reset在途工作。

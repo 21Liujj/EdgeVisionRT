@@ -1,0 +1,170 @@
+{
+  "jetson": {
+    "last": {
+      "model": "Qwen3-VL-2B-Instruct",
+      "samples": 130,
+      "controls": 2,
+      "request_p50_ms": 292.8901,
+      "request_p95_ms": 297.8304,
+      "process_s": 54.506383503,
+      "errors": 0,
+      "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+      "inputs_sha256": "f141d64c026eac25f4f48ca19cc3e017b75f0673865d14ac994a783838158bfc"
+    },
+    "six": {
+      "model": "Qwen3-VL-2B-Instruct",
+      "samples": 130,
+      "controls": 2,
+      "request_p50_ms": 297.6841,
+      "request_p95_ms": 303.7847,
+      "process_s": 48.494893267,
+      "errors": 0,
+      "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+      "inputs_sha256": "732a003d131e3fd39530237c311e5da4c47f78b9d6e54fa412978d93e664da78"
+    },
+    "rubric": {
+      "model": "Qwen3-VL-2B-Instruct",
+      "samples": 130,
+      "controls": 2,
+      "request_p50_ms": 312.9519,
+      "request_p95_ms": 320.0708,
+      "process_s": 50.302205284,
+      "errors": 0,
+      "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+      "inputs_sha256": "732a003d131e3fd39530237c311e5da4c47f78b9d6e54fa412978d93e664da78"
+    }
+  },
+  "board": {
+    "fw": "1.11",
+    "counts": {
+      "opened": 1,
+      "rx_frames": 24091,
+      "tx_frames": 241,
+      "time_requests": 239,
+      "time_responses": 238
+    },
+    "parser_errors": {},
+    "session_summary": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 7,
+        "accepted_pairs": 126,
+        "imu_samples": 12506,
+        "valid_samples": 0,
+        "estimated_samples": 12210,
+        "first_estimate_after_pairs": 3,
+        "hello_to_estimate_ms": 2048
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 8,
+        "accepted_pairs": 112,
+        "imu_samples": 11105,
+        "valid_samples": 0,
+        "estimated_samples": 10871,
+        "first_estimate_after_pairs": 3,
+        "hello_to_estimate_ms": 2095
+      }
+    ]
+  },
+  "bench_only": {
+    "physical_bus": false,
+    "rtu": [
+      {
+        "case": "split",
+        "wire": "OK",
+        "accepted": true,
+        "policy": "OK"
+      },
+      {
+        "case": "crc",
+        "wire": "BAD_CRC",
+        "accepted": false,
+        "policy": "BAD_CRC"
+      },
+      {
+        "case": "unit",
+        "wire": "BAD_ADDRESS",
+        "accepted": false,
+        "policy": "WRONG_UNIT"
+      },
+      {
+        "case": "function",
+        "wire": "BAD_FUNCTION",
+        "accepted": false,
+        "policy": "WRONG_FUNCTION"
+      },
+      {
+        "case": "length",
+        "wire": "BAD_LENGTH",
+        "accepted": false,
+        "policy": "BAD_LENGTH"
+      },
+      {
+        "case": "exception",
+        "wire": "EXCEPTION",
+        "accepted": false,
+        "policy": "EXCEPTION"
+      },
+      {
+        "case": "range",
+        "wire": "BAD_PRESENCE",
+        "accepted": false,
+        "policy": "BAD_PRESENCE"
+      },
+      {
+        "case": "before_wrap",
+        "wire": "OK",
+        "accepted": true,
+        "policy": "OK"
+      },
+      {
+        "case": "wrap",
+        "wire": "OK",
+        "accepted": true,
+        "policy": "OK"
+      },
+      {
+        "case": "duplicate",
+        "wire": "OK",
+        "accepted": false,
+        "policy": "DUPLICATE_COUNTER"
+      },
+      {
+        "case": "old",
+        "wire": "OK",
+        "accepted": false,
+        "policy": "OLD_COUNTER"
+      },
+      {
+        "case": "fault",
+        "wire": "OK",
+        "accepted": false,
+        "policy": "SENSOR_FAULT"
+      },
+      {
+        "case": "late",
+        "wire": "OK",
+        "accepted": false,
+        "policy": "TIMEOUT"
+      },
+      {
+        "case": "recovery",
+        "wire": "OK",
+        "accepted": true,
+        "policy": "OK"
+      }
+    ],
+    "scenarios": {
+      "CONFIRMED": 1,
+      "HOLD": 10,
+      "NOT_COMPLETED": 1,
+      "CANCELLED": 1
+    }
+  },
+  "checksums": {
+    "service.csv": "6bf097f5f12dd8d309de82d1457fc15966d6f524f13be459621fbce958c3904d",
+    "ratings.csv": "2c1f6089ed3173792b5ef3b95a6952ea69b82ec63126ee6e038352040b0462a2",
+    "uart.csv": "066e8f55b04f73a0ec4537a1429d3a18aa2d2d74eeea944ce0a3ec0220a1cccf"
+  }
+}

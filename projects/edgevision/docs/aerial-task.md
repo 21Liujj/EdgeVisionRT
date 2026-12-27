@@ -1,5 +1,7 @@
 # J05 → J11 · 如何判定一次操作已经完成
 
+[J11 离线规则与回归测试](j11-task-baseline.md) · [单瓶实拍反例](j05-real-replay.md)
+
 [系统架构](aerial-indoor.md) · [模型](aerial-vlm.md) · [数据清单](aerial-data.md) · [评分](aerial-metrics.md#task) · [J13 回放](aerial-manipulation.md)
 
 ## 先约定任务

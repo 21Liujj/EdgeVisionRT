@@ -1,10 +1,14 @@
-# EdgeVisionRT — Jetson Orin Nano 端侧三级级联感知系统
+# EdgeVisionRT — Jetson 机器人端侧感知与操作验证
 
-## 当前开发 · 机器人端侧视觉感知
+当前用[光轮智能与 RoboReward 公开机器人数据](projects/edgevision/docs/j13-public.md)评估指令理解和操作进度。Jetson 负责感知、回放和板端推理。USB 摄像头用于驱动与采集链路验证。野火 STM32F407 负责时序测量和[工业总线联调](projects/edgevision/docs/j06-workcell.md)。历史人手移杯案例保留为[离线回归](projects/edgevision/docs/j14-replay.md)。
 
-J01–J05 的源码、测试和优化实验入口在 [projects/edgevision](projects/edgevision/README.md)。换电脑请先看 [新窗口接管](projects/edgevision/docs/prompts/HANDOFF.md)，周末任务是 [J02 相机标定与 J06-C0/C1 串口](projects/edgevision/docs/prompts/Weekend_2026-12-26_27_J02-calibration-and-F407.md)。
+[系统架构](projects/edgevision/docs/aerial-indoor.md) · [实测进度](projects/edgevision/docs/aerial-progress.md) · [2027 投递与验收建议](projects/edgevision/docs/roadmap-2027.md) · [单瓶实拍复盘](projects/edgevision/docs/j05-real-replay.md)
 
-以下记录仓库根目录原有的三级级联工程。
+**2026-12-27**　[阶段总结与业务指标](projects/edgevision/docs/milestone-2026-12-27.md) · [可复算的评分、时限和串口记录](projects/edgevision/evidence/2026-12-27/README.md) · [30 FPS、INT8 与设备驱动对照实验](projects/edgevision/docs/edge-deployment.md)
+
+各阶段源码、测试和优化实验入口在 [projects/edgevision](projects/edgevision/README.md)。换电脑请先看[新窗口接管](projects/edgevision/docs/prompts/HANDOFF.md)。
+
+## 原有工程 · Jetson Orin Nano 端侧三级级联感知系统
 
 > 单 Jetson Orin Nano Super 8GB + 单 USB 摄像头，完成 **4ms 常驻检测 → 开放词汇补检 → VLM 语义确认** 的三级级联。
 > 融合三个边缘 AI 项目为单一仓库，COCO val2017 全量实测，Docker 单容器交付。

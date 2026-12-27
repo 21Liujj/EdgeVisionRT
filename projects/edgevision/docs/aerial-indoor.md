@@ -1,5 +1,7 @@
 # 从相机到任务结论 · 室内操作感知架构
 
+**实验入口更新**　算法优先从 [J13 公开机器人数据](j13-public.md)输入，按源轨迹携带视角、时间和可用状态。机器人夹爪独立建模。下文的人手与移杯规则用于既有回归，USB 和 IMX415 各自只验设备链路。
+
 [路线](aerial-roadmap.md) · [算法与源码](aerial-decisions.md) · [事件和数据](aerial-task.md) · [资源与模型](aerial-vlm.md) · [SDK](aerial-job-extensions.md) · [验收](aerial-metrics.md)
 
 ## 演示任务

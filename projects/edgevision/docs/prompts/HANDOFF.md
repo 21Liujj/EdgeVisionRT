@@ -1,10 +1,12 @@
 # EdgeVisionRT · 周末换电脑接管
 
+**2026-12-27 当前交接优先。** 先读[最新进度](../aerial-progress.md)和[J13 公开数据实验](../j13-public.md)。主实验用光轮智能与公开真机数据。USB 和另一个项目的 IMX415 只调链路，无需用户拍摄任务或为离线实验重标定。J06 继续使用[外接 USB-CAN 方案](../j06-workcell.md)。下文为历史记录。
+
 **perception-v2 · 2026-12-25 收工交接 · 北京时间。** 你负责 Jetson Orin Nano 8GB 的机器人多模态视觉感知与操作理解项目。用中文交流，兼顾工程开发、源码审查、实验复算和教学。项目用一条桌面任务串起各模块：把带蓝色标签的杯子放进红区，判断是否完成。视觉得不到充分证据时输出 UNKNOWN。主要岗位方向是机器人端侧视觉与嵌入式 AI。RK3588 智能相机另行开发。
 
 ## 换电脑后从这里进入
 
-1. 首选从家里电脑用 VS Code Remote-SSH 或终端连接自己的 Jetson，再打开已有工程 `/home/nvidia/jetson-inference-edgevision`。先查板端工作树和证据。USB 直连曾用 `nvidia@192.168.55.1`，到家先核对实际连接方式和地址。凭据由设备所有者独立提供。
+1. 首选从家里电脑用 VS Code Remote-SSH 或终端连接自己的 Jetson，再打开已有工程 `$HOME/jetson-inference-edgevision`。先查板端工作树和证据。USB 直连曾用 `$JETSON_USER@$JETSON_HOST`，到家先核对实际连接方式和地址。凭据由设备所有者独立提供。
 2. GitHub 官方开发入口是 `21Liujj/EdgeVisionRT` 的 `main`，施工路径为 `projects/edgevision`。家中可在 WSL 或电脑上独立克隆 `https://github.com/21Liujj/EdgeVisionRT.git`。板端已有工程是保留旧上游 HEAD 的独立工作树，里面有已验证的源码、未跟踪文件和目标机产物。以现场文件及哈希判断版本，避免在该目录直接拉取、重置或覆盖。可另克隆一份作逐文件对照。
 3. 从本文件上溯四层是仓库根。按顺序读 [工程规则](../../../../AGENTS.md)、[Claude 入口](../../../../CLAUDE.md)、[当前台账](../aerial-progress.md)、[路线](../aerial-roadmap.md)、[学习检查点](../learning_checkpoint.md) 和 [周末任务](Weekend_2026-12-26_27_J02-calibration-and-F407.md)。按需查 `.agents/skills` 中的 calibration、capture、comms、timing、evidence。编写程序或跑实验前，先确认用户本次授权的任务。
 
@@ -19,7 +21,7 @@
 | J05 | 180 帧半合成序列跑通手物事件和故障回放，已使用 `gpu-pre`。板端最后一轮 CTest 21/21 | 实采动作、标签、流式事件输出。约 65 ms 为离线组件计算开销 |
 | J07、J09、J10 | C++ 数据消费者、资源短测、Qwen 资产盘点 | ROS 2 真正集成、正式干扰和模型量化。资产盘点时未加载模型 |
 
-板端实验根目录是 `/home/nvidia/edgevision-evidence/perception`。J03 查看 `J03-20261225-r2` 和 `J03-20261225-r3-3x3i`。J04 查看 `J04-20261225-r3` 和 `J04-20261225-r4-tracking`。J05 查看 `J05-20261225-r2` 和 `J05-20261225-r3-56gh`。J09 查看 `J09-20261225-Vd9l`。板端 18:29 源码备份在 `backup/20261225-delivery-bxeP/`。源库入口、运行说明和原始实物证据各有用途，仓库只收适合发布的内容。
+板端实验根目录是 `$HOME/edgevision-evidence/perception`。J03 查看 `J03-20261225-r2` 和 `J03-20261225-r3-3x3i`。J04 查看 `J04-20261225-r3` 和 `J04-20261225-r4-tracking`。J05 查看 `J05-20261225-r2` 和 `J05-20261225-r3-56gh`。J09 查看 `J09-20261225-Vd9l`。板端 18:29 源码备份在 `backup/20261225-delivery-bxeP/`。源库入口、运行说明和原始实物证据各有用途，仓库只收适合发布的内容。
 
 [工作树、推理库与证据位置](../dependency-and-evidence.md)。
 

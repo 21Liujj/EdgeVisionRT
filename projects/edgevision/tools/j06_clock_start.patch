@@ -1,0 +1,59 @@
+--- a/tools/mcu_bridge_probe.cc
++++ b/tools/mcu_bridge_probe.cc
+@@ -73,5 +73,19 @@
+   std::cout << '}' << std::endl;
+ }
++// Optional J06 experiment. Only the first two scheduled gaps of each
++// clock-enabled generation change. Acceptance and expiry stay with the clock.
++struct ClockStartCadence {
++  uint64_t interval_ms = 1000;
++  unsigned gaps_left = 0;
++  void reset() { gaps_left = interval_ms < 1000 ? 2u : 0u; }
++  uint64_t after_queued_ms() {
++    if (!gaps_left) return 1000;
++    --gaps_left;
++    return interval_ms;
++  }
++};
++
+ int main(int argc, char** argv) {
++  ClockStartCadence cadence;
+   std::string device;
+   uint64_t duration = 10000;
+@@ -82,5 +96,5 @@
+       std::string arg = argv[i];
+       if (arg == "--help") {
+-        std::cout << "mcu_bridge_probe --device PATH [--duration-ms 10000] [--chunk 5] [--imu 1] [--known-bias 1] [--deassert-modem 1] [--clock 1]\n";
++        std::cout << "mcu_bridge_probe --device PATH [--duration-ms 10000] [--chunk 5] [--imu 1] [--known-bias 1] [--deassert-modem 1] [--clock 1] [--clock-start-ms 1000|200]\n";
+         return 0;
+       }
+@@ -89,4 +103,6 @@
+       if (arg == "--device") device = value;
+       else if (arg == "--duration-ms") duration = std::stoull(value);
++      else if (arg == "--clock-start-ms" && (value=="200"||value=="1000"))
++        cadence.interval_ms = std::stoull(value);
+       else if (arg == "--chunk") chunk = std::stoull(value);
+       else if (arg == "--imu" && (value=="0"||value=="1")) imu_mode=value=="1";
+@@ -96,4 +112,5 @@
+       else throw 1;
+     }
++    if (cadence.interval_ms != 1000 && !clock_mode) throw 1;
+     if (device.empty() || duration < 500 || duration > 600000 || !chunk || chunk > EDGE_PROTO_MAX_FRAME || ((known_bias||clock_mode)&&!imu_mode)) throw 1;
+   } catch (...) { std::cerr << "Invalid arguments; use --help\n"; return 2; }
+@@ -253,12 +270,14 @@
+     if (session.state() == Session::State::Running && session.generation() != running_generation) {
+       running_generation = session.generation(); ++handshakes; backoff = 250;
++      cadence.reset();
+       next_keepalive=now();
+       std::cout << "{\"event\":\"handshake_ok\",\"ms\":" << now()
+         << ",\"generation\":" << running_generation << ",\"session_id\":" << session.session_id() << '}' << std::endl;
+     }
+-    if(imu_mode&&session.state()==Session::State::Running&&!length&&now()>=next_keepalive) {
++    if(imu_mode&&session.state()==Session::State::Running&&!length&&now()>=next_keepalive&&
++       (cadence.interval_ms==1000||association.pending()==0)) {
+       const auto id=++request_id;const auto t1=mono_ns()/1000;
+       if(!clock_mode||association.start(id,t1)) {
+-        if(session.request_time(id,mono_ms(),t1))next_keepalive=now()+1000;
++        if(session.request_time(id,mono_ms(),t1))next_keepalive=now()+cadence.after_queued_ms();
+         else if(clock_mode)association.cancel(id);
+       }

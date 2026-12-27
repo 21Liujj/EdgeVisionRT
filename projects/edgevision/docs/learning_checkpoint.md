@@ -1,5 +1,7 @@
 # EdgeVisionRT · 学习与开发交接
 
+2026-12-28 · [业务和视觉任务](robot-vision-use-cases.md)按工业场景列出建议指标。J09 时延计至进程内回调，低频任务可换帧。
+
 2026-12-28 · [缺深度回退](j12-rgbd.md)先核配准、单位与配对，给定框的可用率和实际物距误差分开统计。
 
 2026-12-28 · 离线执行 `python3 -B tools/j09_native_bench.py --verify evidence/2026-12-28/native`，U 回退保留。

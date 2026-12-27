@@ -1,0 +1,150 @@
+"""Clocked, in-memory visual replay. Compare identical releases, including tardy jobs."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import time
+
+from j09_board import board, PROFILES, Scheduler, now
+from j12_rgbd import run, digest
+
+ORDER = ['burst', 'spread', 'spread', 'burst']
+HZ = 30
+
+
+def check(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def stats(rows, n, rgbd):
+    periods = PROFILES['mixed']
+    expected = {(task, r) for task, p in periods.items() for r in range(0, n, p)}
+    last, seen = 0, set()
+    tick = lambda i: i*1000000000//HZ
+    for task, r, i, start, end, due, count in rows:
+        check((task, r) in expected and (task, r) not in seen, 'request')
+        seen.add((task, r))
+        check(r <= i < r+periods[task] and i < n, 'wrong input')
+        check(max(last, tick(i)) <= start < end and due == tick(r+periods[task]), 'clock')
+        check(count >= 0 and (task != 'depth' or bool(count) == rgbd), 'sensor')
+        last = end
+    check(expected == seen, 'missing request')
+    result = {}
+    for task in periods:
+        sub = [row for row in rows if row[0] == task]
+        times = sorted((row[4]-tick(row[1]))/1e6 for row in sub)
+        result[task] = dict(requested=len(sub), on_time=sum(r[4] <= r[5] for r in sub),
+                            delayed_input=sum(r[1] != r[2] for r in sub),
+                            response_p95_ms=round(times[math.ceil(.95*len(times))-1], 4),
+                            nonempty=sum(r[-1] > 0 for r in sub))
+    return result
+
+
+def replay(runner, data, costs, policy):
+    runner.reset()
+    plan = Scheduler(runner.periods, policy, HZ, costs)
+    rows, outputs = [], []
+    latest = {}
+
+    def publish(frame, task, row):
+        latest[task] = (frame, row)
+
+    origin = now()
+    for i, (im, pair) in enumerate(data):
+        due = origin+plan.tick(i)
+        delay = due-now()
+        if delay > 0:
+            time.sleep(delay/1e9)
+        _, trace = runner.step(plan, im, i, origin, pair, publish)
+        check(all(latest[t][0] == i for t, *_ in trace), 'delivery')
+        dep = latest['depth'][1]
+        check(dep['valid'] if pair is not None else dep['reason']=='NO_SENSOR', 'pairing')
+        outputs.append([i, latest['detect'][1], dep['targets'], dep['valid_pixels']])
+        rows.extend(trace)
+    check(not plan.pending, 'incomplete period')
+    sha = hashlib.sha256(json.dumps(outputs, allow_nan=False, sort_keys=True).encode()).hexdigest()
+    return dict(policy=policy, outputs_sha256=sha, stats=stats(rows, len(data), data[0][1] is not None),
+                trace=rows)
+
+
+def bench(args):
+    import cv2
+    from j12_replay import inputs
+    cv2.setNumThreads(1)
+    paths = {k:Path(os.environ['V'+k.upper()]) for k in ('pose', 'det', 'kpt', 'segment')}
+    if args.rgbd:
+        source = run(args.rgbd)
+        raw_id = source['sample_sha256']
+        data = list(inputs(args.rgbd, source))[:24]
+        check(len(data) == 24, 'need 24 TUM pairs')
+    else:
+        raw_id = digest(args.clip)
+        cap = cv2.VideoCapture(str(args.clip))
+        data = []
+        try:
+            for _ in range(120):
+                ok, bgr = cap.read()
+                check(ok, 'short clip')
+                data.append((bgr, None))
+        finally:
+            cap.release()
+
+    with board('mixed', args.engine, args.lib, paths) as runner:
+        # Warm every scheduled branch on each of the first six inputs. Conditional
+        # keypoints only run for actual hand proposals. Reset at every new replay.
+        samples = {t:[] for t in runner.periods}
+        for i, (im, pair) in enumerate(data[:6]):
+            results = {}
+            for task in runner.periods:
+                start = now()
+                results[task] = runner.run_task(task, im, i, pair, results)
+                if i:
+                    samples[task].append(now()-start)
+        costs = {k:sorted(v)[2] for k, v in samples.items()}
+        runs = [replay(runner, data, costs, policy) for policy in ORDER]
+    result = dict(hz=HZ, frames=len(data), rgbd=bool(args.rgbd), source_sha256=raw_id,
+                  shape=list(data[0][0].shape), periods=PROFILES['mixed'], cost_ns=costs,
+                  binaries={k:digest(p) for k,p in dict(paths, detect=args.engine, lib=args.lib).items()},
+                  fields='task release input start_ns end_ns deadline_ns nonempty_count'.split(),
+                  code={p:digest(Path(__file__).with_name(p+'.py')) for p in
+                        ('j09_mixed','j09_board','j12_map','j09_specialists','j09_dock','j09_ego')},
+                  note='Predecoded RAM to latest in-process slot. Deadline from nominal release. Depth unavailable on RGB. '
+                       'Deferral selects a newer frame. No ground truth or camera latency.', runs=runs)
+    verify(result)
+    with args.out.open('x') as f:
+        f.write(json.dumps(result, allow_nan=False, separators=(',', ':'))+'\n')
+    return result
+
+
+def verify(report):
+    check(report['hz']==HZ and report['periods']==PROFILES['mixed'], 'setup')
+    check(report['frames'] == (24 if report['rgbd'] else 120), 'length')
+    runs = report['runs']
+    check([r['policy'] for r in runs]==ORDER, 'order')
+    check(len({r['outputs_sha256'] for r in runs})==1, 'primary results changed')
+    for r in runs:
+        check(stats(r['trace'], report['frames'], report['rgbd'])==r['stats'], 'summary')
+        if r['policy']=='burst':
+            check(all(j['delayed_input']==0 for j in r['stats'].values()), 'baseline')
+    for task in PROFILES['mixed']:
+        print(task, ' '.join(str(r['stats'][task]['on_time'])+'/'+str(r['stats'][task]['requested'])
+                             for r in runs), 'P95', [r['stats'][task]['response_p95_ms'] for r in runs])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    for field in ('rgbd', 'clip', 'verify'):
+        source.add_argument('--'+field, type=Path)
+    for field in ('engine', 'lib', 'out'):
+        parser.add_argument('--'+field, type=Path)
+    args = parser.parse_args()
+    if args.verify:
+        verify(json.loads(args.verify.read_bytes()))
+    elif all((args.lib, args.engine, args.out)):
+        bench(args)
+    else:
+        parser.error('supply --engine --lib --out for replay')

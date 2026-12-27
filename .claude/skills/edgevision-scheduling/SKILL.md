@@ -18,3 +18,5 @@ description: J09 检测与传播调度、首现诊断、按需感知、原生前
 - 单测用 `python3 -B -m unittest discover -s tests -p 'test_j09_*.py'`。按模块选同名测试，如 `tests/test_j09_specialists.py`。原生差分需 C++17 或指定动态库，图像测试需 NumPy、OpenCV 和对应 ArUco 支持，单列跳过项。
 
 调用 `tools/j09_board.py` 时每段建立一个 Scheduler，重置 Board。五个配置均包含深度，有有效配对才返回图。`tests/test_j12_map.py` 检查周期请求和 RGB 降级。
+
+七项混合短测见 `tools/j09_mixed.py`。用 `--verify` 复算 `evidence/2026-12-28/visual/repeat-tum.json`。时延截止于逐项 publish 回调。分别统计缺测、超时和延后取样，不把内存回放写成在线采集。

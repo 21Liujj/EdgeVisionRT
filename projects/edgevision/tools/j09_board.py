@@ -98,7 +98,12 @@ class Board:
             return getattr(self, task).step(bgr, i)
         raise ValueError('UNKNOWN_TASK')
 
-    def step(self, scheduler, bgr, i, origin, pair=None):
+    def step(self, scheduler, bgr, i, origin, pair=None, publish=None):
+        """Publish (source frame, task, output) immediately, before slower work.
+
+        The optional synchronous callback is included in each measured cost.
+        A caller waiting for the aggregate return will see the last task's latency.
+        """
         if scheduler.periods != self.periods:
             raise ValueError('PROFILE_CHANGED')
         scheduler.issue(i)
@@ -110,6 +115,8 @@ class Board:
             task, release, deadline = request
             begin = now()
             row = self.run_task(task, bgr, i, pair, results)
+            if publish is not None:
+                publish(i, task, row)
             end = now()
             results[task] = row
             scheduler.record(task, end-begin)

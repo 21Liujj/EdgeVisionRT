@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · J09 混合任务只保留定时轨迹、统计与摘要。TUM 和 DROID 复用已有样本，案例来源列于 projects/edgevision/docs/robot-vision-use-cases.md。
+
 2026-12-28 · J12 仅归档 TUM 与 Open3D Redwood 的样本摘要和区域派生读数。下载源、单位及重建命令见 projects/edgevision/docs/j12-rgbd.md；J09 使用现有 J03/J04 引擎和合成测试。
 
 2026-12-28 · [CPU 预处理与候选提取](projects/edgevision/docs/j09-vision.md)在原有 OpenCV 缩放和 NumPy NMS 间新增自写 C++17 与 NEON 路径及差分测试。

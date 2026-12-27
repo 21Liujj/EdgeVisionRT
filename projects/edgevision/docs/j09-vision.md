@@ -102,3 +102,33 @@ python3 -B tools/j09_native_bench.py --verify evidence/2026-12-28/native
 - [相机运动](../evidence/2026-12-28/visual/ego.json)用角点、稀疏光流、RANSAC 及补偿后的残差提出变化区域。两组合成片段 238 对图中心位移误差 P95 为 0.276 像素。静态背景误报帧 114 → 0 / 119，有前景的命中帧 30 → 119 / 119。这是受控合成平移验证，不能推断真实避障能力。
 - [工位标志](../evidence/2026-12-28/visual/dock.json)用 ArUco 4×4 字典，允许 7 和 23。合成正样本 60 / 60 识别，负样本 0 / 160 误报。输出图像中心位置，尚未验证实物位姿和物理对接。
 - 复测命令为 `python3 -B tools/j09_ego.py` 和 `python3 -B tools/j09_dock.py --cycles 20`，需 OpenCV ArUco。上述测试与机器人视频推理分开计数。
+
+## 5. 让检测和深度按时交付
+
+[机器人业务与视觉任务](robot-vision-use-cases.md)对应不同配置。这里在 Orin Nano 8 GB 上用 `mixed` 同时发起七类请求，检查按时率与代价。以 30 Hz 发布预解码的内存帧，测到进程内回调写入最新结果槽为止。需要低时延的使用方通过 `Board.step(..., publish=...)` 接收带源帧号的即时结果。等所有任务都返回会增加延迟。
+
+- 逐帧检测和深度，运动每 2 帧，标志每 3 帧，姿态和手每 6 帧，分割每 12 帧。每个请求时限为一个自身周期。七项共用同一个线程，手关键点仅在有手候选时运行。
+- 基线 burst 在同一帧集中执行到期项目。spread 优先交付逐帧结果，低频请求按时限排序，依据最近执行时长估计预算，必要时用周期内较新的帧，最后一帧强制执行。超过单帧预算的任务在空闲时提前执行。所有迟到都保留。
+- 每组先跑 6 帧预热，后 5 帧中位耗时初始化估计。每批按 burst、spread、spread、burst 运行，分别做两批。同一输入八次的框、目标区域统计、有效像素数摘要一致。每帧查表验证整图的证据另见 [J12](j12-rgbd.md)。
+
+| 来源和任务 | 集中执行每轮按时 | 错峰每轮按时 | 集中执行各轮 P95 | 错峰各轮 P95 |
+|---|---:|---:|---:|---:|
+| TUM 彩深 640×480，深度 | 21 / 24 | 24 / 24 | 52.67–53.33 ms | 14.90–17.56 ms |
+| TUM 彩深，检测 | 22 / 24 | 24 / 24 | 50.78–51.42 ms | 12.77–15.76 ms |
+| RoboReward DROID 320×192，检测 | 110 / 120 | 120 / 120 | 40.68–40.87 ms | 12.84–13.11 ms |
+| DROID，分割 | 10 / 10 | 10 / 10 | 65.08–70.88 ms | 202.62–208.00 ms |
+
+**代价**　分割请求响应变慢，仍在 400 ms 的实验时限内。按时和内容有效分开计数。DROID 这段只有彩色流，深度均为 `NO_SENSOR`，只测缺测返回。两段都没有手候选或工位标志，不能代表手关键点满负荷、识别准确率或标志识别率。两种策略允许低频任务采样不同的帧，姿态等结果可能改变。
+
+输入用 TUM 的前 24 对和单个 DROID 片段的前 120 帧，后者从原视频加速回放。重复相同输入不增加独立场景数。预解码、预热、单进程，不包含相机、磁盘、ROS、串口或网络，不能由此推出整机持续 30 FPS。板上出现 TensorRT 引擎型号兼容提示及 ONNX Runtime 探测 DRM 失败警告，所测引擎走 TensorRT。须在目标设备重建、复测后部署。
+
+[第一批 TUM](../evidence/2026-12-28/visual/slot-tum.json) · [第一批 DROID](../evidence/2026-12-28/visual/slot-droid.json) · [复测 TUM](../evidence/2026-12-28/visual/repeat-tum.json) · [复测 DROID](../evidence/2026-12-28/visual/repeat-droid.json)。第一批的 `j09_dock.py` 文件末尾多一个空行，复测用仓库版本。复算检查每个周期恰有一次交付、源帧在周期内、时钟和摘要。重跑需要设置 `VPOSE`、`VDET`、`VKPT`、`VSEGMENT` 四个现有 J03/J04 引擎路径，`CLIP` 的 SHA-256 必须与 DROID 报告中的 `source_sha256` 相同。
+
+```bash
+for f in evidence/2026-12-28/visual/{slot,repeat}-{tum,droid}.json; do
+  python3 -B tools/j09_mixed.py --verify "$f"
+done
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B tools/j09_mixed.py --engine "$M3" --lib libev_cpu.so --rgbd "$DATA/tum" --out "$NEW_TUM"
+python3 -B tools/j09_mixed.py --engine "$M3" --lib libev_cpu.so --clip "$CLIP" --out "$NEW_RGB"
+```

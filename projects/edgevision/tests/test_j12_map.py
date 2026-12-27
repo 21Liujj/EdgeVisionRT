@@ -86,6 +86,23 @@ class TestMap(unittest.TestCase):
                 self.assertFalse(plan.pending)
                 self.assertRaises(ValueError, plan.issue, 0)
 
+    def test_immediate_delivery(self):
+        class Seg:
+            def reset(self):
+                pass
+
+            def step(self, task, image, seq):
+                self.before_segment = delivered.copy()
+                return dict(count=0)
+        seg = Seg()
+        delivered = []
+        runner = Board('workcell', lambda _: [], seg)
+        plan = Scheduler(runner.periods, 'burst', 30, dict.fromkeys(runner.periods, 1))
+        im = np.zeros((8, 8, 3), np.uint8)
+        runner.step(plan, im, 0, 0, self.pair, lambda i, t, row: delivered.append((i, t)))
+        self.assertEqual(seg.before_segment, [(0, 'detect'), (0, 'depth')])
+        self.assertEqual(delivered[-1], (0, 'segment'))
+
 
 if __name__ == '__main__':
     unittest.main()

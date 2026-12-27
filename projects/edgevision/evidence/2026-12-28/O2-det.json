@@ -1,0 +1,36 @@
+{
+  "frames": 11865,
+  "boxes": 29566,
+  "empty_frames": 1101,
+  "tracks_sha256": "97ea917eb23d3ee607d9c648738c863a8bdc92484dc4a21737904c75ba026d7c",
+  "mode": "O2",
+  "tasks": 130,
+  "videos": 77,
+  "counts": {
+    "detect": 7792,
+    "track": 3690,
+    "border": 360,
+    "flow": 19,
+    "motion": 3,
+    "scene": 1
+  },
+  "states": {
+    "pressure": 0,
+    "unknown": 0,
+    "protect": 1413
+  },
+  "profiles": {
+    "1": 65,
+    "0": 7,
+    "2": 5
+  },
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "mapping_sha256": "13ec1acc252c29a807abb753c0609c084406c2644e4dc9dbe102327ca3d49b4e",
+  "lib_sha256": "8a6f1566ed18927c4ee90bd6449333fec049fe49ff1c1407ddea151dda98522b",
+  "code_sha256": "b11a18f52dd24ee9d8d19a741d0ac5b8761e70a096d41e1254ffab29f7f81b1e",
+  "dispatch_sha256": "27104464029e6affb57121d2969bbaf516f8a2a791e8dc4ab20c9cb09eeca90d",
+  "plan_sha256": "adf1934d43d09cfbef04cefffdb27045c6be1a0fbfceecf3d95a856145da309b",
+  "seconds": 117.535608706,
+  "joules": 1189.4908391769168,
+  "power_sha256": "eb0055d58ef752674949b0f59f4b866b2bcc170a404962df243ca752b2cfeffe"
+}

@@ -49,7 +49,7 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 | [J12](aerial-robotics.md) | P1 | 单目相对深度、公开 RGB-D、点云、6DoF | J02+J04。先做单目和公开数据回放。分栏报告深度来源、配准和位姿真值 |
 | [J13](j13-public.md) | P0 | 主实验数据 · 光轮智能、RoboReward、DROID、LeRobot | 记录版本、许可、源轨迹和时间轴。盲评任务进度，独立核对指令与截断对照 |
 | [J14](aerial-metrics.md#delivery) | P0 | 交付与长稳 · 回归、功耗、故障恢复、SDK | 冻结 P0 路径，独立复算，分轮完成 30 分钟、2 小时、12 小时及故障演示 |
-| [J15](aerial-manipulation.md) | P2 | 真实机器人操作 · 机械臂、视觉引导、VLA | 后续有平台和标定条件再立项。实物执行和干预单独验收 |
+| [J15](aerial-manipulation.md) | P2 | 实物操作另立项，本项目不做 VLA | 当前交付止于感知和理解，实物执行及干预另定验收 |
 
 ## 工程边界
 

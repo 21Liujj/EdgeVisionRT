@@ -1,41 +1,17 @@
 ---
 name: edgevision-capture
-description: V4L2 单一所有者、帧池、采样与相机恢复。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J01 USB 相机采集、V4L2 帧池、丢帧与拔插恢复。
 ---
 
-# V4L2 单一所有者、帧池、采样与相机恢复
+# 采集与恢复
 
-[阶段入口](../../../projects/edgevision/docs/aerial-data.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
+以下路径相对 `projects/edgevision/`。设备链路查 `src/camera/v4l2_capture.cc`，启停与重连查 `src/camera/v4l2_backend.cc`、`src/control_router.cc`。
 
-J01 优先无改动运行实机流。记录设备、模式、序号、重连和实际速率。样本保存单开一轮，用同一采集者有界复制，统计额外开销和丢弃原因。
-
-## V3.1 工程约束
-
-先读 `projects/edgevision/src/camera/` 中本次涉及的 v4l2_capture 或 v4l2_backend，
-以及对应头文件。设备验收读 [采集记录](../../../projects/edgevision/docs/m2-capture.md)；
-协议要求按需读施工方案第 6 节，不全量加载规范。
-
-- 设备 owner 是唯一 capture worker。先核对 `/dev/v4l/by-id` 或 by-path、节点能力
-  与占用者；显式授权的不稳定路径才允许 videoN。不要复用旧服务或额外打开预览相机。
-- 按驱动实际 width/height/fourcc/stride/sizeimage、REQBUFS 数量和映射长度工作；
-  预算包含驱动映射与自有帧池。仅支持单平面 capture，未支持的格式明确失败。
-- DQBUF → 校验 → 复制到预留容量 slot → 立即 QBUF。无空槽仍需 DQ/QBUF 并计数。
-  driver sequence 缺口、坏 payload、pool drop、READY 淘汰、停止丢弃分别统计。
-- poll 同时监听相机与 eventfd。停止通知不能靠另一线程 close 正在使用的 fd。
-  停止发布、清队列、等消费者 lease、STREAMOFF、munmap、close 完成后才发 Stopped。
-- 启动瞬态错误只能按明确分类有限重试，先清理再重开并增加 generation。
-  busy、非法配置和无设备不可被无限重试掩盖；运行中拔插恢复需单独实测。
-
-Linux 构建加 `-DEDGEVISION_ENABLE_V4L2=ON`，主机默认 OFF 不探测硬件依赖。
-用 `capture_probe.cpp` 和 `run_capture_acceptance.py` 保存真实 metadata、命令和错误。
-fixture、真实短采集、100 次启停、30 分钟及拔插验收分别记账，不能互相替代。
-
-运行中恢复由 ControlRouter 的会话意图驱动：Stopped 后退避重开、换 generation、
-有效首帧后 RUNNING。预算跨一次显式 start 累计，成功不重置；stop 清除会话意图。
-仅稳定设备路径自动恢复。真实观测和参数见 docs/m2-runtime.md；R3 长采集与
-R4/R5 恢复源码不同，不互相套用。人工测试先确认 ready，再观察进程存活期间的事件；
-没有覆盖断连或插回的窗口必须判未通过。症状与处理统一记 journal EV-CAP-003/EV-TEST-001。
-
-R10在真实GPU event pending时实际拔插通过：原lease完成后重开，旧任务无结果，
-新generation继续检测，见docs/m2-executor.md。仍需按版本区分R3采集长窗与后续执行器；
-最终整机长稳归M8。不要因为单项恢复通过就把UVC内核补丁或CUDA优化标为完成。
+- J13 公共机器人视频可直接离线评测。USB 只验证本机采集链路，换机位时仅需毫米坐标的任务才复核桌面映射。
+- 唯一采集线程持有设备。先核对 by-id/by-path、能力与占用者，禁止另开预览。按协商的格式、步长、缓冲数及映射长度核算容量，拒绝未支持的多平面输入。
+- DQBUF 后校验载荷，复制到预留槽并立即 QBUF。无槽也要归还驱动缓冲。单列 sequence 缺口、坏载荷、池满、READY 淘汰和停止丢弃。
+- poll 同时监听 eventfd。停止发布后清队列、等 lease 归还，再 STREAMOFF、解除映射、关闭并确认 Stopped。其他线程不得抢关 fd。
+- 仅稳定设备路径可自动恢复。由路由按错误类别有限退避，每次重开递增 generation，有效首帧后进入 RUNNING。重试预算跨重开累计，显式停止清除意图。
+- Linux 构建启用 `-DEDGEVISION_ENABLE_V4L2=ON`。先在已构建目录执行 `ctest -R '^(capture_recovery|v4l2_capture|v4l2_backend)$' --output-on-failure`。
+- 需实机复测时查 `tools/j01_usb_run.sh` 的参数和 `J01_UPSTREAM_LIB`，用新目录保存原始计数。采样另开一轮，由同一采集者有界复制并计开销。
+- `docs/milestone-2026-12-27.md` 的 J01 短测为 640×360 YUYV，稳态 80 秒 2400 条，全程 READY 淘汰 66 帧、超时 1 次。历史 M2 R10 在途拔插见 `docs/m2-executor.md`，整机长稳另验。

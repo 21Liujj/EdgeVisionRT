@@ -1,0 +1,171 @@
+{
+  "control": "B0",
+  "total": 130,
+  "common_answered": 118,
+  "runs": {
+    "B0": {
+      "correct": 19,
+      "answered": 121,
+      "tp": 0,
+      "fp": 0,
+      "on_time_correct_300_ms": 0,
+      "on_time_correct_350_ms": 17,
+      "common_mae": 1.3983050847457628
+    },
+    "B1": {
+      "correct": 19,
+      "answered": 122,
+      "tp": 0,
+      "fp": 0,
+      "on_time_correct_300_ms": 0,
+      "on_time_correct_350_ms": 15,
+      "common_mae": 1.3983050847457628
+    },
+    "B2": {
+      "correct": 18,
+      "answered": 120,
+      "tp": 0,
+      "fp": 0,
+      "on_time_correct_300_ms": 1,
+      "on_time_correct_350_ms": 12,
+      "common_mae": 1.3983050847457628
+    },
+    "O1": {
+      "correct": 20,
+      "answered": 120,
+      "tp": 0,
+      "fp": 0,
+      "on_time_correct_300_ms": 0,
+      "on_time_correct_350_ms": 16,
+      "common_mae": 1.3728813559322033
+    },
+    "O2": {
+      "correct": 20,
+      "answered": 120,
+      "tp": 0,
+      "fp": 0,
+      "on_time_correct_300_ms": 0,
+      "on_time_correct_350_ms": 16,
+      "common_mae": 1.3898305084745763
+    }
+  },
+  "paired": {
+    "B0": {
+      "B1": {
+        "common_answered": 119,
+        "control_mae": 1.3949579831932772,
+        "candidate_mae": 1.3949579831932772,
+        "delta_mae": 0.0,
+        "all_wrong_to_correct": 3,
+        "all_correct_to_wrong": 3,
+        "all_correctness_flips": 6
+      },
+      "B2": {
+        "common_answered": 119,
+        "control_mae": 1.3949579831932772,
+        "candidate_mae": 1.3949579831932772,
+        "delta_mae": 0.0,
+        "all_wrong_to_correct": 2,
+        "all_correct_to_wrong": 3,
+        "all_correctness_flips": 5
+      },
+      "O1": {
+        "common_answered": 120,
+        "control_mae": 1.3833333333333333,
+        "candidate_mae": 1.3583333333333334,
+        "delta_mae": -0.025,
+        "all_wrong_to_correct": 2,
+        "all_correct_to_wrong": 1,
+        "all_correctness_flips": 3
+      },
+      "O2": {
+        "common_answered": 120,
+        "control_mae": 1.3833333333333333,
+        "candidate_mae": 1.375,
+        "delta_mae": -0.008333333333333333,
+        "all_wrong_to_correct": 2,
+        "all_correct_to_wrong": 1,
+        "all_correctness_flips": 3
+      }
+    },
+    "B2": {
+      "B0": {
+        "common_answered": 119,
+        "control_mae": 1.3949579831932772,
+        "candidate_mae": 1.3949579831932772,
+        "delta_mae": 0.0,
+        "all_wrong_to_correct": 3,
+        "all_correct_to_wrong": 2,
+        "all_correctness_flips": 5
+      },
+      "B1": {
+        "common_answered": 120,
+        "control_mae": 1.4,
+        "candidate_mae": 1.4,
+        "delta_mae": 0.0,
+        "all_wrong_to_correct": 3,
+        "all_correct_to_wrong": 2,
+        "all_correctness_flips": 5
+      },
+      "O1": {
+        "common_answered": 118,
+        "control_mae": 1.3983050847457628,
+        "candidate_mae": 1.3728813559322033,
+        "delta_mae": -0.025423728813559324,
+        "all_wrong_to_correct": 2,
+        "all_correct_to_wrong": 0,
+        "all_correctness_flips": 2
+      },
+      "O2": {
+        "common_answered": 118,
+        "control_mae": 1.3983050847457628,
+        "candidate_mae": 1.3898305084745763,
+        "delta_mae": -0.00847457627118644,
+        "all_wrong_to_correct": 2,
+        "all_correct_to_wrong": 0,
+        "all_correctness_flips": 2
+      }
+    },
+    "O1": {
+      "B0": {
+        "common_answered": 120,
+        "control_mae": 1.3583333333333334,
+        "candidate_mae": 1.3833333333333333,
+        "delta_mae": 0.025,
+        "all_wrong_to_correct": 1,
+        "all_correct_to_wrong": 2,
+        "all_correctness_flips": 3
+      },
+      "B1": {
+        "common_answered": 118,
+        "control_mae": 1.3728813559322033,
+        "candidate_mae": 1.3983050847457628,
+        "delta_mae": 0.025423728813559324,
+        "all_wrong_to_correct": 3,
+        "all_correct_to_wrong": 4,
+        "all_correctness_flips": 7
+      },
+      "B2": {
+        "common_answered": 118,
+        "control_mae": 1.3728813559322033,
+        "candidate_mae": 1.3983050847457628,
+        "delta_mae": 0.025423728813559324,
+        "all_wrong_to_correct": 0,
+        "all_correct_to_wrong": 2,
+        "all_correctness_flips": 2
+      },
+      "O2": {
+        "common_answered": 120,
+        "control_mae": 1.3583333333333334,
+        "candidate_mae": 1.375,
+        "delta_mae": 0.016666666666666666,
+        "all_wrong_to_correct": 1,
+        "all_correct_to_wrong": 1,
+        "all_correctness_flips": 2
+      }
+    }
+  },
+  "inputs_sha256": "732a003d131e3fd39530237c311e5da4c47f78b9d6e54fa412978d93e664da78",
+  "note": "Request-only limits are inclusive. UNKNOWN is incorrect for all-row flips. Run MAE uses the intersection of all runs. Paired MAE uses each pair.",
+  "decisions_sha256": "f6c3e4d981caff79ffe1873d2b5abdf5d88d252e7c51595d74a597780ce04255"
+}

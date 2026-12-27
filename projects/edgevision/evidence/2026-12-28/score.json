@@ -1,0 +1,552 @@
+{
+  "source_sha256": "fa263cb06f75bf82591394c53b835eee7cd926a508fe21a05feaf53bc829423c",
+  "verified_jpegs": 77,
+  "images": 77,
+  "control": "B0",
+  "total": 130,
+  "inputs_sha256": "732a003d131e3fd39530237c311e5da4c47f78b9d6e54fa412978d93e664da78",
+  "runs": {
+    "B0": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_axes": [
+        "reward",
+        "prediction"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          30,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          13,
+          0
+        ]
+      ],
+      "support_by_reward": [
+        48,
+        22,
+        23,
+        16,
+        21
+      ],
+      "abstentions_by_reward": [
+        6,
+        1,
+        0,
+        1,
+        1
+      ],
+      "total": 130,
+      "answered": 121,
+      "abstained": 9,
+      "all_abstained": false,
+      "correct": 19,
+      "absolute_error_sum": 167,
+      "coverage": 0.9307692307692308,
+      "answered_mae": 1.3801652892561984,
+      "answered_accuracy": 0.15702479338842976,
+      "overall_accuracy": 0.14615384615384616,
+      "tp": 0,
+      "fp": 0,
+      "runtime_errors": 0,
+      "model_abstentions": 9,
+      "request_p50_ms": 346.8447,
+      "request_p95_ms": 352.8891,
+      "verified_request_stream": false,
+      "file_sha256": {
+        "predictions.jsonl": "e8217a701116b4af618be3d4cb3842c236250a0f5194ffd91e3ef8c42e5bd4a5",
+        "audit.jsonl": "2ed8f529548e1b18066be318c75d39541540b99fd21b48c3b0c057ec66cb5a73",
+        "run.json": "cdd4d4c7c94a388d552d5f675fd2aa0640e9855aaa85683614f904a17dd4cb81"
+      },
+      "artifacts": {
+        "runner_sha256": "047b6bfdded496793a5ed9a9fbfef2366e11f07eb953276222c5e6225b103031",
+        "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+        "plugin_sha256": "90cf8f5f339ba7322ce35216a00451f7e375c6549a9d94d19c5c2a06cdc8f880",
+        "prompt_code_sha256": "0729d07f45e1701bbec10458e9884b91594bbd5a73cf98858a79b129a14651d8",
+        "parser_sha256": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+        "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+        "request_stream_sha256": "8dce16d13ef6ec139f7cb9281f1499235c799805139f308aeaaebf45a10059e4"
+      }
+    },
+    "B1": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_axes": [
+        "reward",
+        "prediction"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          32,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          12,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          12,
+          0
+        ]
+      ],
+      "support_by_reward": [
+        48,
+        22,
+        23,
+        16,
+        21
+      ],
+      "abstentions_by_reward": [
+        5,
+        2,
+        0,
+        1,
+        0
+      ],
+      "total": 130,
+      "answered": 122,
+      "abstained": 8,
+      "all_abstained": false,
+      "correct": 19,
+      "absolute_error_sum": 172,
+      "coverage": 0.9384615384615385,
+      "answered_mae": 1.4098360655737705,
+      "answered_accuracy": 0.1557377049180328,
+      "overall_accuracy": 0.14615384615384616,
+      "tp": 0,
+      "fp": 0,
+      "runtime_errors": 0,
+      "model_abstentions": 8,
+      "request_p50_ms": 348.72040000000004,
+      "request_p95_ms": 353.9789,
+      "verified_request_stream": false,
+      "file_sha256": {
+        "predictions.jsonl": "bd49751aac7b544e7ae00491c748ba3cf5813bb6d938b823ed313f37b2889af0",
+        "audit.jsonl": "e38afd03ee866d96cb36e0a05988809689138e0e95de60a41b228772ac617e44",
+        "run.json": "e1b772e9a88f919cebcbd59099e68afccd0353cea54cfe26706f82c3f9ef4927"
+      },
+      "artifacts": {
+        "runner_sha256": "047b6bfdded496793a5ed9a9fbfef2366e11f07eb953276222c5e6225b103031",
+        "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+        "plugin_sha256": "90cf8f5f339ba7322ce35216a00451f7e375c6549a9d94d19c5c2a06cdc8f880",
+        "prompt_code_sha256": "0729d07f45e1701bbec10458e9884b91594bbd5a73cf98858a79b129a14651d8",
+        "parser_sha256": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+        "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+        "request_stream_sha256": "9edb63f11f584dda409265d5260013aa9fbc67bfcd77d4848ef401b92bea9d19"
+      }
+    },
+    "B2": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_axes": [
+        "reward",
+        "prediction"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          1,
+          29,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          12,
+          0
+        ]
+      ],
+      "support_by_reward": [
+        48,
+        22,
+        23,
+        16,
+        21
+      ],
+      "abstentions_by_reward": [
+        7,
+        2,
+        0,
+        1,
+        0
+      ],
+      "total": 130,
+      "answered": 120,
+      "abstained": 10,
+      "all_abstained": false,
+      "correct": 18,
+      "absolute_error_sum": 168,
+      "coverage": 0.9230769230769231,
+      "answered_mae": 1.4,
+      "answered_accuracy": 0.15,
+      "overall_accuracy": 0.13846153846153847,
+      "tp": 0,
+      "fp": 0,
+      "runtime_errors": 0,
+      "model_abstentions": 10,
+      "request_p50_ms": 347.61154999999997,
+      "request_p95_ms": 351.9039,
+      "verified_request_stream": false,
+      "file_sha256": {
+        "predictions.jsonl": "31f75a30dc49d6979abb48ed29c15ffa2c3d4b429bf7c5ef81ddc1178e4027e2",
+        "audit.jsonl": "afd37bf2c67081e69b5ffd75af82dd809c30a51faa517abe2673bcde870979f6",
+        "run.json": "5b38472a738dcc197bb0ab7997c00a00a8f5c28dbe3b03e7c69e65e2d5b34dd3"
+      },
+      "artifacts": {
+        "runner_sha256": "047b6bfdded496793a5ed9a9fbfef2366e11f07eb953276222c5e6225b103031",
+        "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+        "plugin_sha256": "90cf8f5f339ba7322ce35216a00451f7e375c6549a9d94d19c5c2a06cdc8f880",
+        "prompt_code_sha256": "0729d07f45e1701bbec10458e9884b91594bbd5a73cf98858a79b129a14651d8",
+        "parser_sha256": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+        "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+        "request_stream_sha256": "98d40b1668816292b0faacda191bc453fee3aa147d8bd47afc0fb808028eb816"
+      }
+    },
+    "O1": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_axes": [
+        "reward",
+        "prediction"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          29,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          13,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          13,
+          0
+        ]
+      ],
+      "support_by_reward": [
+        48,
+        22,
+        23,
+        16,
+        21
+      ],
+      "abstentions_by_reward": [
+        6,
+        1,
+        0,
+        2,
+        1
+      ],
+      "total": 130,
+      "answered": 120,
+      "abstained": 10,
+      "all_abstained": false,
+      "correct": 20,
+      "absolute_error_sum": 163,
+      "coverage": 0.9230769230769231,
+      "answered_mae": 1.3583333333333334,
+      "answered_accuracy": 0.16666666666666666,
+      "overall_accuracy": 0.15384615384615385,
+      "tp": 0,
+      "fp": 0,
+      "runtime_errors": 0,
+      "model_abstentions": 10,
+      "request_p50_ms": 348.92364999999995,
+      "request_p95_ms": 354.8752,
+      "verified_request_stream": false,
+      "file_sha256": {
+        "predictions.jsonl": "efa86b3de5207650c743950680d635091f72dbc4fefca68869b1a6941253a50f",
+        "audit.jsonl": "3652a158df9c3c724faa61c9aafa13cca54485ea76c6b456b449cf37e9791096",
+        "run.json": "64a826283cf7f617556c8de24e5b67601a1ec073b1a808d9eabd1de8aca44e6a"
+      },
+      "artifacts": {
+        "runner_sha256": "047b6bfdded496793a5ed9a9fbfef2366e11f07eb953276222c5e6225b103031",
+        "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+        "plugin_sha256": "90cf8f5f339ba7322ce35216a00451f7e375c6549a9d94d19c5c2a06cdc8f880",
+        "prompt_code_sha256": "0729d07f45e1701bbec10458e9884b91594bbd5a73cf98858a79b129a14651d8",
+        "parser_sha256": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+        "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+        "request_stream_sha256": "e889eeba3534829933ccfd8e6be0ae4cb06b89c540c46cbe29f5a4fe129d2283"
+      }
+    },
+    "O2": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_axes": [
+        "reward",
+        "prediction"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          28,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          12,
+          0
+        ]
+      ],
+      "support_by_reward": [
+        48,
+        22,
+        23,
+        16,
+        21
+      ],
+      "abstentions_by_reward": [
+        6,
+        1,
+        0,
+        2,
+        1
+      ],
+      "total": 130,
+      "answered": 120,
+      "abstained": 10,
+      "all_abstained": false,
+      "correct": 20,
+      "absolute_error_sum": 165,
+      "coverage": 0.9230769230769231,
+      "answered_mae": 1.375,
+      "answered_accuracy": 0.16666666666666666,
+      "overall_accuracy": 0.15384615384615385,
+      "tp": 0,
+      "fp": 0,
+      "runtime_errors": 0,
+      "model_abstentions": 10,
+      "request_p50_ms": 348.47275,
+      "request_p95_ms": 354.7842,
+      "verified_request_stream": false,
+      "file_sha256": {
+        "predictions.jsonl": "ad2f8454870a87f0a6a0479d5579fcedde43793b7ab6682846331a6935ee9334",
+        "audit.jsonl": "6a5fe91f498038f75c504f5f730d861fb76e7b03f961e68adb23d4469418f697",
+        "run.json": "a165640fd836065a02953b6253dfa2a279b00d23622df74a8f3d4d53d098adb3"
+      },
+      "artifacts": {
+        "runner_sha256": "047b6bfdded496793a5ed9a9fbfef2366e11f07eb953276222c5e6225b103031",
+        "binary_sha256": "45c3f30351029b877339172ed19792fa6a9351219d8d402d28d37683969943e9",
+        "plugin_sha256": "90cf8f5f339ba7322ce35216a00451f7e375c6549a9d94d19c5c2a06cdc8f880",
+        "prompt_code_sha256": "0729d07f45e1701bbec10458e9884b91594bbd5a73cf98858a79b129a14651d8",
+        "parser_sha256": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+        "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+        "request_stream_sha256": "7d7bf5ac5a80c0b944aae03b2ae3d7419e4dc036e30d10b389946b34ecbb82a6"
+      }
+    }
+  },
+  "paired": {
+    "B1": {
+      "common_answered": 119,
+      "control_mae": 1.3949579831932772,
+      "candidate_mae": 1.3949579831932772,
+      "delta_mae": 0.0,
+      "better": 4,
+      "worse": 4,
+      "tied": 111,
+      "prediction_flips": 8,
+      "completion_gained": 0,
+      "completion_lost": 0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 2,
+      "answer_gained": 3,
+      "answer_lost": 2
+    },
+    "B2": {
+      "common_answered": 119,
+      "control_mae": 1.3949579831932772,
+      "candidate_mae": 1.3949579831932772,
+      "delta_mae": 0.0,
+      "better": 4,
+      "worse": 5,
+      "tied": 110,
+      "prediction_flips": 9,
+      "completion_gained": 0,
+      "completion_lost": 0,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 2,
+      "answer_gained": 1,
+      "answer_lost": 2
+    },
+    "O1": {
+      "common_answered": 120,
+      "control_mae": 1.3833333333333333,
+      "candidate_mae": 1.3583333333333334,
+      "delta_mae": -0.025,
+      "better": 5,
+      "worse": 2,
+      "tied": 113,
+      "prediction_flips": 7,
+      "completion_gained": 0,
+      "completion_lost": 0,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 1,
+      "answer_gained": 0,
+      "answer_lost": 1
+    },
+    "O2": {
+      "common_answered": 120,
+      "control_mae": 1.3833333333333333,
+      "candidate_mae": 1.375,
+      "delta_mae": -0.008333333333333333,
+      "better": 3,
+      "worse": 3,
+      "tied": 114,
+      "prediction_flips": 6,
+      "completion_gained": 0,
+      "completion_lost": 0,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 1,
+      "answer_gained": 0,
+      "answer_lost": 1
+    }
+  },
+  "note": "TP/FP use prediction 5. MAE and flips compare common answers. Delta is candidate minus control. Answer gains/losses use all rows. Request latency includes all measured rows excluding repeat controls. P50 is median and P95 is nearest rank."
+}

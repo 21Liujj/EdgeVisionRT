@@ -1,16 +1,12 @@
 ---
 name: edgevision-gestures
-description: J05 手势与连续操作时序建模。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J05 手势事件、驻留和取消规则或因果 TCN 对照。
 ---
 
-# J05 手势与连续操作时序建模
+# J05 连续手势与动作时序
 
-[阶段入口](../../../projects/edgevision/docs/aerial-indoor.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
-
-在 5070 上训练因果 TCN，冻结人、场次、物体组合的留出划分，与 FSM 对照。对接近、拿取、移动、放置、撤回单列事件得分。用前缀回放验证判断不引用未来帧，在 Jetson 上重新测端到端延迟。
-
-先用关键点几何和时间阈值定义候选、停留、确认、取消与冷却。以采集时间累计，禁止把固定帧数当固定时长。
-
-对照轻量 TCN 或 GRU 时检查仅用历史窗口、采样间隔、缺失关节与训练测试人员隔离。锁定触发阈值后测试。
-
-回放停顿、擦过、抖动、取消与确认冲突、掉帧、长遮挡。每个有效动作仅提交一次，给出决策延迟、负例误触发和漏报。
+- 在 `projects/edgevision/` 读 `tools/j05_interaction.py` 的 `synthetic`、`replay` 与 `train`。状态机和因果模型分别在 `perception/edgevision_perception/interaction.py` 与同目录 `tcn.py`。
+- 用帧时间 `t_s` 计算接近、驻留、确认、取消和冷却。回放擦过、停顿、抖动、掉帧、长遮挡、重复帧、冲突与换代。同一有效动作只报一次。
+- 运行 `python3 -B tests/test_j05_interaction.py`。因果性测试需要 PyTorch，检查修改未来帧后历史输出不变。记录跳过项。
+- 用获准且带时序标注的人手序列，按人、场次、物体组合隔离训练和留出组。标明采样间隔与缺失关节，冻结阈值后同组比较 FSM 与 TCN。
+- 分事件报告误触发、漏报、F1 和板端决策延迟。`train --smoke` 只检验合成训练流程，尚缺真实留出对照。

@@ -1,14 +1,17 @@
 ---
 name: edgevision-comms
-description: J06 F407 定时器、UART DMA、FreeRTOS 与光学回执。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J06 STM32F407 串口协议、复位重握手、时间映射与 LED 光学回执。
 ---
 
-# J06 F407 定时器、UART DMA、FreeRTOS 与光学回执
+# J06 串口与对时
 
-[阶段入口](../../../projects/edgevision/docs/aerial-robot-comms.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
+以下路径和命令相对 `projects/edgevision/`。
 
-先确认板型、接口、电平、固件备份和可复现构建。开板前用伪终端验证协议版本、端序、长短包、CRC、粘包、截断和超时。
-
-按 boot_id / seq 配对，硬件计时器记 LED 切换至完整回执。单个刺激在途，要求真实视觉变化。测试计数回绕、重复、复位、慢读与串口断连。
-
-给总刺激、漏回、旧回执、抖动、任务水位和外部响应分布。保留仿真与硬件分表，IMU 或 CAN 依设备加入。
+- 帧格式查 `tools/j06_protocol.py`，审计查 `tools/j06_serial.py`，Linux 模拟端查 `tools/j06_pty.py`。
+- 离线先跑 `python3 -B tests/test_j06_serial.py`。日志复算用 `python3 -B tools/j06_serial.py audit --log "$LOG" --out "$NEW"`。
+- wire v1 小端，核对长度、CRC、粘包、截断、重复和回绕。无 boot_id，按 HELLO 换代、session 与请求编号配对。
+- 重连即丢弃旧时钟，至少三组新 TIME 对后再核验映射。报告缺配数、往返分位和首次有效关联，分开主机与 MCU 时钟。
+- `docs/j06-hardware.md` 实板 238/239 配对，一次复位从新 HELLO 到有效关联 2,095 ms。IMU 偏差和拔插待验。
+- `tools/j06_clock_start.patch` 作用于外部主机探针。按 `docs/j06-clock-start.md` 核对版本，PTY 仅测首个 t1 到第三个 t4。
+- 接板前核对板型、电平、串口归属、RTS/DTR、固件备份与构建。光学实验单刺激在途，硬件计时器量 LED 切换至视觉变化后完整回执，单列漏回和旧回执。
+- CAN 与 Modbus 查 `edgevision-industrial-bus`，屏幕同步查 `edgevision-display`。

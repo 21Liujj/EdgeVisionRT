@@ -1,0 +1,36 @@
+{
+  "input_frames": 300,
+  "evicted": 0,
+  "expired": 0,
+  "late": 12,
+  "on_time": 288,
+  "on_time_hz": 28.8,
+  "elapsed_ns": 10000000000,
+  "detections": 154,
+  "tracked": 146,
+  "deadline_ns": 33333333,
+  "max_on_time_gap_ms": 157.21913,
+  "max_backlog": 2,
+  "age_ms": {
+    "50": 12.696265,
+    "95": 23.96811,
+    "99": 76.438281
+  },
+  "flags": {
+    "pressure": 0,
+    "unknown": 0,
+    "protect": 0
+  },
+  "mode": "B2",
+  "profile": 0,
+  "clip_sha256": "e884d6bafc21de7d63f7263ae39fdf96e42095ad18fb35e4eceb0f7acd7521ca",
+  "paced_hz": 30,
+  "source_hz": 10,
+  "stall_ms": 74,
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "lib_sha256": "8a6f1566ed18927c4ee90bd6449333fec049fe49ff1c1407ddea151dda98522b",
+  "code_sha256": "9d06fc77675858626d085f84bd70cfda3e293816ccf15f01b477fe0b67364335",
+  "trace_sha256": "ab0e774d3eee4a0b8b074377c872e06b42fcabe247b34c45cb2be130c87420ff",
+  "answers": {},
+  "review": null
+}

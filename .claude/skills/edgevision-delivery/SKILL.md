@@ -1,31 +1,16 @@
 ---
 name: edgevision-delivery
-description: J07 / J14 SDK、设备恢复和长稳交付。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J07 独立 SDK 消费、J14 系统交付、分级长稳和故障恢复验收。
 ---
 
-# J07 / J14 SDK、设备恢复和长稳交付
+# J07 与 J14 交付
 
-[阶段入口](../../../projects/edgevision/docs/aerial-job-extensions.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
+以下路径和命令相对 `projects/edgevision/`。
 
-验证无 ROS 样例和独立消费者。冻结模型、标定、配置、二进制与测试清单。逐级 30 分钟、2 小时、12 小时，核对资源走势及首次有效恢复。
-
-## V3.1 工程约束
-
-静态站源码在 `projects/edgevision/site/dist/`，用户要求简洁系统工具风格。
-实时设备控制台、RTSP 和部署按施工方案第 12–13 节及第 16 节验收，不用静态页面替代。
-
-- 页面只展示已证实数字与阶段；未知值用空缺/待验证。README、页面和 progress
-  保持一致，区分上游复用、个人修改、静态证据和实时硬件状态。
-- Web 调同一 ControlRouter。浏览器断开不停止相机；预览、编码、网络和磁盘不得
-  阻塞采集热路径，各自限频、有界缓存，异常落在明确边界。
-- Orin Nano 的编码能力按实测说明，不能把预留 nvv4l2h264 参数写成 NVENC 已验证。
-- 保留现有旧服务及其工作区。新部署先确认端口、相机 owner、版本与配置路径；
-  不用 blanket reset/pull/clean 覆盖板端未提交修改、模型和证据。
-- 长稳独立保存 run_id、真实起止、退出原因、资源序列和原始日志。
-  正常长稳不叠加无关故障；30min/2h/12h 各自验收。后台启动后继续跟踪到结果，
-  不把任务仍在跑写成通过。
-
-发布前做对应链接、布局或真实接口验证。精确 Git 暂存个人路径，保留上游大小写
-碰撞造成的工作区噪声；证据包装和状态同步再读 evidence skill。
-
-J01 主机复测按 `projects/edgevision/docs/j01-host-retest.md`；`j01_run_host.sh` 失败时也返回 0（EV-J01-004）。
+- SDK 见 `docs/j07-sdk.md`。启用 `EDGEVISION_INSTALL_PERCEPTION_SDK` 后，从安装目录单独构建 `examples/perception_consumer/`，核对正常帧、回退、缺字段和空输入。
+- 离线检查用 `python3 -B tests/test_j14_run.py`。已有回放目录用 `python3 -B tools/j14_run.py verify "$RUN"`，仅按需查 `docs/j14-replay.md`。
+- `tools/j14_soak.py` 的 80 轮、38,400 帧是 CPU 缓存一致性证据。实时相机、持续 GPU、功耗和掉线恢复另验。
+- 按 `docs/aerial-metrics.md` 的 J14 节冻结 P0 配置、模型、标定、SDK、节奏和预算。30 分钟、2 小时、12 小时分别记录 run_id、起止、退出原因、温度、功耗、内存、最长空窗及原始日志。未结束不计通过。
+- 故障另轮注入，量解除至首个新鲜合法结果，核查陈旧提交、重复提交和未恢复数。交付独立复算、环境锁、部署与回退步骤。
+- 部署核对端口、配置和唯一相机所有者，保留旧服务与用户修改。Web 走 ControlRouter，断开浏览器不停止采集。预览、编码和写盘限频且有界。
+- `site/dist/` 只展示已验证的静态证据，核对页面与台账。实时控制台、RTSP 与硬件编码逐项实测，不能从参数推断 NVENC 能力。

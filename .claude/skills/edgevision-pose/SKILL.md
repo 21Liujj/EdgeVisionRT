@@ -1,19 +1,12 @@
 ---
 name: edgevision-pose
-description: J03 人体 Pose、手部 21 点与滤波验证。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J03 人体姿态、手部 21 点、手腕补框与 One Euro 滤波。
 ---
 
-# J03 人体 Pose、手部 21 点与滤波验证
+# J03 人与手
 
-[阶段入口](../../../projects/edgevision/docs/aerial-decisions.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
-
-YOLOv8n-Pose 人体点位按 X01-A 计 OKS，MediaPipe 掌框与手部关键点按 PCK 分开计。比较 One Euro 前后的静止抖动和运动滞后，区分全身和手部特写。
-
-先查参考模型的权重来源、许可、输入方向、掌框定义和输出顺序，保留原版运行。对齐镜像、左右手、置信度、手指编号和 ROI 回映。
-
-按可见、局部遮挡、小手、左右手交叉分桶。记录 PCK 归一化尺度、阈值、可见分母、指尖误差、静止抖动与丢失时长。无可见点必须拒绝。
-
-训练或导出只改一个变量。交付有许可的脱敏叠图、原始预测、错点归因及对后续选择的影响。
-
-现有实现 `tools/j03_pose.py`（YOLOv8n-Pose + RTMPose-Hand）。SimCC 低分不能可靠指示遮挡（journal EV-J03-002）。
-21 点真值评测用 `tools/j03_eval.py`（COCO-WholeBody，非商用研究许可）；端到端瓶颈是手检测召回（EV-J03-003）。
+- 在 `projects/edgevision/` 查 `tools/j03_pose.py` 的 YOLOv8n-Pose、手检测和 RTMPose-Hand。用 `tools/j03_eval.py` 评估公开 COCO-WholeBody，遵守非商用研究许可。
+- 核对权重、输入方向、左右手、点序与原图回映。人体报 OKS AP。手部 PCK 用标注手框长边归一化，单列指尖、小手、遮挡和无有效点。
+- 分开报告真值手框与端到端结果。手腕补框曾使召回从 15.4% 到 57.9%，仍有漏手和遮挡后换号。SimCC 分数不能独立判遮挡。
+- 对照 `perception/edgevision_perception/one_euro.py` 前后静止抖动和动作滞后。缺失或时间断档时检查滤波重置。
+- 运行 `python3 -B tests/test_j03_geometry.py` 验证几何与滤波，需 NumPy 和 OpenCV。跨板同源精度另见 `docs/aerial-cross-platform-ai.md`。

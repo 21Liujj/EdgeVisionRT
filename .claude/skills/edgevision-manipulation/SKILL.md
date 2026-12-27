@@ -1,16 +1,13 @@
 ---
 name: edgevision-manipulation
-description: J13 机器人示教回放和 J15 实机扩展。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J13 公开机器人数据接入、盲评与示教回放，J15 实机执行边界。
 ---
 
-# J13 机器人示教回放和 J15 实机扩展
+# J13 公开数据主线与 J15 实机扩展
 
-[阶段入口](../../../projects/edgevision/docs/aerial-manipulation.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
-
-J13 按原轨迹隔离 DROID、RoboReward，核对 LeRobot 观察与动作时间，分开真实失败、截断、改写指令和人工示范。无需机械臂。J15 单独立项后才涉及手眼标定、VLA 与执行反馈。
-
-先审查时钟与坐标可用性、示教授权、轨迹完整性和操作平台。严格区分预测动作、执行反馈和实际任务结果。
-
-以任务分割离线示教，检查时间错位、未来信息泄漏和未见场景。先做回放与受限评测，再按具体授权处理实体执行。
-
-交付数据字典、失败回放、边界与回退。P1 回放和 P2 实机扩展独立记录，均不阻塞 J14 的 P0 交付。
+- 在 `projects/edgevision/` 先读 `docs/j13-public.md`、`docs/j13-flow.md`。J13 为 P0，优先公开数据，无需现场拍摄。核对许可、版本、原划分和文件哈希。
+- 光轮智能 LeRobot 样例用 `tools/j13_lerobot.py` 检查双视角、动作和状态的时间、单位及缺失。不能把记录偏移当硬件延迟。
+- RoboReward 验证集 DROID 子集按源轨迹隔离，区分改写、截短和真实失败。用 `tools/j13_flow.py` 生成片内轨迹，`tools/j13_resident.py` 盲推，`tools/j13_flow_score.py` 独立评分。真值不进推理端。
+- 在固定任务上分开比较终帧、六帧和附加轨迹。在线前缀只用当时可见信息。报告共同作答 MAE、全量命中、拒答、完成召回与误报。
+- 运行 `python3 -B evidence/2026-12-27/flow/verify.py` 复算摘录。28 组 130 条是开发诊断集，六帧完成召回 0/21。原始多视角、人工复核及独立留出仍待补。
+- J15 为 P2，另核平台授权、手眼标定和实际反馈。禁止将进度分、回放或预测动作当成执行确认。

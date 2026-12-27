@@ -1,18 +1,16 @@
 ---
 name: edgevision-replay
-description: J01 双端回放、J11 操作切片与具身数据质检。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J01 固定图双端复现、输入清单、张量差异与检测一致性核查。
 ---
 
-# J01 双端回放、J11 操作切片与具身数据质检
+# J01 固定输入复现
 
-[阶段入口](../../../projects/edgevision/docs/aerial-data.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
+以下路径和命令相对 `projects/edgevision/`。
 
-J11 按[任务协议](../../../projects/edgevision/docs/aerial-task.md)保留片段边界、源帧与许可。核对曝光、模糊、手部出画、冻结、时间戳和丢帧。对照人工抽检报告边界偏差、检出与误剔。按原轨迹划分后再派生片段，人工复核前的模型描述不能当真值。
-
-先建只读原图、清单、真值和预测四个边界。记录来源许可、场次、实例、时钟、尺寸、文件与解码 RGB 的 SHA256。空桌、单杯瓶、两同类和手遮挡均需列出覆盖数。人工注入和真实图分层。
-
-校验输入大小、路径、去重、映射、序列和缺失标签。两端共享清单和规范化输入，比较从原图到张量、原始输出、阈值后结果的第一处偏差。样本缺失不能缩小分母。
-
-标注与模型输出隔离。回放工具可仅依赖主机夹具，保存逐帧结果和汇总。验收覆盖损坏图、重复 ID、无标注、空检测、重排、哈希不符与非零失败退出。
-
-J01 工具：`projects/edgevision/tools/j01_{dataset,host_reference,compare,stats}.py`，运行/离线脚本 `j01_*.sh`，CTest `j01_tools`。板端探针必须显式设 `LD_LIBRARY_PATH` 到修复版上游库（journal EV-J01-001）。张量探针要求 ≥20 张语料。
+- `tools/j01_dataset.py` 管理输入，`tools/j01_host_reference.py` 跑主机参考，`tools/j01_compare.py` 定位差异，`tools/j01_stats.py` 复算时序。
+- 最小夹具用 `python3 -B tests/test_j01_tools.py`。缺 NumPy 或 OpenCV 时退出 77 表示跳过。检查损坏图、重复 ID、漏项、重排、空检测和摘要不符。
+- 原图只读，清单、真值和预测分开。记录许可、场次、尺寸、时间来源、文件及解码 RGB 的 SHA-256，按原始场次分组，保留完整分母。
+- 双端固定同一清单，按解码、张量、原始输出、阈值及 NMS 定位首个偏差。确认实际 CPU/CUDA 执行，合成样例与真实样本分别报告。
+- 5070 复测看 `docs/j01-host-retest.md`。旧 `tools/j01_run_host.sh` 打包成功可能掩盖失败，核对 CTest 与推理退出码。板侧探针通过 LD_LIBRARY_PATH 指向修复库（EV-J01-001），张量探针至少 20 张。
+- COCO 全量见 `tools/j01_coco_full.py` 和 `docs/j01-coco-full.md`。FP16 在 5,000 张图上 bbox AP 为 37.33%。无标注视频仅评一致性，PTQ 校准集与验证集隔离。
+- 公开机器人视频查 `edgevision-datasets`，动作切片、人工质检和任务判断查 `edgevision-task-eval`。

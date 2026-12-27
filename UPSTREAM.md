@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · [J09 对照](projects/edgevision/docs/j09-scheduling.md)复用上一轮 teetone/RoboReward 验证子集、M3 引擎、OpenCV 光流和千问接口。新增 C++ 调度规则、Python 回放与评测、匿名数值证据、[开发技能索引](projects/edgevision/AGENTS.md)与离线检查均为本项目 AI 辅助实现。根目录原工程说明移至 docs/legacy-daemon-*.md，按需查阅。未引入新的第三方模型。
+
 2026-12-27 · [同批机器人回放](projects/edgevision/docs/j13-flow.md)继续使用下列 teetone/RoboReward 固定验证划分。新增 CSV 仅含行号和本项目推理数据。视觉结构修改基于已有 Qwen3-VL-2B-Instruct 导出和本机 TensorRT Edge-LLM 构建工具。轻量调度使用 OpenCV LK。新增 [本地诊断 Agent](projects/edgevision/docs/agent-products.md)、MCP stdio 子集、证据和测试均为本项目 AI 辅助实现。无权重、私有 SDK 或个人采集内容。
 
 ## 2026-12-27 · 公开机器人评测、工位总线与离线交付

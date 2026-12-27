@@ -1,14 +1,16 @@
 ---
 name: edgevision-resume
-description: 状态核查、恢复开发与证据交接。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: 续接 EdgeVisionRT 开发，按任务核实阶段、工作区版本与验收证据。
 ---
 
-# 状态核查、恢复开发与证据交接
+# 按需恢复开发
 
-[阶段入口](../../../projects/edgevision/docs/aerial-progress.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
+感知工程位于 `projects/edgevision/`，以下路径相对该目录。
 
-以 perception-v2 的阶段台账为准。先核对 Git 根、分支、HEAD、未提交改动、稀疏检出、子模块和工作区版本锁。旧同名 J 阶段与 M 系列验收分开。用户查询状态时只读。开发前查任务所需硬件、现存进程和上一轮退出码。
-
-J01 先读 [施工单](../../../projects/edgevision/docs/aerial-claude.md)。在 5070 主机跑原有 CTest，核实实际推理设备。Jetson 查目标机身份、实际编译文件、运行库和相机 owner。入口不可用时先交付回放、单测和可复跑命令。
-
-每轮报告已验、待验、受阻、证据目录与下一条命令。处理意外改动时保留用户差异，不清理其他项目。
+1. 从最新用户目标确定一个阶段。按 `AGENTS.md` 选择相关技能。状态查询只读，应用层 Agent 已暂停，不启动服务或模型。
+2. 只查 `docs/aerial-progress.md` 当前总览的对应行，如 `rg -n -m 1 '^\| .*J10 ' docs/aerial-progress.md`。需确认退出条件时查 `docs/aerial-roadmap.md` 同阶段。
+3. 继续施工查 `docs/learning_checkpoint.md` 的相关小节；核准验收查 `docs/progress.md`。旧 M 系列、旧 J 编号和历史快照分开。文档冲突时核对对应源码和最近证据。
+4. 改动前用 `git rev-parse --show-toplevel HEAD` 和 `git status --short --branch -- .` 核对工作区。仅在路径缺失或依赖相关时查稀疏检出、子模块和版本锁。
+5. 只打开所需源码、对应测试和一个实验记录。板侧任务另核对运行文件、依赖、既有进程和设备归属。设备不可用时先做离线验证，注明实测范围。
+6. 保留用户修改、上游大小写差异和旧板端工作区，避免批量清理或暂存。技能正文在 `../../.agents/skills/`，镜像按仓库要求同步。
+7. 交接只列已验、待验、阻塞、证据位置和下一步。新实验归档查 `edgevision-evidence`。

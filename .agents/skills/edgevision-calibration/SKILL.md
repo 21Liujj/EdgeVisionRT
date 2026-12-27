@@ -1,16 +1,14 @@
 ---
 name: edgevision-calibration
-description: J02 相机标定、平面定位和已知尺度位姿。用于 EdgeVisionRT 机器人端侧视觉感知工程。
+description: J02 相机内参、桌面单应、移机复核或标记 PnP。
 ---
 
-# J02 相机标定、平面定位和已知尺度位姿
+# J02 相机与平面定位
 
-[阶段入口](../../../projects/edgevision/docs/aerial-robotics.md) · [进度](../../../projects/edgevision/docs/aerial-progress.md) · perception-v2
-
-单应检查点与标记 PnP 分开验收。核对标记真实边长、坐标轴、平面多解和独立真值。周末优先完成内参与桌面检查点，未测项目单列。
-
-核对工作模式、焦距状态、棋盘格尺度与角点顺序。多位置采集，按视角留出独立检查点。用原图和去畸变图分别说明坐标定义，避免重复矫正。
-
-拟合桌面单应，明确矩阵方向、单位和轴。回放像素往返、边界、共线退化、镜像、分辨率变化和相机移动。只对桌面锚点输出毫米坐标。
-
-保存标定版本、重投影分布、独立点 P95 和无效率。离面指尖、悬空物、超范围及无效标定返回像素与原因。
+- 在 `projects/edgevision/` 查 `tools/j02_calibrate.py` 的 `calibrate`、`fit_desk`、`locate` 和 `marker_pose`。公开回放先用数据集内参。
+- 核对成像模式、对焦、裁剪、格长和角点顺序。明确原图与去畸变坐标、单应方向、轴及毫米单位，避免重复校正。
+- 无打印机时用 [屏幕棋盘格](../../../projects/edgevision/templates/j02_capture.md)。屏幕固定，移动相机整体，停稳再取样。板载镜头随开发板一起移动。9×6 为内角点数量，物理格长以屏显实测为准。相机之间不得共用标定参数。
+- 单应只用于有效区内的桌面接触点。离面、越界、移机或模式改变时退回像素并记录原因。用 `tools/j02_desk_check.py` 复核，步骤见 `docs/j02-desk-check.md`。
+- 原机位四个独立检查点最大误差 3.16 mm。新机位需重验。另报留出重投影误差、平面误差 P95 和无效率。
+- PnP 另核已知标记边长、坐标轴、多解与正深度。缺独立真值时只报投影残差。
+- 运行 `python3 -B tests/test_j02_calibration.py`，需 NumPy 和带 ArUco 的 OpenCV。合成测试只验数学与拒绝路径。

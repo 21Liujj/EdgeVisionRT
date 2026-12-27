@@ -1,0 +1,152 @@
+[
+  {
+    "run": "base1",
+    "measured_count": 758,
+    "qps": 251.913,
+    "times_sha256": "2b3753103d7771f63433b3241ecf6b1a7beb9ce6cc5913362ffccbbe5b1da083",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        3.96167,
+        3.96826,
+        3.97192
+      ],
+      "latencyMs": [
+        4.44519,
+        4.45337,
+        4.46191
+      ],
+      "enqueue_ms": [
+        1.26,
+        1.31,
+        1.35
+      ]
+    },
+    "enqueue_median_ms": 1.26245
+  },
+  {
+    "run": "graph1",
+    "measured_count": 849,
+    "qps": 282.068,
+    "times_sha256": "1d75c7e8351d8113fab7ee7891800edfb7a6ce70edd53514b23da5db8337fb9b",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        3.53906,
+        3.54553,
+        3.54785
+      ],
+      "latencyMs": [
+        4.01953,
+        4.0448,
+        4.05225
+      ],
+      "enqueue_ms": [
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "enqueue_median_ms": 0.00610352
+  },
+  {
+    "run": "graph2",
+    "measured_count": 848,
+    "qps": 281.975,
+    "times_sha256": "470732f15d0a2f7965690bd004210f502d9d4847a3453777f3d5c4b37b936475",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        3.53931,
+        3.54956,
+        3.55225
+      ],
+      "latencyMs": [
+        4.02502,
+        4.04504,
+        4.05322
+      ],
+      "enqueue_ms": [
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "enqueue_median_ms": 0.00610352
+  },
+  {
+    "run": "base2",
+    "measured_count": 754,
+    "qps": 250.34,
+    "times_sha256": "a0b6c24f7ee9eb62c001a71caee9f1ed14121bed2658d49cac5e32f7be1d6858",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        3.98682,
+        3.99426,
+        3.99658
+      ],
+      "latencyMs": [
+        4.48059,
+        4.49023,
+        4.49402
+      ],
+      "enqueue_ms": [
+        1.29,
+        1.34,
+        1.35
+      ]
+    },
+    "enqueue_median_ms": 1.28796
+  },
+  {
+    "run": "base3",
+    "measured_count": 751,
+    "qps": 249.426,
+    "times_sha256": "e7b10273492af83769b63f9813e9b665c94ba8b2d89240ce2d03707f06b863dc",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        4.00146,
+        4.00879,
+        4.01123
+      ],
+      "latencyMs": [
+        4.49805,
+        4.50989,
+        4.5144
+      ],
+      "enqueue_ms": [
+        1.29,
+        1.34,
+        1.43
+      ]
+    },
+    "enqueue_median_ms": 1.29199
+  },
+  {
+    "run": "graph3",
+    "measured_count": 851,
+    "qps": 282.588,
+    "times_sha256": "2d2733cc20e31078147145c58e59a43c39bc3a76acf993e01798091486a40574",
+    "output_sha256": "0092c9c7c6369042d7d9bcef0e91ce18355f685fd50c09944532f4e6ef8fbb38",
+    "quantiles": {
+      "computeMs": [
+        3.53198,
+        3.53943,
+        3.54199
+      ],
+      "latencyMs": [
+        4.00842,
+        4.02539,
+        4.03284
+      ],
+      "enqueue_ms": [
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "enqueue_median_ms": 0.00610352
+  }
+]

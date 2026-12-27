@@ -1,5 +1,7 @@
 # 2026-12-27 可复算实验摘录
 
+[全量 COCO 和 CUDA Graph](../../docs/j01-coco-full.md) · [PTQ 质量与层耗时](../../docs/j01-ptq.md) · [机器人任务关联](../../docs/j13-linked.md) · [虚拟串口启动对照](../../docs/j06-clock-start.md)。下方 recompute.py 专门核对任务评分、请求耗时和原串口样本。其他实验各有复算入口。
+
 在 `projects/edgevision` 执行。默认仅用 Python 3 标准库，可选的分组重采样需要 NumPy。两条命令均不联网、不打开串口，也不依赖私有录像。
 
 ```bash

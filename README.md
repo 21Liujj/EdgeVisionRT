@@ -4,6 +4,8 @@
 
 [检测器量化实测](projects/edgevision/docs/j01-ptq.md) · [机器人视频与任务配对](projects/edgevision/docs/j13-linked.md) · [双屏通信](projects/edgevision/docs/j07-dual-display.md) · [展示源码](showcase/)
 
+[YOLOv8n 全量 COCO 与 CUDA Graph 对照](projects/edgevision/docs/j01-coco-full.md)　Jetson FP16 在 5,000 张验证图上测得 AP 37.33%。同引擎固定输入下，图重放的单流吞吐从 250.34 提升至 282.07 请求/秒。在线采集链路另行验收。
+
 当前用[光轮智能与 RoboReward 公开机器人数据](projects/edgevision/docs/j13-public.md)评估指令理解和操作进度。Jetson 负责感知、回放和板端推理。USB 摄像头用于驱动与采集链路验证。野火 STM32F407 负责时序测量和[工业总线联调](projects/edgevision/docs/j06-workcell.md)。历史人手移杯案例保留为[离线回归](projects/edgevision/docs/j14-replay.md)。
 
 [系统架构](projects/edgevision/docs/aerial-indoor.md) · [实测进度](projects/edgevision/docs/aerial-progress.md) · [2027 投递与验收建议](projects/edgevision/docs/roadmap-2027.md) · [单瓶实拍复盘](projects/edgevision/docs/j05-real-replay.md)

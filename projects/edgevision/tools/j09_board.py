@@ -71,8 +71,13 @@ class Scheduler:
 
 class Board:
     """Caller owns frame buffers until step returns. Reset on source changes."""
-    def __init__(self, profile, detect=None, specialist=None):
-        self.periods = PROFILES[profile]
+    def __init__(self, profile, detect=None, specialist=None, mono=None, relative_period=6):
+        self.periods = dict(PROFILES[profile])
+        self.mono = mono
+        if mono is not None:
+            if type(relative_period) is not int or relative_period < 1:
+                raise ValueError('BAD_RELATIVE_PERIOD')
+            self.periods['relative'] = relative_period
         self.detect, self.specialist = detect, specialist
         self.reset()
 
@@ -92,6 +97,12 @@ class Board:
             return self.detect(bgr)
         if task == 'depth':
             return self.surface.step(i, bgr.shape[:2], pair, results.get('detect', ()))
+        if task == 'relative':
+            # Do not conceal a corrupt paired sample, or mix scales in one field.
+            if pair is not None:
+                return dict(frame_id=i, valid=False, kind='relative_inverse',
+                            relative_inv=None, reason='PAIRED_INPUT')
+            return self.mono.step(bgr, i)
         if task in SPECIAL:
             return self.specialist.step(task, bgr, i)
         if task in ('ego', 'dock'):
@@ -133,7 +144,7 @@ class Board:
 
 
 @contextmanager
-def board(profile, engine, lib, paths):
+def board(profile, engine, lib, paths, mono_path=None, relative_period=6):
     with ExitStack() as stack:
         tasks = PROFILES[profile]
         detect, specialist = None, None
@@ -154,4 +165,16 @@ def board(profile, engine, lib, paths):
             if 'hand' in tasks:
                 need.update(('det', 'kpt'))
             specialist = stack.enter_context(Specialist({k: paths[k] for k in need}))
-        yield Board(profile, detect, specialist)
+        mono = None
+        if mono_path is not None:
+            from j12_mono import Relative, load
+            predictor = None
+
+            def infer_relative(tensor):
+                nonlocal predictor
+                if predictor is None:
+                    predictor = load(mono_path)
+                return predictor(tensor)
+
+            mono = Relative(infer_relative)
+        yield Board(profile, detect, specialist, mono, relative_period)

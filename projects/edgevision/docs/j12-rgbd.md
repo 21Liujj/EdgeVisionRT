@@ -49,3 +49,50 @@ for ds in tum redwood; do
   python3 -B tools/j12_check_map.py --root "$DATA/$ds" --report "evidence/2026-12-28/visual/$ds-map.json"
 done
 ```
+
+## 只有 RGB 时估计相对远近
+
+公开机器人视频经常没有配套深度。五个任务配置可以显式指定 `mono_path` 以启用 `relative`，默认每 6 帧请求一次。引擎到第一次单目请求才加载。`depth` 仍按原有规则只接收配准深度，缺测时不输出米数。只要提供配对输入，即使错位或无效也不会以估计覆盖错误。
+
+[MiDaS v2.1 Small ONNX](https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx)使用[上游 MIT 许可](https://github.com/isl-org/MiDaS/blob/master/LICENSE)。参考[官方 ONNX 脚本](https://github.com/isl-org/MiDaS/blob/master/tf/run_onnx.py)，RGB 除以 255，双三次缩放到 256×256 并转为 NCHW。此模型已包含通道归一化，前处理用 FP32。静态输入名为 `0`，输出名为 `797`，结果回到原始图像大小。
+
+- `relative_inv` 越大表示预测越近。只比较同一帧中的相对顺序，大小不能跨帧直接解释，也不代表米制深度。未执行的帧不发布新图。
+- 先检查网络输出再缩放。在 Jetson 上，将常数 1 的 256×256 图缩放为 64×48，最小值为 0.99999994。若只比较插值后的极值，就会把常数输出误判为有效。
+- 评测只把彩色图交给模型。对 640×480 图像固定采样 16×12 网格，起点 (20,20)，间隔 40 像素。只比较两个原始深度像素都有效、轴向距离相差至少 10 cm 的点对。更近的点必须有更高的逆深度分数，相同分数不算正确。按点对数汇总，大量点对共享相同像素，不能视为独立实验。它是本项目定义的顺序评测，不对应官方深度榜单。
+
+### 复现
+
+```bash
+python3 -B tests/test_j12_mono.py
+echo "2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58  model-small.onnx" | sha256sum -c -
+trtexec --onnx=model-small.onnx --saveEngine=mono.engine --fp16 --skipInference --memPoolSize=workspace:384MiB --builderOptimizationLevel=2
+python3 -B tools/j12_order.py --model model-small.onnx --relative mono.engine --rgbd "$DATA" --clip "$CLIP" --engine "$M3" --lib libev_cpu.so --out "$NEW"
+```
+
+`DATA` 下为上述 tum、redwood 目录，`CLIP` 与[混合回放](j09-vision.md)相同。`M3` 为物体检测引擎。前六项单目测试不需要模型。
+
+### Jetson 实测
+
+同一台 Orin Nano 8 GB、同一份模型，比较 ONNX Runtime 双线程 CPU 与启用 FP16 的 TensorRT。包含前处理、同步推理、恢复原分辨率、有效性检查，排除模型加载、文件读取和评分。每组预热 3 次，正式测一次。CPU 与 GPU 后端、精度和运行时一并发生变化，不能把全部收益归于半精度。
+
+| 样本 | 有效点对 | CPU 顺序正确率 | TensorRT 顺序正确率 | CPU / TensorRT 服务 P95 |
+|---|---:|---:|---:|---:|
+| TUM desk 30 帧 | 277,389 | 82.9013% | 82.8245% | 246.26 / 8.22 ms |
+| Redwood 5 帧 | 67,540 | 84.1679% | 84.1783% | 245.46 / 7.98 ms |
+
+[TUM / Redwood 和 DROID 逐次结果](../evidence/2026-12-28/visual/order.json)中，TUM P95 约缩至原先的 1/30，顺序正确率下降 0.0768 个百分点。两组小样本无法推断陌生机器人场景的准确率。校验命令 `python3 -B tools/j12_order.py --verify evidence/2026-12-28/visual/order.json` 复算计数与时间。重新生成深度图需要原模型、图像和 GPU。
+
+DROID 同一段 120 帧预解码输入以 30 Hz 发出，检测逐帧执行。先只开目标检测与相对深度，按逐帧、每 6 帧、每 6 帧、逐帧运行。框结果摘要一致。RGB 无标注深度，只比较时延和更新频率。这里的时延计至进程内回调，并非传感器到执行器。
+
+| 单目规则 | 每轮产生新图 | 两轮按共同 33.33 ms 限制交付 | 更新率 | 两轮最大相邻更新时间差 | 请求响应 P95 |
+|---|---:|---:|---:|---:|---:|
+| 逐帧 | 120 | 240 / 240 | 30 Hz | 33.95 ms | 16.84–16.85 ms |
+| 每 6 帧 | 20 | 40 / 40 | 5 Hz | 200.36 ms | 17.02–17.08 ms |
+
+每 6 帧一次节省了 5/6 的单目调用，更新间隔约增至 200 ms，快速变化可能落在两次更新之间。按时率相同不代表同样及时发现新目标。单目与检测同跑时每 6 帧采样一次系统 MemAvailable，最低约 4.96 GiB。进程历史峰值 RSS 约 819 MiB。两项都不能代表独占显存。未测这组单目调度的节能幅度。
+
+### 叠加其他感知任务
+
+沿用 [J09 混合配置](j09-vision.md)，在同段 DROID 前 120 帧同时增加 5 Hz 相对深度。复跑时给 `tools/j09_mixed.py` 的 RGB 命令追加 `--relative mono.engine`。在 [四轮短测](../evidence/2026-12-28/visual/droid-relative.json)中，错峰后每轮检测按时从 110 / 120 提高至 120 / 120，检测 P95 从 46.67–46.92 ms 降至 12.98–13.01 ms。分割响应 P95 升至 202.79–207.26 ms。系统可用内存采样最低 4.58 GiB。
+
+按相对深度原定的 200 ms 周期，每轮 20 次均按时。但按请求发出后 33.33 ms 内拿到图计算，集中执行两轮为 0 / 40，错峰两轮仅 3 / 40。后者响应 P95 约 61 ms，相邻图更新间隔最长 229.23 ms。不能把 5 Hz 的结果标成逐帧深度。没有手候选时不跑关键点，DROID 没有米制深度。上述混合回放只记录相对深度是否有效，框摘要不含低频图。

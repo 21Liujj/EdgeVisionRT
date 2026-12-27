@@ -20,3 +20,5 @@ description: J09 检测与传播调度、首现诊断、按需感知、原生前
 调用 `tools/j09_board.py` 时每段建立一个 Scheduler，重置 Board。五个配置均包含深度，有有效配对才返回图。`tests/test_j12_map.py` 检查周期请求和 RGB 降级。
 
 七项混合短测见 `tools/j09_mixed.py`。用 `--verify` 复算 `evidence/2026-12-28/visual/repeat-tum.json`。时延截止于逐项 publish 回调。分别统计缺测、超时和延后取样，不把内存回放写成在线采集。
+
+RGB 源可显式通过 `board(..., mono_path=..., relative_period=6)` 启用低频相对逆深度。米制 `depth` 独立返回。对比逐帧与低频时分列统一 33.33 ms 时限、更新频率和最大间隔。

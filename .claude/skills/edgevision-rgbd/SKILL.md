@@ -14,3 +14,5 @@ description: J12 公开 RGB-D 配对、区域深度、无效值处理与空间�
 - 单目无尺度只报相对远近，深度或标定失效退回像素。实机另验彩深同步、外参和坐标方向。相机轨迹不能当物体位姿真值，回放不下发控制。
 
 米制整图由 `tools/j12_map.py` 每帧生成一次，`tools/j12_replay.py` 通过 J09 取同帧框，`tools/j12_check_map.py` 独立查表和直方图复算。补测 `tests/test_j12_map.py`，关注缺帧、配准、时差以及重复帧。
+
+单目 `tools/j12_mono.py` 使用 MiDaS v2.1 Small ONNX（归一化内置），`relative_inv` 仅表同帧远近，禁止写成米数。`tools/j12_order.py` 以配准图作独立参考，评 10 cm 及以上点对顺序。运行 `tests/test_j12_mono.py`。

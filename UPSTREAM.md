@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · J12 采用 isl-org/MiDaS v2.1 Small 官方 ONNX（MIT），SHA-256、出处和预处理见 projects/edgevision/docs/j12-rgbd.md。引擎和权重未入库。
+
 2026-12-28 · J09 混合任务只保留定时轨迹、统计与摘要。TUM 和 DROID 复用已有样本，案例来源列于 projects/edgevision/docs/robot-vision-use-cases.md。
 
 2026-12-28 · J12 仅归档 TUM 与 Open3D Redwood 的样本摘要和区域派生读数。下载源、单位及重建命令见 projects/edgevision/docs/j12-rgbd.md；J09 使用现有 J03/J04 引擎和合成测试。

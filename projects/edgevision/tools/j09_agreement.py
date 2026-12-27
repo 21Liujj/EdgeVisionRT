@@ -45,7 +45,7 @@ def frame(raw, key, i, ns):
     check(isinstance(row, dict) and row.get('session') == key and row.get('size') == [320, 192]
           and all(type(row.get(k)) is int and row[k] == v for k, v in
                   [('generation', 1), ('frame_id', i), ('t_ns', ns)]), 'frame timeline mismatch')
-    check(row.get('source') in ('yolo', 'lk') and isinstance(row.get('tracks'), list), 'frame source')
+    check(row.get('source') in ('yolo', 'lk', 'template') and isinstance(row.get('tracks'), list), 'frame source')
     ids, boxes = set(), []
     for t in row['tracks']:
         check(isinstance(t, dict), 'invalid track')
@@ -121,7 +121,7 @@ def run(ref, runs, out):
                         onset = current - previous if previous is not None else set()
                         previous = current
                     else:
-                        update(stats[name], reference, boxes, source == 'lk', onset)
+                        update(stats[name], reference, boxes, source != 'yolo', onset)
             for name in names:
                 for scope, counter in stats[name].items():
                     totals[name][scope].update(counter)
@@ -135,7 +135,7 @@ def run(ref, runs, out):
                    tracks_sha256={n: h.hexdigest() for n, h in hashes.items()}, videos=len(videos),
                    runs={n: {k: rates(v) for k, v in scopes.items()} for n, scopes in totals.items()},
                    note='Agreement with every-frame YOLO, not ground truth. Greedy same-class IoU >= 0.5. '
-                        'Skipped means LK. Onset selects every box of a newly present reference class '
+                        'Skipped means propagation. Onset selects every box of a newly present reference class '
                         '(39 or 41) absent in the preceding reference frame of this clip. Frame 0 excluded. '
                         'Undefined ratios are null in JSON and blank in CSV. Clip IDs are zero-based ordinals.')
     out.mkdir(parents=True, exist_ok=False)

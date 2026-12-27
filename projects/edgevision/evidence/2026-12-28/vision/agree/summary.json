@@ -1,0 +1,140 @@
+{
+  "mapping_sha256": "13ec1acc252c29a807abb753c0609c084406c2644e4dc9dbe102327ca3d49b4e",
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "tracks_sha256": {
+    "reference": "675c54d60d8bd6b2615ff95d10af799445b939d7ef3ecc3107273ffef7ab2662",
+    "L": "952e2cfaf47c9268752203b9ce059f9b647072b494bf54d088375f0854c72199",
+    "G": "237b34610820a896e1dabc640c6e5613cc1cbf8250d48fe8010c56f6a29ec11c",
+    "T": "fd452b09544214ed6e17ff6621cac4e1b4da6b2d294ccd81f141c4a3b487bfa8"
+  },
+  "videos": 77,
+  "runs": {
+    "L": {
+      "all": {
+        "frames": 11865,
+        "reference_boxes": 29949,
+        "predicted_boxes": 29359,
+        "matched": 28361,
+        "matched_over_reference": 0.9469765267621624,
+        "matched_over_predicted": 0.9660070165877584
+      },
+      "cup_bottle": {
+        "frames": 11865,
+        "reference_boxes": 9063,
+        "predicted_boxes": 8996,
+        "matched": 8778,
+        "matched_over_reference": 0.9685534591194969,
+        "matched_over_predicted": 0.9757670075589151
+      },
+      "skipped_cup_bottle": {
+        "frames": 5681,
+        "reference_boxes": 4509,
+        "predicted_boxes": 4442,
+        "matched": 4224,
+        "matched_over_reference": 0.9367930805056554,
+        "matched_over_predicted": 0.9509230076542098
+      },
+      "onset_cup_bottle": {
+        "frames": 284,
+        "reference_boxes": 297,
+        "predicted_boxes": 177,
+        "matched": 177,
+        "matched_over_reference": 0.5959595959595959,
+        "matched_over_predicted": 1.0
+      },
+      "skipped_onset_cup_bottle": {
+        "frames": 139,
+        "reference_boxes": 145,
+        "predicted_boxes": 25,
+        "matched": 25,
+        "matched_over_reference": 0.1724137931034483,
+        "matched_over_predicted": 1.0
+      }
+    },
+    "G": {
+      "all": {
+        "frames": 11865,
+        "reference_boxes": 29949,
+        "predicted_boxes": 29748,
+        "matched": 29328,
+        "matched_over_reference": 0.9792647500751277,
+        "matched_over_predicted": 0.9858814037918515
+      },
+      "cup_bottle": {
+        "frames": 11865,
+        "reference_boxes": 9063,
+        "predicted_boxes": 9047,
+        "matched": 9019,
+        "matched_over_reference": 0.99514509544301,
+        "matched_over_predicted": 0.9969050513982536
+      },
+      "skipped_cup_bottle": {
+        "frames": 2387,
+        "reference_boxes": 1767,
+        "predicted_boxes": 1751,
+        "matched": 1723,
+        "matched_over_reference": 0.9750990379173741,
+        "matched_over_predicted": 0.9840091376356368
+      },
+      "onset_cup_bottle": {
+        "frames": 284,
+        "reference_boxes": 297,
+        "predicted_boxes": 291,
+        "matched": 291,
+        "matched_over_reference": 0.9797979797979798,
+        "matched_over_predicted": 1.0
+      },
+      "skipped_onset_cup_bottle": {
+        "frames": 9,
+        "reference_boxes": 9,
+        "predicted_boxes": 3,
+        "matched": 3,
+        "matched_over_reference": 0.3333333333333333,
+        "matched_over_predicted": 1.0
+      }
+    },
+    "T": {
+      "all": {
+        "frames": 11865,
+        "reference_boxes": 29949,
+        "predicted_boxes": 29769,
+        "matched": 29631,
+        "matched_over_reference": 0.9893819493138335,
+        "matched_over_predicted": 0.9953643051496524
+      },
+      "cup_bottle": {
+        "frames": 11865,
+        "reference_boxes": 9063,
+        "predicted_boxes": 9045,
+        "matched": 9024,
+        "matched_over_reference": 0.995696789142668,
+        "matched_over_predicted": 0.9976782752902156
+      },
+      "skipped_cup_bottle": {
+        "frames": 1260,
+        "reference_boxes": 1095,
+        "predicted_boxes": 1077,
+        "matched": 1056,
+        "matched_over_reference": 0.9643835616438357,
+        "matched_over_predicted": 0.9805013927576601
+      },
+      "onset_cup_bottle": {
+        "frames": 284,
+        "reference_boxes": 297,
+        "predicted_boxes": 296,
+        "matched": 296,
+        "matched_over_reference": 0.9966329966329966,
+        "matched_over_predicted": 1.0
+      },
+      "skipped_onset_cup_bottle": {
+        "frames": 4,
+        "reference_boxes": 4,
+        "predicted_boxes": 3,
+        "matched": 3,
+        "matched_over_reference": 0.75,
+        "matched_over_predicted": 1.0
+      }
+    }
+  },
+  "note": "Agreement with every-frame YOLO, not ground truth. Greedy same-class IoU >= 0.5. Skipped means propagation. Onset selects every box of a newly present reference class (39 or 41) absent in the preceding reference frame of this clip. Frame 0 excluded. Undefined ratios are null in JSON and blank in CSV. Clip IDs are zero-based ordinals."
+}

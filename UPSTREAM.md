@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · [RoboInter-Data](https://huggingface.co/datasets/InternRobotics/RoboInter-Data) 研究用 14 段 DROID 物体框，保留上游权利与来源，新增分片读取、模板匹配、LK 几何修正、重检门控和独立评估。仅发布计算指标。
+
 2026-12-28 · [轻量视觉对照](projects/edgevision/docs/j09-vision.md)复用同一批匿名 DROID 检测结果，新增逐帧匹配和离线复算工具。未引入第三方权重。
 
 2026-12-28 · [J09 对照](projects/edgevision/docs/j09-scheduling.md)复用上一轮 teetone/RoboReward 验证子集、M3 引擎、OpenCV 光流和千问接口。新增 C++ 调度规则、Python 回放与评测、匿名数值证据、[开发技能索引](projects/edgevision/AGENTS.md)与离线检查均为本项目 AI 辅助实现。根目录原工程说明移至 docs/legacy-daemon-*.md，按需查阅。未引入新的第三方模型。

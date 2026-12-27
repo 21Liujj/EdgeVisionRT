@@ -1,0 +1,78 @@
+{
+  "counts": {
+    "required": 154,
+    "unstable": 3392,
+    "uncertain": 4648,
+    "loss": 297,
+    "texture": 591,
+    "scene": 6,
+    "track": 1260,
+    "periodic": 613,
+    "ambiguous": 897,
+    "match": 6,
+    "border": 1
+  },
+  "sources": {
+    "yolo": 10605,
+    "template": 1260
+  },
+  "boxes": 29769,
+  "empty_frames": 1154,
+  "stages_ms": {
+    "pre": {
+      "n": 10605,
+      "mean": 3.933849428760012,
+      "p50": 3.93042,
+      "p95": 3.976556,
+      "p99": 4.075094
+    },
+    "trt_copy": {
+      "n": 10605,
+      "mean": 5.611713482791141,
+      "p50": 5.605627,
+      "p95": 5.654675,
+      "p99": 5.709478
+    },
+    "decode": {
+      "n": 10605,
+      "mean": 3.0065551171145697,
+      "p50": 2.991561,
+      "p95": 3.424476,
+      "p99": 3.705453
+    },
+    "association": {
+      "n": 10605,
+      "mean": 0.16708278114097166,
+      "p50": 0.150583,
+      "p95": 0.246469,
+      "p99": 0.332787
+    },
+    "service": {
+      "n": 11865,
+      "mean": 11.944402193088893,
+      "p50": 13.128784,
+      "p95": 13.924311,
+      "p99": 14.820222
+    },
+    "propagate": {
+      "n": 2761,
+      "mean": 0.48240407678377345,
+      "p50": 0.451975,
+      "p95": 0.978893,
+      "p99": 1.160744
+    }
+  },
+  "tracks_sha256": "fd452b09544214ed6e17ff6621cac4e1b4da6b2d294ccd81f141c4a3b487bfa8",
+  "mode": "T",
+  "frames": 11865,
+  "videos": 77,
+  "tasks": 130,
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "lib_sha256": null,
+  "mapping_sha256": "13ec1acc252c29a807abb753c0609c084406c2644e4dc9dbe102327ca3d49b4e",
+  "code_sha256": "4b676b4a641643765d6909994a86aa41940189acf9ec716b720e59d5f51c8bb0",
+  "motion_sha256": "47367c1ad14cc473e8eec7e32d55b3a08dacf4686a1ce6b9ddaad372fe526b2e",
+  "power_sha256": "4ce3e836b44a1a97eaca7d0a60e113a2ff68ecc486e015ca7cccce0d3aaaa2b1",
+  "seconds": 142.164001865,
+  "joules": 1459.4954972076102
+}

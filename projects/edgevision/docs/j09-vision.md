@@ -23,3 +23,47 @@
 python3 -B tools/j09_verify_agreement.py evidence/2026-12-28/agreement
 python3 -B tools/j09_agreement.py --ref "$B0" --run B1="$B1" --run B2="$B2" --run O1="$O1" --out "$NEW"
 ```
+
+## 2　轻量感知的代价与收益
+
+三组新增方案共享 YOLOv8n FP16、0.25 严格阈值和 0.7 同类 NMS。每片首尾和光流失效时检测。L 在 B2 的稳定轨迹策略上修复几何传播，G 加入杯、瓶、碗类分数门控，T 在 G 上将光流换为局部模板。规则写在 [j09_visual.py](../tools/j09_visual.py)，[合成单测](../tests/test_j09_motion.py)检查轨迹移动与边界。
+
+- L 让下一次关联使用移动后的框，更新底边中心。只有真检测累计命中，间断后先检测。允许最多越界 2 px 且保留面积至少 95% 的框裁边。原程序只有返回框移动，下一次关联仍使用旧框。旧输出对检测和传播重新关联，不能据此证明在线 ID 连续性。
+- G 从上一次 YOLO 输出中取三类各自的最大响应。任何一类落在 0.08 到 0.45，或上次检测丢失关注类别，下一帧重新检测。弱响应不会直接作为检测框。阈值是本轮经验选择。连续跳检最多两帧。
+- T 用[归一化模板匹配](https://docs.opencv.org/4.x/d4/dc6/tutorial_py_template_matching.html)在中心小块周围搜索。低纹理、分数低、次峰太近或位移过大时整帧重检。与[稀疏光流](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html)相比，该门槛保守，在本批输入上额外检测较多。
+
+[同一批 77 段](../evidence/2026-12-28/vision/agree/summary.json)的 297 个首现框中，L、G、T 匹配 177、291、296 个。G 比 L 多执行 3,294 次推理，估算能量从 933.80 增至 1,344.11 J。T 执行 10,605 次检测，能量 1,459.50 J。匹配参照上升主要伴随更多重检。以下转用独立标注来检查业务效果。
+
+### 目标物真实框的核对
+
+采用 [InternRobotics RoboInter-Data](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/tree/0208b79c34eca4d214cdb5d07f5ae0f7cc634340/Annotation_with_action_lerobotv21/lerobot_droid_anno)，按[上游标注定义](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/blob/main/Annotation_with_action_lerobotv21/README.md)取 DROID 主视角每帧 Primary 操作物体框。固定 320×180、10 Hz。五段开发集 1,087 帧，九段本地确认集 1,982 帧，杯、瓶、碗各三段。按轨迹排除开发集同源视角，在看模型结果前选好对应分组。片段由任务和标注可用性筛选。类别由指令和抽帧人工映射。没有双人全帧可见性核查，不能算官方榜单或全场景检测 AP。
+
+每帧取同类最佳框，IoU ≥ 0.5 计命中。无框计零。每段首命中等待、最长连漏、IoU ≥ 0.75、类别无关定位、分段与等权结果见[开发](../evidence/2026-12-28/vision/primary/summary.json)和[确认](../evidence/2026-12-28/vision/val9/summary.json)。其他目标缺少完整标注，不能当误检。仅传视频到 Jetson，标注留在主机端。所有方案逐片清状态。
+
+| 方案 | 开发命中 / 1,087 | 确认命中 / 1,982 | 确认 IoU ≥ 0.75 | 确认检测调用 | 确认能量 J |
+|---|---:|---:|---:|---:|---:|
+| B0 | 233 | 292 | 251 | 1,982 | 270.36 |
+| B1 | 219 | 298 | 251 | 744 | 119.48 |
+| B2 | 229 | 291 | 256 | 1,178 | 171.92 |
+| L | 229 | 282 | 248 | 1,148 | 166.99 |
+| G | 233 | 291 | 250 | 1,566 | 216.76 |
+| T | 233 | 291 | 250 | 1,745 | 235.74 |
+
+**结论**　G 在开发组持平，确认组比 B0 少 1 帧，估算能量少 19.83%。固定间隔 B1 在确认组多 6 帧，但开发组少 14 帧。B0 在 9 段里有 3 段一次都没命中。所有方法确认组最长连续漏检均为 269 帧。调度不能填补检测器长期不认识目标的缺口。暂保留 B0 参照、B1 节能对照和 G 低漏检实验，不将 T 升为默认。单轮顺序跑，每组预热五次，服务时间从读帧到产生结果，能量按解码至片段处理结束的 VDD_IN 积分，排除加载和后续写盘。实际投递、跨组重复性及遮挡后的身份仍需另验。
+
+### 重建与复算
+
+[取数脚本](../tools/j13_robointer.py)锁定版本、分片范围和 SHA-256。遵守 [RoboInter 数据卡](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/blob/0208b79c34eca4d214cdb5d07f5ae0f7cc634340/README.md)与 [DROID 条款](https://droid-dataset.github.io/)。本次仅作非商业研究，发布的逐帧统计没有视频和标注坐标。下列路径均为新输出。匿名视频目录仅包含按 MP4 摘要命名的文件，不传 meta 或 boxes。取数依赖 PyAV 和 PyArrow。
+
+```bash
+python3 -B tools/j09_verify_visual.py
+python3 -B tools/j13_robointer.py --cache "$CACHE" --out "$SPLIT" --fetch --split confirm
+# 将 SPLIT/videos 下各 MP4 按文件 SHA-256 重命名后另放到板上 CLIPS。
+for m in B0 B1 B2 L G T; do
+  python3 -B tools/j09_visual.py --engine "$M3" --clips "$CLIPS" --mode "$m" --out "$ROOT/$m"
+done
+# 将各结果目录回传，再在持有标注的机器上执行。
+python3 -B tools/j09_object_score.py --source "$SPLIT" --run B0="$ROOT/B0" --run G="$ROOT/G" --out "$RESULT"
+```
+
+第一条命令从匿名 IoU、计数和电源采样重算指标，不重新推理。用前述 77 段开发集时另传 `--mapping` 和相应 320×192 视频，输出供 `j09_agreement.py` 对照。

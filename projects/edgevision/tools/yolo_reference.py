@@ -103,6 +103,12 @@ def decode(raw, im, confidence=.25, multi_label=False):
         best = scores.argmax(axis=0)
         anchors = np.flatnonzero(scores[best,np.arange(8400)] > np.float32(confidence))
         classes = best[anchors]
+    return decode_candidates(x, im, classes, anchors)
+
+
+def decode_candidates(x, im, classes, anchors):
+    """Finish decoding validated YOLO candidates using the frozen FP32 math."""
+    scores = x[4:]
     s = scores[classes,anchors]
     xy = x[:2,anchors].T; wh = x[2:4,anchors].T
     boxes = np.concatenate((xy-wh/np.float32(2),xy+wh/np.float32(2)),axis=1)

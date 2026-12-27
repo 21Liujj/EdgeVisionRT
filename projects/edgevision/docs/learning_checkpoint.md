@@ -1,5 +1,7 @@
 # EdgeVisionRT · 学习与开发交接
 
+2026-12-28 · 离线执行 `python3 -B tools/j09_native_bench.py --verify evidence/2026-12-28/native`，U 回退保留。
+
 2026-12-28 · 复算轻量视觉用 `python3 -B tools/j09_verify_visual.py`。区分逐帧检测参照与真实操作目标框。
 
 2026-12-28 · [首现诊断](j09-vision.md)后只推进轻量感知与非 Agent 调度。后续沿用全量分母，同时查重检开销与标注目标命中。

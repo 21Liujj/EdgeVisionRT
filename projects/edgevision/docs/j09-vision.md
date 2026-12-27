@@ -67,3 +67,30 @@ python3 -B tools/j09_object_score.py --source "$SPLIT" --run B0="$ROOT/B0" --run
 ```
 
 第一条命令从匿名 IoU、计数和电源采样重算指标，不重新推理。用前述 77 段开发集时另传 `--mapping` 和相应 320×192 视频，输出供 `j09_agreement.py` 对照。
+
+## 3　把算力留给并发任务
+
+对标[岗位第 4 项视觉算子和第 5 项接口测试](dji-audit.md)。发现九段确认集逐帧基线的平均预处理约 3.86 ms，含候选筛选的解码约 3.39 ms，TensorRT 和拷贝合计约 5.62 ms。优化 CPU 前后处理能为其他任务留出时间。原有 CUDA 代码另有实验，这里只改机器人回放实际使用的 CPU 路径。
+
+- P 仍使用 OpenCV INTER_LINEAR，将 BGR 变 RGB、填边、按通道连续排列和除以 255 合入 [AArch64 NEON 实现](../src/j09_pack.cc)。输出独立分配，保留到消费者完成。
+- D 用 [C++ 分块筛选](../src/j09_candidates.cc)替代全张量 NumPy argmax 和分离的范围检查。每块 1,200 个锚点，沿连续存储的类别行更新最优分数和索引，等分保留较早类别。验证范围包括未入选框，复用原排序、NMS 和坐标恢复。编译器记录候选内循环使用 16 字节向量。
+- F 同时启用两者。U 为原实现。8 轮按 U、P、D、F、F、D、P、U 对称排序，复用同一 TensorRT 上下文，每轮预热 5 帧，各跑相同的 1,982 帧。服务时间从视频读帧到框解码，含拷贝，不含跟踪或排队。能量含片段开关、解码及结果缓存，不含加载与持久化。
+
+| 方案 | 两轮服务 P95，ms | 两轮能量均值，J |
+|---|---:|---:|
+| U | 13.187 / 13.106 | 261.82 |
+| P | 11.797 / 11.836 | 240.93 |
+| D | 12.324 / 12.302 | 247.52 |
+| F | 10.873 / 10.794 | 223.78 |
+
+**F 的两轮 P95 平均值降低 17.60%，平均能量减少 14.53%。** [8 轮报告](../evidence/2026-12-28/native/summary.json)的逐帧最终检测列表 SHA-256 完全一致，覆盖类别、顺序、分数及坐标。只验证最终列表，没有核对全量原始张量。按每轮 292 个同类命中计，平均每命中一帧模块耗能约 0.897 → 0.766 J。没有宣称精度提升、在线 FPS 提升或 NPU/DSP 适配。重复次数有限。遇到检测差异回退 U。
+
+```bash
+g++ -std=c++17 -O3 -mcpu=native -fPIC -shared -Iinclude src/j09_candidates.cc src/j09_pack.cc -o libev_cpu.so
+J09_PACK_LIB=./libev_cpu.so python3 -B tests/test_j09_pack.py
+J09_CANDIDATES_LIB=./libev_cpu.so python3 -B tests/test_j09_candidates.py
+python3 -B tools/j09_native_bench.py --clips "$CLIPS" --engine "$M3" --lib ./libev_cpu.so --out "$NEW"
+python3 -B tools/j09_native_bench.py --verify evidence/2026-12-28/native
+```
+
+最后一条不需要 GPU。验证逐帧时长、积分窗口和所存输出摘要一致性，重做框差异须使用原视频。归档脚本摘要对应板上测量版本。跨主机复算时发现不同 Python 浮点累加产生约 1e-14 ms 的均值尾差，现仅对均值允许 1e-10 ms 内差异，分位数仍严格核对。

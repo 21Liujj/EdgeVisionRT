@@ -1,0 +1,14 @@
+{
+  "videos": 77,
+  "tasks": 130,
+  "frames": 11865,
+  "boxes": 29949,
+  "empty_frames": 1199,
+  "degenerate_boxes_discarded": 0,
+  "offline_seconds": 155.92920101600248,
+  "tracks_sha256": "111951a8452fcfeb02e7c948d3eeed5f6416749564fedb1c805dba4c86f1ae60",
+  "mapping_sha256": "13ec1acc252c29a807abb753c0609c084406c2644e4dc9dbe102327ca3d49b4e",
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "code_sha256": "86d91c53f635403073a80b475f82a67ede5c23bb0d41a7784e51c6c9b863c5ff",
+  "opencv": "4.10.0"
+}

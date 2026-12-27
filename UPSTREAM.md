@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-27 · [同批机器人回放](projects/edgevision/docs/j13-flow.md)继续使用下列 teetone/RoboReward 固定验证划分。新增 CSV 仅含行号和本项目推理数据。视觉结构修改基于已有 Qwen3-VL-2B-Instruct 导出和本机 TensorRT Edge-LLM 构建工具。轻量调度使用 OpenCV LK。新增 [本地诊断 Agent](projects/edgevision/docs/agent-products.md)、MCP stdio 子集、证据和测试均为本项目 AI 辅助实现。无权重、私有 SDK 或个人采集内容。
+
 ## 2026-12-27 · 公开机器人评测、工位总线与离线交付
 
 - [交互展示](showcase/)在 GitHub Pages 公开 3 个任务的匿名终帧与六帧拼图。图像来自 [teetone/RoboReward 固定版本](https://huggingface.co/datasets/teetone/RoboReward/tree/469b9af76e8539e8d2ac553b081307738fd92ca5) 的 [DROID](https://droid-dataset.github.io/) 子集，沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，验证行号 2196、2396、2494。已抽帧、缩放、填边和拼图，网页动态叠加预测，任务文本译为中文。其余图片、个人相机内容、模型和原始日志仍留在本地。新增 [PTQ 实验](projects/edgevision/docs/j01-ptq.md) 复用 M3 冻结模型和解析器。实验、[DP v1 离线协议](projects/edgevision/docs/j07-dual-display.md)与前端为本项目 AI 辅助实现。

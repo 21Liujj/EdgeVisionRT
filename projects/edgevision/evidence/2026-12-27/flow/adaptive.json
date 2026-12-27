@@ -1,0 +1,120 @@
+{
+  "selection": "longest five by decoded count, ties by ascending video SHA256",
+  "clip_frames": [
+    651,
+    480,
+    474,
+    393,
+    337
+  ],
+  "limits": {
+    "max_skips": 2,
+    "scene_mean": 12,
+    "max_motion_px": 12,
+    "fb_px": 1.5,
+    "inliers": 4
+  },
+  "warmup_frames": 5,
+  "full": {
+    "seconds": 30.475566934997914,
+    "fps": 76.61875511554481,
+    "frames": 2335,
+    "detections": 2335,
+    "skipped": 0,
+    "reasons": {
+      "full": 2335
+    },
+    "agreement": {
+      "all": {
+        "frames": 2335,
+        "reference_boxes": 5647,
+        "predicted_boxes": 5647,
+        "matched": 5647,
+        "matched_over_reference": 1.0,
+        "matched_over_predicted": 1.0
+      },
+      "cup_bottle": {
+        "frames": 2335,
+        "reference_boxes": 1654,
+        "predicted_boxes": 1654,
+        "matched": 1654,
+        "matched_over_reference": 1.0,
+        "matched_over_predicted": 1.0
+      },
+      "skipped": {
+        "frames": 0,
+        "reference_boxes": 0,
+        "predicted_boxes": 0,
+        "matched": 0,
+        "matched_over_reference": null,
+        "matched_over_predicted": null
+      },
+      "skipped_cup_bottle": {
+        "frames": 0,
+        "reference_boxes": 0,
+        "predicted_boxes": 0,
+        "matched": 0,
+        "matched_over_reference": null,
+        "matched_over_predicted": null
+      }
+    }
+  },
+  "adaptive": {
+    "seconds": 19.387691759002337,
+    "fps": 120.43723559385472,
+    "frames": 2335,
+    "detections": 1325,
+    "skipped": 1010,
+    "reasons": {
+      "unstable": 798,
+      "track": 1010,
+      "periodic": 503,
+      "last": 5,
+      "border": 18,
+      "scene": 1
+    },
+    "agreement": {
+      "all": {
+        "frames": 2335,
+        "reference_boxes": 5647,
+        "predicted_boxes": 5545,
+        "matched": 5335,
+        "matched_over_reference": 0.9447494244731716,
+        "matched_over_predicted": 0.9621280432822362
+      },
+      "cup_bottle": {
+        "frames": 2335,
+        "reference_boxes": 1654,
+        "predicted_boxes": 1623,
+        "matched": 1563,
+        "matched_over_reference": 0.9449818621523579,
+        "matched_over_predicted": 0.9630314232902033
+      },
+      "skipped": {
+        "frames": 1010,
+        "reference_boxes": 2508,
+        "predicted_boxes": 2406,
+        "matched": 2196,
+        "matched_over_reference": 0.8755980861244019,
+        "matched_over_predicted": 0.912718204488778
+      },
+      "skipped_cup_bottle": {
+        "frames": 1010,
+        "reference_boxes": 704,
+        "predicted_boxes": 673,
+        "matched": 613,
+        "matched_over_reference": 0.8707386363636364,
+        "matched_over_predicted": 0.9108469539375929
+      }
+    }
+  },
+  "skip_fraction": 0.43254817987152033,
+  "speedup": 1.5719027986323908,
+  "opencv": "4.10.0",
+  "mapping_sha256": "13ec1acc252c29a807abb753c0609c084406c2644e4dc9dbe102327ca3d49b4e",
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "tracks_sha256": "111951a8452fcfeb02e7c948d3eeed5f6416749564fedb1c805dba4c86f1ae60",
+  "code_sha256": "1de1d5f77db1d2af78f47e5f857a2863ba619507cdb47f01b1b86f016dc55591",
+  "policy_sha256": "eba752fecbe0fb2e946d9337ac3084df6205d8be7651ef384b160848e4e97952",
+  "note": "Single offline pass per arm, full first. Includes decode through tracking. Greedy same-class IoU >= 0.5 against full detections, not ground truth."
+}

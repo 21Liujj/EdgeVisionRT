@@ -1,0 +1,18 @@
+{
+  "control_visual": {
+    "bytes": 826913940,
+    "sha256": "39e155cc51f387685e7a2726565f944211480f9a07eb43d3be3a37009e6c88fe"
+  },
+  "pruned_visual": {
+    "bytes": 776836948,
+    "sha256": "df2ebe6223ecc7b9b6b17a8294195bd3f19f8d030fbc63886aaa7de6e7585dd2"
+  },
+  "original_visual": {
+    "bytes": 823809876,
+    "sha256": "ddf3abc315a9290010e6a430196c3e9dfb89bedfa79b373279e249905f6fb95e"
+  },
+  "original_llm": {
+    "bytes": 3454390164,
+    "sha256": "8150cfe52be9701fc34d44165e76d20b9e74d17f21da32481b51213cd5ec257b"
+  }
+}

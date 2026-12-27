@@ -63,16 +63,18 @@ def answers(ready, replies, requests, launch, reaped):
         yield item, dict(sample_id=row['sample_id'],prediction='UNKNOWN' if value is None else value)
 
 
-def encode(row, directory, rid, rubric=False):
+def encode(row, directory, rid, rubric=False, hint=''):
     obj = pilot.message(row, directory, rid)
     if rubric:
         obj['messages'][0]['text'] = RUBRIC
+    if hint:
+        obj['messages'][1]['text'] += '\n' + hint
     wire = (json.dumps(obj,ensure_ascii=False)+'\n').encode()
     require(len(wire) <= 16384, 'REQUEST_BUDGET')
     return wire
 
 
-def run(directory, out, config, rubric=False):
+def run(directory, out, config, rubric=False, tracks=None):
     directory = directory.resolve(strict=True)
     raw = (directory/'inputs.jsonl').read_bytes()
     rows = [bridge.parse_json(line) for line in raw.splitlines()]
@@ -81,6 +83,14 @@ def run(directory, out, config, rubric=False):
         pilot.validate(row)
     require(len({row['sample_id'] for row in rows}) == len(rows), 'DUPLICATE')
     require(len({row['layout'] for row in rows}) == 1, 'MIXED_LAYOUTS')
+    hints = None
+    if tracks is not None:
+        from j13_hints import Hints
+        hints = Hints(tracks.resolve(strict=True), rows)
+
+    def request(row, rid):
+        return encode(row, directory, rid, rubric, hints.text[row['sample_id']] if hints else '')
+
     paths = json.loads(config.read_text(encoding='utf8'))
     binary, llm, visual, plugin = [Path(paths[k]).expanduser().resolve(strict=True)
                                   for k in ('binary','llm','visual','plugin')]
@@ -88,7 +98,7 @@ def run(directory, out, config, rubric=False):
     requests = []
     for row in rows + rows[:2]:
         rid = 'j13-'+secrets.token_hex(24)
-        requests.append((row,encode(row,directory,rid,rubric),rid))
+        requests.append((row,request(row,rid),rid))
     out.mkdir(parents=True,exist_ok=False)
     request_path = out/'requests.jsonl'
     request_path.write_bytes(b''.join(wire for _,wire,_ in requests))
@@ -104,7 +114,7 @@ def run(directory, out, config, rubric=False):
     with (out/'bridge.log').open('rb') as fp:
         ready, replies = protocol(fp,len(requests))
     require((directory/'inputs.jsonl').read_bytes()==raw and
-            all(encode(row,directory,rid,rubric)==wire for row,wire,rid in requests), 'BINDING_CHANGED')
+            all(request(row,rid)==wire for row,wire,rid in requests), 'BINDING_CHANGED')
     require(request_path.read_bytes()==b''.join(wire for _,wire,_ in requests), 'WIRE_CHANGED')
     outputs = list(answers(ready,replies,requests,start,finish))
     controls = [dict(first=first[1], repeat=repeat[1], audit=repeat[0],
@@ -113,6 +123,7 @@ def run(directory, out, config, rubric=False):
     (out/'controls.json').write_text(json.dumps(controls,indent=2), encoding='utf8')
     require(all(c['match'] for c in controls), 'ORDER_CONTROL_CHANGED')
     measured = outputs[:-2]
+    fusion = hints.write(out, (pair[1] for pair in measured)) if hints else {}
     for name, idx in (('audit',0), ('predictions',1)):
         with (out/(name+'.jsonl')).open('x',encoding='utf8') as f:
             for pair in measured:
@@ -129,6 +140,7 @@ def run(directory, out, config, rubric=False):
                  first_request_ms=times[0],request_p50_ms=statistics.median(times),
                  request_p95_ms=sorted(times)[(95*len(times)+99)//100-1],
                  errors=sum(item['status']=='ERROR' for item,_ in measured))
+    stats.update(fusion)
     (out/'run.json').write_text(json.dumps(stats,indent=2), encoding='utf8')
     print(json.dumps(stats),flush=True)
 
@@ -138,5 +150,6 @@ if __name__ == '__main__':
     for name in ('blind','vlm','out'):
         ap.add_argument('--'+name,type=Path,required=True)
     ap.add_argument('--rubric',action='store_true',help='exploratory goal and contact rubric')
+    ap.add_argument('--tracks',type=Path,help='optional J13 detect output directory')
     args = ap.parse_args()
-    run(args.blind,args.out,args.vlm,args.rubric)
+    run(args.blind,args.out,args.vlm,args.rubric,args.tracks)

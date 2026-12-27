@@ -1,5 +1,9 @@
 # 2026-12-27 可复算实验摘录
 
+运行 `python evidence/2026-12-27/flow/business.py` 可复算[同一模型请求预算下的任务正确数](../../docs/business-baselines.md)。flow 下的 every_frame-rail、adaptive-rail 与 power 为模块输入电源采样，不含设备标识。早期 5 段调度及轨迹摘要脚本的实测哈希保留当时版本，提交时清理了文件末尾的多余空行。
+
+新增 [同批原视频检测、视觉剪枝、并发和动态调度](../../docs/j13-flow.md)。运行 `python evidence/2026-12-27/flow/verify.py` 从 [匿名逐任务记录](flow/paired.csv)、既有 ratings.csv 和逐帧时间复算。复算覆盖计数和分位数，无法从摘录重新推理或恢复原始 MCAP。
+
 [全量 COCO 和 CUDA Graph](../../docs/j01-coco-full.md) · [PTQ 质量与层耗时](../../docs/j01-ptq.md) · [机器人任务关联](../../docs/j13-linked.md) · [虚拟串口启动对照](../../docs/j06-clock-start.md)。下方 recompute.py 专门核对任务评分、请求耗时和原串口样本。其他实验各有复算入口。
 
 在 `projects/edgevision` 执行。默认仅用 Python 3 标准库，可选的分组重采样需要 NumPy。两条命令均不联网、不打开串口，也不依赖私有录像。

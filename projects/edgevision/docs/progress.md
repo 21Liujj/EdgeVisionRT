@@ -1,5 +1,7 @@
 # V3.1 acceptance ledger
 
+2026-12-27 · [Jetson 本机诊断 Agent](agent-products.md)已检验本地选证、MCP 与短回放并发。[J13 全帧与 J10 剪枝](j13-flow.md)仅验收离线工程链路，完成判断未通过。J06 硬件范围不变。
+
 2026-12-27 · [端侧感知阶段总结](milestone-2026-12-27.md)汇总新 J 系列的实测、可复算证据和待验项。下方 M 系列记录保留原验收口径。
 
 2026-12-25 · [多模态感知与操作理解路线](aerial-progress.md)已恢复，首轮为 [J01 双端数据与实时基线](aerial-claude.md)。此页保留 M 系列原工程验收。

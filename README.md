@@ -1,5 +1,7 @@
 # EdgeVisionRT — Jetson 机器人端侧感知与操作验证
 
+[Jetson 本机只读 Agent 与调度](projects/edgevision/docs/agent-products.md) · [同批机器人视频与 Qwen 视觉剪枝对照](projects/edgevision/docs/j13-flow.md) · [可复算数据](projects/edgevision/evidence/2026-12-27/flow/)
+
 **[打开交互实验室 →](https://21liujj.github.io/EdgeVisionRT/)**　切换机器人终帧上的 FP16 / INT8 混合精度，查看同一指令的六帧证据、逐层耗时、设备恢复和 LCD 离线预览。
 
 [检测器量化实测](projects/edgevision/docs/j01-ptq.md) · [机器人视频与任务配对](projects/edgevision/docs/j13-linked.md) · [双屏通信](projects/edgevision/docs/j07-dual-display.md) · [展示源码](showcase/)

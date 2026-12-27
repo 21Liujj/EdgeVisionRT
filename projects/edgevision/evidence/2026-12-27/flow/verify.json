@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED",
+  "storage": "mcap",
+  "is_replay": true,
+  "sessions": 77,
+  "counts": {
+    "perception": 11865,
+    "decision": 130
+  },
+  "total": 11995,
+  "topics": [
+    "/edgevision/replay/perception",
+    "/edgevision/replay/decision"
+  ],
+  "first_bag_ns": 1000000000,
+  "last_bag_ns": 1181500000206,
+  "bag_time": "synthetic",
+  "decision_status": "UNKNOWN",
+  "reason": "OFFLINE_PROGRESS_SCORE_CANNOT_CONFIRM_EXECUTION",
+  "input_sha256": {
+    "tracks": "111951a8452fcfeb02e7c948d3eeed5f6416749564fedb1c805dba4c86f1ae60",
+    "decisions": "3dedf558c8ab8314eaf5856db42f13a0ccefccd978774a84acc2f7780b7c4f8a"
+  }
+}

@@ -65,6 +65,26 @@ class TestRelative(unittest.TestCase):
         self.assertEqual(score(z, 1000, z.astype(float))['correct'], 0)
         self.assertEqual(score(z, 1000, np.zeros_like(z))['ties'], 2)
 
+    def test_equal_deadlines_only(self):
+        periods = dict(detect=1, depth=1, ego=2, pose=6, relative=6, segment=12)
+        costs = {t:(5000000 if t == 'pose' else 1000000) for t in periods}
+        for policy, fourth in [('spread', 'pose'), ('depth_first', 'relative')]:
+            s = Scheduler(periods, policy, 30, costs)
+            s.issue(0)
+            order = [s.take(0)[0] for _ in range(6)]
+            self.assertEqual(order[:4], ['detect', 'depth', 'ego', fourth])
+            self.assertEqual(order[-1], 'segment')
+        self.assertRaises(ValueError, Scheduler, dict(depth=1), 'depth_first', 30, dict(depth=1))
+
+    def test_no_invented_headroom(self):
+        s = Scheduler(dict(relative=6, pose=6), 'depth_first', 30,
+                      dict(relative=9000000, pose=3000000))
+        s.issue(0)
+        self.assertEqual(s.take(28000000)[0], 'pose')
+        self.assertIsNone(s.take(31000000))
+        s.issue(1)
+        self.assertEqual(s.take(s.tick(1))[:2], ('relative', 0))
+
     def test_trace(self):
         jobs = [['detect', 0, 0, 1000, 2000, 33333333, 1],
                 ['depth', 0, 0, 3000, 5000, 33333333, 0],

@@ -22,3 +22,5 @@ description: J09 检测与传播调度、首现诊断、按需感知、原生前
 七项混合短测见 `tools/j09_mixed.py`。用 `--verify` 复算 `evidence/2026-12-28/visual/repeat-tum.json`。时延截止于逐项 publish 回调。分别统计缺测、超时和延后取样，不把内存回放写成在线采集。
 
 RGB 源可显式通过 `board(..., mono_path=..., relative_period=6)` 启用低频相对逆深度。米制 `depth` 独立返回。对比逐帧与低频时分列统一 33.33 ms 时限、更新频率和最大间隔。
+
+单目优先实验 `tools/j09_mixed.py --relative mono.engine --depth-trial` 保持周期，改变相同时限与周期内的顺序。仅在需要空间提示时选 `depth_first`。检查手与姿态的首周期代价，结果见 `docs/j12-rgbd.md`。

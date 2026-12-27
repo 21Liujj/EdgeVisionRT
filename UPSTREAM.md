@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · J09 与 J12 复用相同 MiDaS、J03/J04 和 DROID 输入做同期限优先级对照，未新增权重或图像。
+
 2026-12-28 · J12 采用 isl-org/MiDaS v2.1 Small 官方 ONNX（MIT），SHA-256、出处和预处理见 projects/edgevision/docs/j12-rgbd.md。引擎和权重未入库。
 
 2026-12-28 · J09 混合任务只保留定时轨迹、统计与摘要。TUM 和 DROID 复用已有样本，案例来源列于 projects/edgevision/docs/robot-vision-use-cases.md。

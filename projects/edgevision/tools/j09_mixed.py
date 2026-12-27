@@ -11,6 +11,7 @@ from j09_board import board, PROFILES, Scheduler, now
 from j12_rgbd import run, digest
 
 ORDER = ['burst', 'spread', 'spread', 'burst']
+DEPTH_ORDER = ['spread', 'depth_first', 'depth_first', 'spread']
 HZ = 30
 
 
@@ -48,6 +49,16 @@ def stats(rows, n, rgbd, relative=False):
                             delayed_input=sum(r[1] != r[2] for r in sub),
                             response_p95_ms=round(times[math.ceil(.95*len(times))-1], 4),
                             nonempty=sum(r[-1] > 0 for r in sub))
+    return result
+
+
+def timeliness(trace):
+    """Cut off all branches at the same first tick, independent of their own period."""
+    result = {}
+    for task in schedule(True):
+        rows = [r for r in trace if r[0]==task]
+        result[task] = dict(first_tick=sum(r[4] <= (r[1]+1)*1000000000//HZ for r in rows),
+                            max_gap_ms=round(max(b[4]-a[4] for a,b in zip(rows, rows[1:]))/1e6, 4))
     return result
 
 
@@ -117,7 +128,8 @@ def bench(args):
                 if i:
                     samples[task].append(now()-start)
         costs = {k:sorted(v)[2] for k, v in samples.items()}
-        runs = [replay(runner, data, costs, policy) for policy in ORDER]
+        order = DEPTH_ORDER if args.depth_trial else ORDER
+        runs = [replay(runner, data, costs, policy) for policy in order]
     result = dict(hz=HZ, frames=len(data), rgbd=bool(args.rgbd), source_sha256=raw_id,
                   shape=list(data[0][0].shape), periods=runner.periods, cost_ns=costs,
                   binaries={k:digest(p) for k,p in dict(paths, detect=args.engine, lib=args.lib).items()},
@@ -127,6 +139,10 @@ def bench(args):
                   note='Predecoded RAM to latest in-process slot. Deadline from nominal release. Metric depth unavailable on RGB. '
                        'Deferral selects a newer frame. No ground truth or camera latency.', runs=runs)
     if args.relative:
+        if args.depth_trial:
+            result['depth_trial'] = True
+            for item in runs:
+                item['timeliness'] = timeliness(item['trace'])
         result['binaries']['relative'] = digest(args.relative)
         for name in ('j12_mono', 'j12_order'):
             result['code'][name] = digest(Path(__file__).with_name(name+'.py'))
@@ -141,17 +157,22 @@ def verify(report):
     check(report['hz']==HZ and report['periods']==schedule(relative), 'setup')
     check(report['frames'] == (24 if report['rgbd'] else 120), 'length')
     runs = report['runs']
-    check([r['policy'] for r in runs]==ORDER, 'order')
+    depth_trial = report.get('depth_trial', False)
+    check(not depth_trial or relative, 'no relative maps')
+    check([r['policy'] for r in runs]==(DEPTH_ORDER if depth_trial else ORDER), 'order')
     check(len({r['outputs_sha256'] for r in runs})==1, 'primary results changed')
     for r in runs:
         check(stats(r['trace'], report['frames'], report['rgbd'], relative)==r['stats'], 'summary')
         if relative:
             check(len(r['available_kib']) == 20 and min(r['available_kib']) > 0, 'memory')
+        if depth_trial:
+            check(timeliness(r['trace']) == r['timeliness'], 'first tick')
         if r['policy']=='burst':
             check(all(j['delayed_input']==0 for j in r['stats'].values()), 'baseline')
     for task in report['periods']:
         print(task, ' '.join(str(r['stats'][task]['on_time'])+'/'+str(r['stats'][task]['requested'])
-                             for r in runs), 'P95', [r['stats'][task]['response_p95_ms'] for r in runs])
+                             for r in runs), 'P95', [r['stats'][task]['response_p95_ms'] for r in runs],
+              'first tick', [r['timeliness'][task]['first_tick'] for r in runs] if depth_trial else '-')
 
 
 if __name__ == '__main__':
@@ -161,7 +182,10 @@ if __name__ == '__main__':
         source.add_argument('--'+field, type=Path)
     for field in ('engine', 'lib', 'out', 'relative'):
         parser.add_argument('--'+field, type=Path)
+    parser.add_argument('--depth-trial', action='store_true', help='test tie break with --relative and --clip')
     args = parser.parse_args()
+    if args.depth_trial and not (args.clip and args.relative):
+        parser.error('--depth-trial requires --clip and --relative')
     if args.verify:
         verify(json.loads(args.verify.read_bytes()))
     elif all((args.lib, args.engine, args.out)):

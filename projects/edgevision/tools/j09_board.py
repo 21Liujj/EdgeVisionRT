@@ -18,8 +18,10 @@ SPECIAL = {'pose', 'hand', 'segment'}
 class Scheduler:
     """User-selected periodic requests. No carried-over image or result, just pending work."""
     def __init__(self, periods, policy, hz, estimates):
-        if policy not in ('burst', 'spread') or not 1 <= hz <= 120:
+        if policy not in ('burst', 'spread', 'depth_first') or not 1 <= hz <= 120:
             raise ValueError('BAD_POLICY')
+        if policy == 'depth_first' and 'relative' not in periods:
+            raise ValueError('NEEDS_RELATIVE')
         if not periods or any(type(p) is not int or p < 1 for p in periods.values()):
             raise ValueError('BAD_PERIOD')
         self.periods = dict(periods)
@@ -45,9 +47,11 @@ class Scheduler:
     def take(self, elapsed):
         # Force service on the final tick. Do not silently drop slow tasks.
         def key(t):
-            return (self.pending[t]+self.periods[t], self.periods[t], -self.cost[t])
+            # Break equal deadline/period ties only. Never delay a more urgent request.
+            prefer = self.policy == 'depth_first' and t == 'relative'
+            return (self.pending[t]+self.periods[t], self.periods[t], not prefer, -self.cost[t])
         order = list(self.pending)
-        if self.policy == 'spread':
+        if self.policy != 'burst':
             order.sort(key=lambda t: (self.periods[t] != 1,
                                       key(t) if self.periods[t] != 1 else (0, 0, 0)))
         for t in order:

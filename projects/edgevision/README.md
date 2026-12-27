@@ -1,8 +1,8 @@
 # EdgeVisionRT · 机器人端侧视觉感知
 
-[阶段总结](docs/milestone-2026-12-27.md) · [三张表复算业务结果](evidence/2026-12-27/README.md) · [端侧部署对照与 INT8 验收](docs/edge-deployment.md)
+[阶段总结与验收目标](docs/milestone-2026-12-27.md) · [复算业务结果](evidence/2026-12-27/README.md) · [端侧部署对照与 INT8 验收](docs/edge-deployment.md)
 
-[最新实验 · 28 条 DROID 轨迹和 130 个指令任务](docs/j13-droid28.md)
+[全量视频回放、千问剪枝与跳检](docs/j13-flow.md) · [公开基线与限时任务命中](docs/business-baselines.md) · [原版 28 组 DROID 轨迹与 130 条指令](docs/j13-droid28.md)
 
 **优先入口**　[光轮智能与 RoboReward 公开数据实验](docs/j13-public.md)。Jetson 使用公开机器人任务做算法实验，USB 相机用于采集、驱动和链路验证。
 

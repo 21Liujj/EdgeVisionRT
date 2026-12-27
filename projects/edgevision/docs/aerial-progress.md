@@ -4,7 +4,7 @@
 
 [公开基线和限时任务结果](business-baselines.md) · [大疆端侧系统岗逐项核对](dji-audit.md)
 
-[Jetson 本地只读助手](agent-products.md)已在实机部署，验证三个 MCP 工具、文档检索、千问选证、资源事件及两轮 30 Hz 短回放。[同批视频对照](j13-flow.md)包含逐帧检测、轨迹摘要、任务评分和 ROS 2 读回。自动控制尚未启用。
+[Jetson 本地只读助手](agent-products.md)已在实机部署，验证三个 MCP 工具、文档检索、千问选证和资源事件。两轮 30 Hz 短回放后另做一轮功率采样，记录到一帧逾期。[同批视频对照](j13-flow.md)包含逐帧检测、轨迹摘要、任务评分和 ROS 2 读回。自动控制尚未启用。
 
 [交互实验室](https://21liujj.github.io/EdgeVisionRT/) · [阶段总结与证据](milestone-2026-12-27.md) · [端侧部署实验设计](edge-deployment.md)。[启动对时补丁](j06-clock-start.md)已完成 Jetson PTY 对照，实板收益待测。[双屏显示](j07-dual-display.md)仅离线验证。
 

@@ -1,0 +1,1 @@
+{"source": "synthetic", "seed": 41, "size": [320, 180], "pairs_per_clip": 119, "valid_pairs": 238, "reasons": {"ok": 238}, "iou_threshold": 0.5, "center_error_px_p95": 0.2761, "step_ms_p95": 1.8765, "compensated": {"false_positive_frames": 0, "foreground_hits": 119}, "uncompensated": {"false_positive_frames": 114, "foreground_hits": 30}}

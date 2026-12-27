@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-28 · J12 仅归档 TUM 与 Open3D Redwood 的样本摘要和区域派生读数。下载源、单位及重建命令见 projects/edgevision/docs/j12-rgbd.md；J09 使用现有 J03/J04 引擎和合成测试。
+
 2026-12-28 · [CPU 预处理与候选提取](projects/edgevision/docs/j09-vision.md)在原有 OpenCV 缩放和 NumPy NMS 间新增自写 C++17 与 NEON 路径及差分测试。
 
 2026-12-28 · [RoboInter-Data](https://huggingface.co/datasets/InternRobotics/RoboInter-Data) 研究用 14 段 DROID 物体框，保留上游权利与来源，新增分片读取、模板匹配、LK 几何修正、重检门控和独立评估。仅发布计算指标。

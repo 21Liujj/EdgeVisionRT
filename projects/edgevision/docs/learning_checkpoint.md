@@ -1,5 +1,7 @@
 # EdgeVisionRT · 学习与开发交接
 
+2026-12-28 · [缺深度回退](j12-rgbd.md)先核配准、单位与配对，给定框的可用率和实际物距误差分开统计。
+
 2026-12-28 · 离线执行 `python3 -B tools/j09_native_bench.py --verify evidence/2026-12-28/native`，U 回退保留。
 
 2026-12-28 · 复算轻量视觉用 `python3 -B tools/j09_verify_visual.py`。区分逐帧检测参照与真实操作目标框。

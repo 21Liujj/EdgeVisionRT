@@ -1,0 +1,106 @@
+{
+  "scope": "synthetic 320x192, pixel centers only, no physical docking or pose validation",
+  "opencv": "4.10.0",
+  "dictionary": "DICT_4X4_50",
+  "allowed": [
+    7,
+    23
+  ],
+  "frames": 220,
+  "positive_frames": 60,
+  "correct_ids": 60,
+  "negative_frames": 160,
+  "false_positives": 0,
+  "false_positive_rate": 0.0,
+  "center_error_px": {
+    "n": 60,
+    "p50": 0.24138382680601222,
+    "p95": 0.5690647361009857,
+    "maximum": 0.6774996329217862
+  },
+  "warmup": 5,
+  "step_ms": {
+    "n": 220,
+    "p50": 1.236195,
+    "p95": 1.609792,
+    "maximum": 1.740587
+  },
+  "cases": {
+    "translated": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "perspective": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "clutter": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "empty": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "noise": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "unlisted": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "small": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "faint": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "blurred": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "duplicate": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    },
+    "ambiguous": {
+      "frames": 20,
+      "correct": 20,
+      "false_positive": 0,
+      "misses": 0
+    }
+  },
+  "reasons": {
+    "OK": 60,
+    "NO_MARKER": 40,
+    "HIGH_NOISE": 20,
+    "UNLISTED": 20,
+    "TOO_SMALL": 20,
+    "LOW_CONTRAST_OR_DAMAGE": 20,
+    "DUPLICATE_ID": 20,
+    "AMBIGUOUS": 20
+  }
+}

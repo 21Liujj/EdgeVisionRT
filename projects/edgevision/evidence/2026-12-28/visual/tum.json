@@ -1,0 +1,651 @@
+{
+  "source": "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_desk.tgz",
+  "archive_sha256": "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c",
+  "scale_units_per_m": 5000,
+  "sample_sha256": "b6527b2f286f8dfdbb1e19d66e1294ba1922b7e8868211d83a5923f5170ec9d4",
+  "width": 640,
+  "height": 480,
+  "frames": 30,
+  "checked": 30,
+  "valid": 30,
+  "measurements": [
+    {
+      "frame_id": 0,
+      "valid": true,
+      "depth_m": 1.1008,
+      "near_m": 1.0254,
+      "valid_ratio": 0.9789583333333334,
+      "valid_count": 18796,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453374112,
+      "color_us": 1305031453359684,
+      "skew_us": 14428
+    },
+    {
+      "frame_id": 1,
+      "valid": true,
+      "depth_m": 1.1078,
+      "near_m": 1.0284,
+      "valid_ratio": 0.9705729166666667,
+      "valid_count": 18635,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453404816,
+      "color_us": 1305031453391690,
+      "skew_us": 13126
+    },
+    {
+      "frame_id": 2,
+      "valid": true,
+      "depth_m": 1.1148,
+      "near_m": 1.0384,
+      "valid_ratio": 0.9742708333333333,
+      "valid_count": 18706,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453436941,
+      "color_us": 1305031453423683,
+      "skew_us": 13258
+    },
+    {
+      "frame_id": 3,
+      "valid": true,
+      "depth_m": 1.1258,
+      "near_m": 1.0504,
+      "valid_ratio": 0.9796354166666666,
+      "valid_count": 18809,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453473352,
+      "color_us": 1305031453459685,
+      "skew_us": 13667
+    },
+    {
+      "frame_id": 4,
+      "valid": true,
+      "depth_m": 1.14,
+      "near_m": 1.0636,
+      "valid_ratio": 0.9752604166666666,
+      "valid_count": 18725,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453505218,
+      "color_us": 1305031453491698,
+      "skew_us": 13520
+    },
+    {
+      "frame_id": 5,
+      "valid": true,
+      "depth_m": 1.156,
+      "near_m": 1.0836,
+      "valid_ratio": 0.9650520833333334,
+      "valid_count": 18529,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453538301,
+      "color_us": 1305031453523684,
+      "skew_us": 14617
+    },
+    {
+      "frame_id": 6,
+      "valid": true,
+      "depth_m": 1.175,
+      "near_m": 1.1008,
+      "valid_ratio": 0.9694270833333334,
+      "valid_count": 18613,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453574074,
+      "color_us": 1305031453559753,
+      "skew_us": 14321
+    },
+    {
+      "frame_id": 7,
+      "valid": true,
+      "depth_m": 1.1952,
+      "near_m": 1.1218,
+      "valid_ratio": 0.96984375,
+      "valid_count": 18621,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453605314,
+      "color_us": 1305031453591640,
+      "skew_us": 13674
+    },
+    {
+      "frame_id": 8,
+      "valid": true,
+      "depth_m": 1.2164,
+      "near_m": 1.144,
+      "valid_ratio": 0.9888541666666667,
+      "valid_count": 18986,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453636951,
+      "color_us": 1305031453627706,
+      "skew_us": 9245
+    },
+    {
+      "frame_id": 9,
+      "valid": true,
+      "depth_m": 1.2334,
+      "near_m": 1.167,
+      "valid_ratio": 0.994375,
+      "valid_count": 19092,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453673185,
+      "color_us": 1305031453659600,
+      "skew_us": 13585
+    },
+    {
+      "frame_id": 10,
+      "valid": true,
+      "depth_m": 1.2556,
+      "near_m": 1.1872,
+      "valid_ratio": 0.9891666666666666,
+      "valid_count": 18992,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453705487,
+      "color_us": 1305031453691678,
+      "skew_us": 13809
+    },
+    {
+      "frame_id": 11,
+      "valid": true,
+      "depth_m": 1.2746,
+      "near_m": 1.2082,
+      "valid_ratio": 0.9948958333333333,
+      "valid_count": 19102,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453736856,
+      "color_us": 1305031453727652,
+      "skew_us": 9204
+    },
+    {
+      "frame_id": 12,
+      "valid": true,
+      "depth_m": 1.2938,
+      "near_m": 1.2254,
+      "valid_ratio": 0.9893229166666667,
+      "valid_count": 18995,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453773786,
+      "color_us": 1305031453759694,
+      "skew_us": 14092
+    },
+    {
+      "frame_id": 13,
+      "valid": true,
+      "depth_m": 1.3128,
+      "near_m": 1.2424,
+      "valid_ratio": 0.99640625,
+      "valid_count": 19131,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453805041,
+      "color_us": 1305031453791716,
+      "skew_us": 13325
+    },
+    {
+      "frame_id": 14,
+      "valid": true,
+      "depth_m": 1.3228,
+      "near_m": 1.2556,
+      "valid_ratio": 0.9972395833333333,
+      "valid_count": 19147,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453840352,
+      "color_us": 1305031453827773,
+      "skew_us": 12579
+    },
+    {
+      "frame_id": 15,
+      "valid": true,
+      "depth_m": 1.328,
+      "near_m": 1.2656,
+      "valid_ratio": 0.9996875,
+      "valid_count": 19194,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453869618,
+      "color_us": 1305031453859705,
+      "skew_us": 9913
+    },
+    {
+      "frame_id": 16,
+      "valid": true,
+      "depth_m": 1.333,
+      "near_m": 1.2746,
+      "valid_ratio": 0.99984375,
+      "valid_count": 19197,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453905519,
+      "color_us": 1305031453891710,
+      "skew_us": 13809
+    },
+    {
+      "frame_id": 17,
+      "valid": true,
+      "depth_m": 1.333,
+      "near_m": 1.2746,
+      "valid_ratio": 0.9998958333333333,
+      "valid_count": 19198,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453940012,
+      "color_us": 1305031453927723,
+      "skew_us": 12289
+    },
+    {
+      "frame_id": 18,
+      "valid": true,
+      "depth_m": 1.333,
+      "near_m": 1.2696,
+      "valid_ratio": 0.9994270833333333,
+      "valid_count": 19189,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031453972592,
+      "color_us": 1305031453959641,
+      "skew_us": 12951
+    },
+    {
+      "frame_id": 19,
+      "valid": true,
+      "depth_m": 1.333,
+      "near_m": 1.2656,
+      "valid_ratio": 0.9984375,
+      "valid_count": 19170,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454003179,
+      "color_us": 1305031453991624,
+      "skew_us": 11555
+    },
+    {
+      "frame_id": 20,
+      "valid": true,
+      "depth_m": 1.333,
+      "near_m": 1.2656,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454040976,
+      "color_us": 1305031454027662,
+      "skew_us": 13314
+    },
+    {
+      "frame_id": 21,
+      "valid": true,
+      "depth_m": 1.328,
+      "near_m": 1.2656,
+      "valid_ratio": 0.9994791666666667,
+      "valid_count": 19190,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454072690,
+      "color_us": 1305031454059654,
+      "skew_us": 13036
+    },
+    {
+      "frame_id": 22,
+      "valid": true,
+      "depth_m": 1.328,
+      "near_m": 1.2656,
+      "valid_ratio": 0.9584375,
+      "valid_count": 18402,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454104619,
+      "color_us": 1305031454091651,
+      "skew_us": 12968
+    },
+    {
+      "frame_id": 23,
+      "valid": true,
+      "depth_m": 1.3228,
+      "near_m": 1.2696,
+      "valid_ratio": 0.8778645833333333,
+      "valid_count": 16855,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454141030,
+      "color_us": 1305031454127701,
+      "skew_us": 13329
+    },
+    {
+      "frame_id": 24,
+      "valid": true,
+      "depth_m": 1.3128,
+      "near_m": 1.2514,
+      "valid_ratio": 0.8161979166666666,
+      "valid_count": 15671,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454172688,
+      "color_us": 1305031454159672,
+      "skew_us": 13016
+    },
+    {
+      "frame_id": 25,
+      "valid": true,
+      "depth_m": 1.3028,
+      "near_m": 1.1288,
+      "valid_ratio": 0.7247395833333333,
+      "valid_count": 13915,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454204626,
+      "color_us": 1305031454191658,
+      "skew_us": 12968
+    },
+    {
+      "frame_id": 26,
+      "valid": true,
+      "depth_m": 1.2938,
+      "near_m": 1.0604,
+      "valid_ratio": 0.6508854166666667,
+      "valid_count": 12497,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454240858,
+      "color_us": 1305031454227671,
+      "skew_us": 13187
+    },
+    {
+      "frame_id": 27,
+      "valid": true,
+      "depth_m": 1.2424,
+      "near_m": 1.0222,
+      "valid_ratio": 0.62875,
+      "valid_count": 12072,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454273489,
+      "color_us": 1305031454259627,
+      "skew_us": 13862
+    },
+    {
+      "frame_id": 28,
+      "valid": true,
+      "depth_m": 1.0736,
+      "near_m": 1.0022,
+      "valid_ratio": 0.5644270833333334,
+      "valid_count": 10837,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454304744,
+      "color_us": 1305031454291639,
+      "skew_us": 13105
+    },
+    {
+      "frame_id": 29,
+      "valid": true,
+      "depth_m": 1.0384,
+      "near_m": 0.977,
+      "valid_ratio": 0.5235416666666667,
+      "valid_count": 10052,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK",
+      "depth_us": 1305031454340806,
+      "color_us": 1305031454327699,
+      "skew_us": 13107
+    }
+  ],
+  "files": {
+    "color/00000.png": "0830aec024d647839505c8a3ef24ac505384c3011af9cc2d06e1babeff8c33fa",
+    "depth/00000.png": "a9097ea8f9adbe8ee0b950ac2c9c8f5ad4ffec57c5d0665bc672d68f69ee0e4c",
+    "color/00001.png": "d5272c812dc4a8215321d0cab3f200f4b6b4102420ba3d22d0e88ba4943f6b0d",
+    "depth/00001.png": "6b36a1293757a15c9f5c451105d00c10052a7b0a8323b2626fe320ae1c5e54b9",
+    "color/00002.png": "153c260bd88c4de7ae0b199c99c35ad1f67eacd242454fd66f5dc4cc1f439197",
+    "depth/00002.png": "5a02e4c578c78fa2232169e2b73c196838130593c444f0eee2a229b27fc6768d",
+    "color/00003.png": "d648701b8c1454afc2b8267153b4b8b3547dac91fd17f90040ba74f7a0a6af84",
+    "depth/00003.png": "4ef4e080467d252bf3f5fd9be58637413c2fa260897492213d9750758c82f157",
+    "color/00004.png": "b6c0a4883ad7cc0ab953c517f82cc4d44a870a4e2aa8e0fde9b806cfea599eb7",
+    "depth/00004.png": "17d022c706c0ec4af2a684fcbcb8fa1444c34bdaf6563fd6e176a1e8612f72c7",
+    "color/00005.png": "7d7d71d4f65329e8b5fab4aff6dcb220e06f5f921c94a41ee15810ad9e23f1e2",
+    "depth/00005.png": "cf33a3b9597d8a79c5e26a360dab70ae41b1e25f00b12a2b28c52f563a04a55b",
+    "color/00006.png": "473afbe7679a82f1fa4f8814a4d20b2cb3f45922e04cbfc656d72067dfc02abd",
+    "depth/00006.png": "a00f20a91e57e930013846bd340289810dd9b45f1ab35926374c933649d70809",
+    "color/00007.png": "474ce9ee8ef5515ff9bccb68d0ec30284f24b66913f1a5c257a7cc4e7ec5352d",
+    "depth/00007.png": "51967b8b77c47cbfa481b0172c08c206828d7fe8f6e4bc73b2c954a81a16375a",
+    "color/00008.png": "86508ac1ab528bb3cd7eb825e1fa8542e1e20b2c2825a239983af9b9d783a0a6",
+    "depth/00008.png": "f6da0ecc9ce9a75d2a24196afa3c9be9efe70b8e328a4f8a73cd7b9c719cb00f",
+    "color/00009.png": "ba87854c8488c8dee554548c0b7bb83122dead4d79a7b9e3e7d7e44e47edc766",
+    "depth/00009.png": "d77fe42774b9efa00f6d43d2fbf9e848830434d01ed16ee9da5cd5840b9dbac5",
+    "color/00010.png": "cb6687d7576d7a09f2b396a7322b8ed26801884d4609a14fb6ae4a07bc34a590",
+    "depth/00010.png": "f76c0618128b9a3f99bd71958e8997cc0edaedb1531a2d1835f810a5945dfd57",
+    "color/00011.png": "24c71359d186d2ae4edc0f21023e5a1b146a3ad29e19e8150b37c179cd396ded",
+    "depth/00011.png": "81fd410b52662aab850dc510b231df325312c8c68822735fa546d67073b3d9c6",
+    "color/00012.png": "059030791ca58be243197ebfb9289020820b635a3ee6966ab87cca5e0bff063f",
+    "depth/00012.png": "20ecfef16b925632afd0f138e3547770baf902ae6064f52ce800b2d969fc94f8",
+    "color/00013.png": "2885cac2cd00afdba5b09d03f074efaec066c2b980f7ba8e32c99d80549abe0b",
+    "depth/00013.png": "27ef8a8cff8d9368fb17eb4bd860702fc6f9f30ad2d91b99e9b40c14973cbdd5",
+    "color/00014.png": "5434f6b01d03ee53c8a7d25ff9462272396f2ed94b3b5265ab03e09deec54ea7",
+    "depth/00014.png": "5e1de3e8412edb6a7665516401cad48b2d0c8afa0a01882c96681224c629d7e6",
+    "color/00015.png": "df1a6daf0b9916409a79cf7b29a5131722416261e8b81b3a674d79e3a10be524",
+    "depth/00015.png": "08d658eaa481d94fd7ff71b5193ac049b3961b0c7f2903085ff93d6f0ee51a07",
+    "color/00016.png": "8183ad6c90287235ac5e90a6d105f32c85a0e785e22bd095b8bdf9519f29bcc5",
+    "depth/00016.png": "dab43bbf940bc2868896d55457409c60bc08f39e3aa7baadb93c7e5044b68da3",
+    "color/00017.png": "d2f893a882d5244b15acc2179603114e3b910f836afcb3cf841617d7530c8a59",
+    "depth/00017.png": "a74774d9d67365ae1ae101f7206f5f2359a9cc29339b5fba9079c24d37c30e26",
+    "color/00018.png": "f85aceaf337d717f0c8c66d741142a997478e127ace571174e123168fca9c947",
+    "depth/00018.png": "4d9b35ea3d263dbfee53a5a55f48acfd402ffe56c0a3ce1b6752614683032403",
+    "color/00019.png": "0fd32e6270c428f5ca983dbc5b162369fba67f0b0ad70cdee8e7a69f7e2cf60a",
+    "depth/00019.png": "b7b2b40f095ea80872fee3c8e4b038a860589c5326eb39cca2210121fa1217dd",
+    "color/00020.png": "cd9fbfb038e991ff6ddcd031e2eca4ec132dbafe91e60293f75481f5e08dc5b8",
+    "depth/00020.png": "5efd34c3e71ecd1cc4802fdcd9ba6efa4407d54983b57e5ffefa7f45b28ab791",
+    "color/00021.png": "4d9e3496583fd0f02f41bbf5c4f917f2b908fa94075a806fb40e36252fba4745",
+    "depth/00021.png": "d4856de1e6fc07f6167373d655ef1699414d32006867ce4b730815b53fee32d1",
+    "color/00022.png": "e63b669eac3362a2bc23960ce2249a2955844a98b72abcfc50488dc42affdb14",
+    "depth/00022.png": "ee5c76b6316f0e92d9eb60046936c55e2c8d46c6a571b3928056b718c0f36cfb",
+    "color/00023.png": "e7d9ebe77a418b083cad3d775cc8470ad3cb3fc99d3b8485f40e6c26ba60ad96",
+    "depth/00023.png": "e1ead03801f0a4df6da091e9d0f575f33df8ad8b540a0ff47a398f5d091c1213",
+    "color/00024.png": "673900f42c3206a25cee85806f0741b78171c1e2196d9c17d681ce090f0af29b",
+    "depth/00024.png": "8a32d00c56c7f403068cb85e2177825fd050ff4af1aa097e35e69fc38b58004a",
+    "color/00025.png": "2aa81aac35b26f0b078f970807c0d933d42df691fcc0bf720d0a4adbaaf87b36",
+    "depth/00025.png": "a0ff0fcd0baa0835d26825562a43f5f00a3ac328cacbfea82f7c104fa87a4b3e",
+    "color/00026.png": "2a19798161ad44c8d83aa7ac4f4a9017af4fc9e8d0a24d185fa37bd36d032ac1",
+    "depth/00026.png": "a5426ebd2a51c9a62ae08e648e7191916f8087fca00e0a058796db3c5a99c978",
+    "color/00027.png": "47cddc50e8cb942a6110e7b71e71a9926a7873b63f6ebc9202eb8024733c56e9",
+    "depth/00027.png": "fc25c18c6b07a5bfd9970ae7e96136a0f181544643475b99fdeffdbcad56528d",
+    "color/00028.png": "ef14a227bcfbd37aaf4fc55450d769ac2a50aa0f00bdf12a085a85b56b74a621",
+    "depth/00028.png": "1647bcf7d4f2fff43b5a22fa3b2087bef094c53e2bfe54c4aef02709eb509110",
+    "color/00029.png": "6a93e785dc6b6956d66f7638e3fc51d48b0ece48e1b882b07046cb772322736d",
+    "depth/00029.png": "a52860473a3c476e2118d5c544e7da2e94c60a30b068d2c37092f7e80ea21cc3",
+    "pairs_us.json": "53a56320c445142314754be80d82f685140b252f5a86d8288f84ba8727c3c1cb"
+  },
+  "step_ms": {
+    "p50": 0.242129,
+    "p95": 0.361818
+  },
+  "note": "Registered per source documentation. ROI median and nearest-rank P10 of optical-axis depth. Sorted pixel checks verify arithmetic, not physical accuracy. Timing excludes IO."
+}

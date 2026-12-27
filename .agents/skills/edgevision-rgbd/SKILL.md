@@ -1,12 +1,16 @@
 ---
 name: edgevision-rgbd
-description: J12 单目相对深度、公开 RGB-D、点云配准与 6DoF 位姿。
+description: J12 公开 RGB-D 配对、区域深度、无效值处理与空间位姿验证。
 ---
 
-# J12 空间感知扩展
+# J12 区域深度与空间扩展
 
-- 在 `projects/edgevision/` 读 `docs/aerial-robotics.md` 的 J12 路径与 `docs/aerial-manipulation.md`。当前为 P1 设计，尚无完整 RGB-D 验收。
-- 优先取获准的 TUM RGB-D 短序列。记录深度单位、无效像素、彩深内外参、时间配对误差和遮挡。公开回放、设备实采与单目预测分开统计。
-- 先用已知点检查反投影与重投影、正深度、轴向和往返。约定 T_A_B 把 B 系坐标变到 A 系，再比较体素降采样、RANSAC 平面和 ICP 残差。
-- 物体位姿需独立物体真值。分列可见率、有效率、平移、旋转、对称歧义与失败样例。相机轨迹真值只评相机。
-- 缺绝对尺度只报相对远近，缺深度或标定失效退回像素。J02 的 `tools/j02_calibrate.py` 仅在有效平面或已知尺度标记条件下单独验证。
+在 `projects/edgevision/` 查[公开回放](../../../projects/edgevision/docs/j12-rgbd.md)与 `tools/j12_rgbd.py`。本轮覆盖已配准图像的区域读数，点云和物体 6DoF 另看 `docs/aerial-robotics.md`。
+
+- 先跑 `python3 -B tests/test_j12_rgbd.py`。回放需 NumPy、OpenCV。原包留在仓库外，用 `python3 -B tools/j12_rgbd.py prepare --archive "$ARCHIVE" --out "$NEW"` 验证摘要并提取配对。
+- 用 `python3 -B tools/j12_rgbd.py run --root "$NEW" --out "$REPORT"` 写新报告。TUM Freiburg1 desk 按时间差小于 20 ms 一一配对，首 30 对每米 5000 单位。Redwood 按 `rgbd.match` 取 5 对，每米 1000 单位。
+- 每条流独立创建 `Depth`，向 `step` 传单通道 uint16 深度图、递增帧号和正确的 `scale`。ROI 右下界不包含，剔除 0 和 65535。有效占比不足 50%、越界或旧帧返回无效，不能沿用前值。
+- `depth_m` 为区域中位数，`near_m` 为最近秩 P10，均沿相机光轴。35 帧中心区域通过排序复算，仅验证取值与换算，缺独立距离真值。
+- 单目无尺度只报相对远近，深度或标定失效退回像素。实机另验彩深同步、外参和坐标方向。相机轨迹不能当物体位姿真值，回放不下发控制。
+
+米制整图由 `tools/j12_map.py` 每帧生成一次，`tools/j12_replay.py` 通过 J09 取同帧框，`tools/j12_check_map.py` 独立查表和直方图复算。补测 `tests/test_j12_map.py`，关注缺帧、配准、时差以及重复帧。

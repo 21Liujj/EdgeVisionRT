@@ -1,0 +1,111 @@
+{
+  "source": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip",
+  "archive_sha256": "4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b",
+  "scale_units_per_m": 1000,
+  "sample_sha256": "35b970831259addf5bf6370b100e37ea63696a62052884968cb8884f40ba6361",
+  "width": 640,
+  "height": 480,
+  "frames": 5,
+  "checked": 5,
+  "valid": 5,
+  "measurements": [
+    {
+      "frame_id": 0,
+      "valid": true,
+      "depth_m": 2.178,
+      "near_m": 1.544,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK"
+    },
+    {
+      "frame_id": 1,
+      "valid": true,
+      "depth_m": 2.178,
+      "near_m": 1.494,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK"
+    },
+    {
+      "frame_id": 2,
+      "valid": true,
+      "depth_m": 2.178,
+      "near_m": 1.456,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK"
+    },
+    {
+      "frame_id": 3,
+      "valid": true,
+      "depth_m": 2.178,
+      "near_m": 1.448,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK"
+    },
+    {
+      "frame_id": 4,
+      "valid": true,
+      "depth_m": 2.178,
+      "near_m": 1.433,
+      "valid_ratio": 1.0,
+      "valid_count": 19200,
+      "pixel_count": 19200,
+      "roi": [
+        240,
+        180,
+        400,
+        300
+      ],
+      "reason": "OK"
+    }
+  ],
+  "files": {
+    "color/00000.jpg": "29468161241d7ef92312991cf0019d7ccf199db1fafbf783d27288ef279d270a",
+    "depth/00000.png": "3eff7854dd5f056fe6f67ce68999a632fbc1fe6f3555cc00f83528312d6cb186",
+    "color/00001.jpg": "99afaf2e053d57f63b0ef730e6c32d2ae313ad2ef9e83218e253f020188a61df",
+    "depth/00001.png": "9c2a4fc35748ecc883e0142e5353a4d6da22afde9702db3a580ed767aa2b17f2",
+    "color/00002.jpg": "2c540e0a3c76973b32bcff184ca5dfdec074f262615c4bb5b4d40370429905bd",
+    "depth/00002.png": "98041b11392817c2781b8853953aa483f707cc19b1c1a9ab2eab6fccac8ee240",
+    "color/00003.jpg": "0ceb63f92fa3c37fe594d480593ff85422c32bcefbfbe468b628af33eeb5f6b3",
+    "depth/00003.png": "1861e3fc0fc69c60c98d38730f0c8b5e57eba3311b6499356122e73fb3745849",
+    "color/00004.jpg": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec",
+    "depth/00004.png": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29",
+    "rgbd.match": "6da5acb7945e539950ae800ef5d3c416a3bad958ee5450b9480834394b746bcb"
+  },
+  "step_ms": {
+    "p50": 0.262611,
+    "p95": 0.396284
+  },
+  "note": "Registered per source documentation. ROI median and nearest-rank P10 of optical-axis depth. Sorted pixel checks verify arithmetic, not physical accuracy. Timing excludes IO."
+}

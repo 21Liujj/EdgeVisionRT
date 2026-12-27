@@ -1,0 +1,3350 @@
+{
+  "source_sha256": "b6527b2f286f8dfdbb1e19d66e1294ba1922b7e8868211d83a5923f5170ec9d4",
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "lib_sha256": "41982b6e3aafb8800167b5ac37e1b5709fb81fe52610cde4c3d2e039bad1ca1b",
+  "frames": [
+    {
+      "frame_id": 0,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 255190,
+      "center": {
+        "frame_id": 0,
+        "valid": true,
+        "depth_m": 1.1008,
+        "near_m": 1.0254,
+        "valid_ratio": 0.9789583333333334,
+        "valid_count": 18796,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 0,
+          "valid": true,
+          "depth_m": 0.974,
+          "near_m": 0.9248,
+          "valid_ratio": 1.0,
+          "valid_count": 13776,
+          "pixel_count": 13776,
+          "roi": [
+            61,
+            60,
+            184,
+            172
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8143,
+          "confidence": 0.70556640625
+        },
+        {
+          "frame_id": 0,
+          "valid": true,
+          "depth_m": 0.985,
+          "near_m": 0.979,
+          "valid_ratio": 1.0,
+          "valid_count": 612,
+          "pixel_count": 612,
+          "roi": [
+            70,
+            278,
+            106,
+            295
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3612,
+          "confidence": 0.6689453125
+        },
+        {
+          "frame_id": 0,
+          "valid": true,
+          "depth_m": 0.8414,
+          "near_m": 0.8042,
+          "valid_ratio": 1.0,
+          "valid_count": 6300,
+          "pixel_count": 6300,
+          "roi": [
+            34,
+            341,
+            104,
+            431
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8302,
+          "confidence": 0.60400390625
+        },
+        {
+          "frame_id": 0,
+          "valid": true,
+          "depth_m": 1.159,
+          "near_m": 1.1148,
+          "valid_ratio": 1.0,
+          "valid_count": 2028,
+          "pixel_count": 2028,
+          "roi": [
+            307,
+            152,
+            359,
+            191
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7019,
+          "confidence": 0.265869140625
+        },
+        {
+          "frame_id": 0,
+          "valid": true,
+          "depth_m": 0.974,
+          "near_m": 0.9368,
+          "valid_ratio": 0.8287037037037037,
+          "valid_count": 2864,
+          "pixel_count": 3456,
+          "roi": [
+            533,
+            120,
+            605,
+            168
+          ],
+          "reason": "OK",
+          "class_id": 65,
+          "anchor": 6955,
+          "confidence": 0.25830078125
+        }
+      ],
+      "skew_us": 14428,
+      "pairing": "timestamp",
+      "map_sha256": "71368a263d8d385826f5f3077ed5598eeebb25666d3a2721a464ea810f7556b1",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9956.088,
+        "depth": 2025.198
+      }
+    },
+    {
+      "frame_id": 1,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 254610,
+      "center": {
+        "frame_id": 1,
+        "valid": true,
+        "depth_m": 1.1078,
+        "near_m": 1.0284,
+        "valid_ratio": 0.9705729166666667,
+        "valid_count": 18635,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 1,
+          "valid": true,
+          "depth_m": 0.982,
+          "near_m": 0.9318,
+          "valid_ratio": 0.9980440452042886,
+          "valid_count": 13777,
+          "pixel_count": 13804,
+          "roi": [
+            59,
+            58,
+            178,
+            174
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8143,
+          "confidence": 0.85693359375
+        },
+        {
+          "frame_id": 1,
+          "valid": true,
+          "depth_m": 0.8474,
+          "near_m": 0.8122,
+          "valid_ratio": 1.0,
+          "valid_count": 6120,
+          "pixel_count": 6120,
+          "roi": [
+            33,
+            342,
+            101,
+            432
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8280,
+          "confidence": 0.7216796875
+        },
+        {
+          "frame_id": 1,
+          "valid": true,
+          "depth_m": 0.9882,
+          "near_m": 0.982,
+          "valid_ratio": 1.0,
+          "valid_count": 648,
+          "pixel_count": 648,
+          "roi": [
+            63,
+            279,
+            99,
+            297
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7325,
+          "confidence": 0.5908203125
+        },
+        {
+          "frame_id": 1,
+          "valid": true,
+          "depth_m": 1.167,
+          "near_m": 1.1258,
+          "valid_ratio": 1.0,
+          "valid_count": 1950,
+          "pixel_count": 1950,
+          "roi": [
+            299,
+            149,
+            349,
+            188
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7020,
+          "confidence": 0.338134765625
+        }
+      ],
+      "skew_us": 13126,
+      "pairing": "timestamp",
+      "map_sha256": "c00b96f257bca69f265330d554992f56a4444e2e7bc9555b3b8a0858bcf670dd",
+      "detections": 4,
+      "duration_us": {
+        "detect": 10152.838,
+        "depth": 1815.679
+      }
+    },
+    {
+      "frame_id": 2,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 253986,
+      "center": {
+        "frame_id": 2,
+        "valid": true,
+        "depth_m": 1.1148,
+        "near_m": 1.0384,
+        "valid_ratio": 0.9742708333333333,
+        "valid_count": 18706,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 2,
+          "valid": true,
+          "depth_m": 0.9932,
+          "near_m": 0.9882,
+          "valid_ratio": 1.0,
+          "valid_count": 595,
+          "pixel_count": 595,
+          "roi": [
+            59,
+            284,
+            94,
+            301
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3690,
+          "confidence": 0.76611328125
+        },
+        {
+          "frame_id": 2,
+          "valid": true,
+          "depth_m": 0.9932,
+          "near_m": 0.9418,
+          "valid_ratio": 0.999853886616014,
+          "valid_count": 13686,
+          "pixel_count": 13688,
+          "roi": [
+            57,
+            61,
+            173,
+            179
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8143,
+          "confidence": 0.7138671875
+        },
+        {
+          "frame_id": 2,
+          "valid": true,
+          "depth_m": 0.8544,
+          "near_m": 0.8182,
+          "valid_ratio": 1.0,
+          "valid_count": 5504,
+          "pixel_count": 5504,
+          "roi": [
+            32,
+            347,
+            96,
+            433
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8301,
+          "confidence": 0.67724609375
+        },
+        {
+          "frame_id": 2,
+          "valid": true,
+          "depth_m": 1.175,
+          "near_m": 1.1288,
+          "valid_ratio": 1.0,
+          "valid_count": 1950,
+          "pixel_count": 1950,
+          "roi": [
+            292,
+            150,
+            342,
+            189
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7019,
+          "confidence": 0.262939453125
+        }
+      ],
+      "skew_us": 13258,
+      "pairing": "timestamp",
+      "map_sha256": "f6ea1c3785ea5143d5217d1a758ede5e4bf4c8f2596380b29925553aa76ede48",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9094.524,
+        "depth": 1809.183
+      }
+    },
+    {
+      "frame_id": 3,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 252930,
+      "center": {
+        "frame_id": 3,
+        "valid": true,
+        "depth_m": 1.1258,
+        "near_m": 1.0504,
+        "valid_ratio": 0.9796354166666666,
+        "valid_count": 18809,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 3,
+          "valid": true,
+          "depth_m": 0.9992,
+          "near_m": 0.9902,
+          "valid_ratio": 1.0,
+          "valid_count": 595,
+          "pixel_count": 595,
+          "roi": [
+            52,
+            291,
+            87,
+            308
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7324,
+          "confidence": 0.8115234375
+        },
+        {
+          "frame_id": 3,
+          "valid": true,
+          "depth_m": 1.0052,
+          "near_m": 0.953,
+          "valid_ratio": 1.0,
+          "valid_count": 13431,
+          "pixel_count": 13431,
+          "roi": [
+            54,
+            66,
+            165,
+            187
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8142,
+          "confidence": 0.7216796875
+        },
+        {
+          "frame_id": 3,
+          "valid": true,
+          "depth_m": 0.8544,
+          "near_m": 0.8212,
+          "valid_ratio": 1.0,
+          "valid_count": 4758,
+          "pixel_count": 4758,
+          "roi": [
+            30,
+            359,
+            91,
+            437
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8302,
+          "confidence": 0.5947265625
+        },
+        {
+          "frame_id": 3,
+          "valid": true,
+          "depth_m": 1.1832,
+          "near_m": 1.14,
+          "valid_ratio": 1.0,
+          "valid_count": 1950,
+          "pixel_count": 1950,
+          "roi": [
+            282,
+            154,
+            332,
+            193
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7018,
+          "confidence": 0.42626953125
+        },
+        {
+          "frame_id": 3,
+          "valid": true,
+          "depth_m": 1.4446,
+          "near_m": 1.4032,
+          "valid_ratio": 0.998015873015873,
+          "valid_count": 1509,
+          "pixel_count": 1512,
+          "roi": [
+            313,
+            95,
+            369,
+            122
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 6862,
+          "confidence": 0.30908203125
+        }
+      ],
+      "skew_us": 13667,
+      "pairing": "timestamp",
+      "map_sha256": "16993dffac88cb188d60a13b64fbf65da5107e0602dcf9c8c228acb147072e67",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9231.109,
+        "depth": 1874.147
+      }
+    },
+    {
+      "frame_id": 4,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 252417,
+      "center": {
+        "frame_id": 4,
+        "valid": true,
+        "depth_m": 1.14,
+        "near_m": 1.0636,
+        "valid_ratio": 0.9752604166666666,
+        "valid_count": 18725,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 4,
+          "valid": true,
+          "depth_m": 1.0162,
+          "near_m": 0.963,
+          "valid_ratio": 1.0,
+          "valid_count": 12932,
+          "pixel_count": 12932,
+          "roi": [
+            52,
+            71,
+            158,
+            193
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8163,
+          "confidence": 0.8291015625
+        },
+        {
+          "frame_id": 4,
+          "valid": true,
+          "depth_m": 0.8694,
+          "near_m": 0.8374,
+          "valid_ratio": 1.0,
+          "valid_count": 4800,
+          "pixel_count": 4800,
+          "roi": [
+            29,
+            356,
+            89,
+            436
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8321,
+          "confidence": 0.69091796875
+        },
+        {
+          "frame_id": 4,
+          "valid": true,
+          "depth_m": 1.0022,
+          "near_m": 0.9932,
+          "valid_ratio": 1.0,
+          "valid_count": 612,
+          "pixel_count": 612,
+          "roi": [
+            44,
+            297,
+            80,
+            314
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7364,
+          "confidence": 0.521484375
+        },
+        {
+          "frame_id": 4,
+          "valid": true,
+          "depth_m": 1.1952,
+          "near_m": 1.152,
+          "valid_ratio": 1.0,
+          "valid_count": 1900,
+          "pixel_count": 1900,
+          "roi": [
+            273,
+            158,
+            323,
+            196
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7098,
+          "confidence": 0.39794921875
+        }
+      ],
+      "skew_us": 13520,
+      "pairing": "timestamp",
+      "map_sha256": "e35a5ebcc093c0bb5c67969ba5fbedbe822648c35dfd57475848e16a30cd8573",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9093.532,
+        "depth": 1835.68
+      }
+    },
+    {
+      "frame_id": 5,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 251141,
+      "center": {
+        "frame_id": 5,
+        "valid": true,
+        "depth_m": 1.156,
+        "near_m": 1.0836,
+        "valid_ratio": 0.9650520833333334,
+        "valid_count": 18529,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 5,
+          "valid": true,
+          "depth_m": 1.0354,
+          "near_m": 0.979,
+          "valid_ratio": 1.0,
+          "valid_count": 12566,
+          "pixel_count": 12566,
+          "roi": [
+            51,
+            80,
+            154,
+            202
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8162,
+          "confidence": 0.537109375
+        },
+        {
+          "frame_id": 5,
+          "valid": true,
+          "depth_m": 1.4626,
+          "near_m": 1.4264,
+          "valid_ratio": 1.0,
+          "valid_count": 1404,
+          "pixel_count": 1404,
+          "roi": [
+            294,
+            108,
+            348,
+            134
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 6860,
+          "confidence": 0.47265625
+        },
+        {
+          "frame_id": 5,
+          "valid": true,
+          "depth_m": 0.8796,
+          "near_m": 0.8494,
+          "valid_ratio": 1.0,
+          "valid_count": 4332,
+          "pixel_count": 4332,
+          "roi": [
+            28,
+            362,
+            85,
+            438
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8281,
+          "confidence": 0.403564453125
+        },
+        {
+          "frame_id": 5,
+          "valid": true,
+          "depth_m": 1.2082,
+          "near_m": 1.163,
+          "valid_ratio": 1.0,
+          "valid_count": 1872,
+          "pixel_count": 1872,
+          "roi": [
+            267,
+            164,
+            315,
+            203
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7059,
+          "confidence": 0.385009765625
+        },
+        {
+          "frame_id": 5,
+          "valid": true,
+          "depth_m": 1.0082,
+          "near_m": 1.0022,
+          "valid_ratio": 1.0,
+          "valid_count": 595,
+          "pixel_count": 595,
+          "roi": [
+            42,
+            306,
+            77,
+            323
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7363,
+          "confidence": 0.32421875
+        }
+      ],
+      "skew_us": 14617,
+      "pairing": "timestamp",
+      "map_sha256": "b0130460e2339575f26d91f0493425318b60bcc0582af5479f78e8263fbb4b24",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9223.845,
+        "depth": 1854.466
+      }
+    },
+    {
+      "frame_id": 6,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 250249,
+      "center": {
+        "frame_id": 6,
+        "valid": true,
+        "depth_m": 1.175,
+        "near_m": 1.1008,
+        "valid_ratio": 0.9694270833333334,
+        "valid_count": 18613,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 6,
+          "valid": true,
+          "depth_m": 0.8886,
+          "near_m": 0.8604,
+          "valid_ratio": 1.0,
+          "valid_count": 4060,
+          "pixel_count": 4060,
+          "roi": [
+            28,
+            371,
+            86,
+            441
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8281,
+          "confidence": 0.62451171875
+        },
+        {
+          "frame_id": 6,
+          "valid": true,
+          "depth_m": 1.0162,
+          "near_m": 1.0112,
+          "valid_ratio": 1.0,
+          "valid_count": 595,
+          "pixel_count": 595,
+          "roi": [
+            42,
+            313,
+            77,
+            330
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7363,
+          "confidence": 0.51171875
+        },
+        {
+          "frame_id": 6,
+          "valid": true,
+          "depth_m": 1.0504,
+          "near_m": 0.9992,
+          "valid_ratio": 1.0,
+          "valid_count": 11934,
+          "pixel_count": 11934,
+          "roi": [
+            50,
+            95,
+            152,
+            212
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8122,
+          "confidence": 0.4765625
+        },
+        {
+          "frame_id": 6,
+          "valid": true,
+          "depth_m": 1.2204,
+          "near_m": 1.175,
+          "valid_ratio": 1.0,
+          "valid_count": 1862,
+          "pixel_count": 1862,
+          "roi": [
+            263,
+            172,
+            312,
+            210
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7058,
+          "confidence": 0.259765625
+        }
+      ],
+      "skew_us": 14321,
+      "pairing": "timestamp",
+      "map_sha256": "013a32f5795b10a3b7d29badf44fbf15e0ed1a94d34e7d8879149aecd9eb98a0",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9120.35,
+        "depth": 1744.314
+      }
+    },
+    {
+      "frame_id": 7,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 249708,
+      "center": {
+        "frame_id": 7,
+        "valid": true,
+        "depth_m": 1.1952,
+        "near_m": 1.1218,
+        "valid_ratio": 0.96984375,
+        "valid_count": 18621,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 7,
+          "valid": true,
+          "depth_m": 1.0696,
+          "near_m": 1.0132,
+          "valid_ratio": 1.0,
+          "valid_count": 11817,
+          "pixel_count": 11817,
+          "roi": [
+            50,
+            105,
+            151,
+            222
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8182,
+          "confidence": 0.82568359375
+        },
+        {
+          "frame_id": 7,
+          "valid": true,
+          "depth_m": 0.8986,
+          "near_m": 0.8694,
+          "valid_ratio": 1.0,
+          "valid_count": 3886,
+          "pixel_count": 3886,
+          "roi": [
+            28,
+            376,
+            86,
+            443
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8321,
+          "confidence": 0.72314453125
+        },
+        {
+          "frame_id": 7,
+          "valid": true,
+          "depth_m": 1.4998,
+          "near_m": 1.4686,
+          "valid_ratio": 0.9932075471698113,
+          "valid_count": 1316,
+          "pixel_count": 1325,
+          "roi": [
+            286,
+            124,
+            339,
+            149
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 6899,
+          "confidence": 0.43408203125
+        },
+        {
+          "frame_id": 7,
+          "valid": true,
+          "depth_m": 1.2384,
+          "near_m": 1.1952,
+          "valid_ratio": 1.0,
+          "valid_count": 1776,
+          "pixel_count": 1776,
+          "roi": [
+            260,
+            178,
+            308,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7098,
+          "confidence": 0.373779296875
+        }
+      ],
+      "skew_us": 13674,
+      "pairing": "timestamp",
+      "map_sha256": "63e0b9e75f1ceca8a773c010c4f1e3730ef4b4cfa3a07bdcd971bd09d2bb4b51",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9182.242,
+        "depth": 1793.245
+      }
+    },
+    {
+      "frame_id": 8,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 250707,
+      "center": {
+        "frame_id": 8,
+        "valid": true,
+        "depth_m": 1.2164,
+        "near_m": 1.144,
+        "valid_ratio": 0.9888541666666667,
+        "valid_count": 18986,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 8,
+          "valid": true,
+          "depth_m": 1.0836,
+          "near_m": 1.0314,
+          "valid_ratio": 1.0,
+          "valid_count": 11514,
+          "pixel_count": 11514,
+          "roi": [
+            50,
+            113,
+            151,
+            227
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8183,
+          "confidence": 0.71044921875
+        },
+        {
+          "frame_id": 8,
+          "valid": true,
+          "depth_m": 1.2514,
+          "near_m": 1.2082,
+          "valid_ratio": 1.0,
+          "valid_count": 1739,
+          "pixel_count": 1739,
+          "roi": [
+            261,
+            185,
+            308,
+            222
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7097,
+          "confidence": 0.517578125
+        },
+        {
+          "frame_id": 8,
+          "valid": true,
+          "depth_m": 0.9178,
+          "near_m": 0.8866,
+          "valid_ratio": 1.0,
+          "valid_count": 4080,
+          "pixel_count": 4080,
+          "roi": [
+            29,
+            373,
+            89,
+            441
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8321,
+          "confidence": 0.381103515625
+        },
+        {
+          "frame_id": 8,
+          "valid": true,
+          "depth_m": 1.0384,
+          "near_m": 1.0354,
+          "valid_ratio": 1.0,
+          "valid_count": 578,
+          "pixel_count": 578,
+          "roi": [
+            47,
+            326,
+            81,
+            343
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7404,
+          "confidence": 0.307373046875
+        }
+      ],
+      "skew_us": 9245,
+      "pairing": "timestamp",
+      "map_sha256": "8bef37c37d1cf2f8c85e8eb3ca75118c8642257d1e91280f51a8724528bd0478",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9047.833,
+        "depth": 1718.776
+      }
+    },
+    {
+      "frame_id": 9,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 251042,
+      "center": {
+        "frame_id": 9,
+        "valid": true,
+        "depth_m": 1.2334,
+        "near_m": 1.167,
+        "valid_ratio": 0.994375,
+        "valid_count": 19092,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 9,
+          "valid": true,
+          "depth_m": 1.2656,
+          "near_m": 1.2204,
+          "valid_ratio": 1.0,
+          "valid_count": 1776,
+          "pixel_count": 1776,
+          "roi": [
+            266,
+            192,
+            314,
+            229
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7097,
+          "confidence": 0.462890625
+        },
+        {
+          "frame_id": 9,
+          "valid": true,
+          "depth_m": 1.1008,
+          "near_m": 1.0474,
+          "valid_ratio": 1.0,
+          "valid_count": 11340,
+          "pixel_count": 11340,
+          "roi": [
+            52,
+            124,
+            157,
+            232
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8164,
+          "confidence": 0.3486328125
+        },
+        {
+          "frame_id": 9,
+          "valid": true,
+          "depth_m": 1.0574,
+          "near_m": 1.0504,
+          "valid_ratio": 1.0,
+          "valid_count": 528,
+          "pixel_count": 528,
+          "roi": [
+            58,
+            328,
+            91,
+            344
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7404,
+          "confidence": 0.33642578125
+        }
+      ],
+      "skew_us": 13585,
+      "pairing": "timestamp",
+      "map_sha256": "dc4bb985d725cd3bdc2834ace797c684c4d51350f98634ff656bb9975004be8f",
+      "detections": 3,
+      "duration_us": {
+        "detect": 9026.647,
+        "depth": 1649.843
+      }
+    },
+    {
+      "frame_id": 10,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 251121,
+      "center": {
+        "frame_id": 10,
+        "valid": true,
+        "depth_m": 1.2556,
+        "near_m": 1.1872,
+        "valid_ratio": 0.9891666666666666,
+        "valid_count": 18992,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 10,
+          "valid": true,
+          "depth_m": 1.0766,
+          "near_m": 1.0696,
+          "valid_ratio": 1.0,
+          "valid_count": 510,
+          "pixel_count": 510,
+          "roi": [
+            68,
+            328,
+            102,
+            343
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 4091,
+          "confidence": 0.42626953125
+        },
+        {
+          "frame_id": 10,
+          "valid": true,
+          "depth_m": 1.1188,
+          "near_m": 1.0636,
+          "valid_ratio": 1.0,
+          "valid_count": 11655,
+          "pixel_count": 11655,
+          "roi": [
+            54,
+            131,
+            165,
+            236
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8183,
+          "confidence": 0.390380859375
+        },
+        {
+          "frame_id": 10,
+          "valid": true,
+          "depth_m": 1.2886,
+          "near_m": 1.2424,
+          "valid_ratio": 1.0,
+          "valid_count": 1645,
+          "pixel_count": 1645,
+          "roi": [
+            275,
+            197,
+            322,
+            232
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7137,
+          "confidence": 0.338134765625
+        }
+      ],
+      "skew_us": 13809,
+      "pairing": "timestamp",
+      "map_sha256": "42ce194269cbb8bc4ae7cb853e525a2c469e158fbc77bb86badf277fbf95ecea",
+      "detections": 3,
+      "duration_us": {
+        "detect": 9037.783,
+        "depth": 1613.873
+      }
+    },
+    {
+      "frame_id": 11,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 251631,
+      "center": {
+        "frame_id": 11,
+        "valid": true,
+        "depth_m": 1.2746,
+        "near_m": 1.2082,
+        "valid_ratio": 0.9948958333333333,
+        "valid_count": 19102,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 11,
+          "valid": true,
+          "depth_m": 1.1288,
+          "near_m": 1.0736,
+          "valid_ratio": 1.0,
+          "valid_count": 11856,
+          "pixel_count": 11856,
+          "roi": [
+            57,
+            131,
+            171,
+            235
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8183,
+          "confidence": 0.368408203125
+        },
+        {
+          "frame_id": 11,
+          "valid": true,
+          "depth_m": 1.3053,
+          "near_m": 1.2556,
+          "valid_ratio": 1.0,
+          "valid_count": 1564,
+          "pixel_count": 1564,
+          "roi": [
+            284,
+            199,
+            330,
+            233
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7138,
+          "confidence": 0.3310546875
+        },
+        {
+          "frame_id": 11,
+          "valid": true,
+          "depth_m": 1.1328,
+          "near_m": 1.0736,
+          "valid_ratio": 1.0,
+          "valid_count": 12305,
+          "pixel_count": 12305,
+          "roi": [
+            57,
+            131,
+            172,
+            238
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8123,
+          "confidence": 0.281494140625
+        }
+      ],
+      "skew_us": 9204,
+      "pairing": "timestamp",
+      "map_sha256": "6adb09b036c9536270aa8b6726c748eaea1e4fd0871686426c99efa1368d0033",
+      "detections": 3,
+      "duration_us": {
+        "detect": 8977.46,
+        "depth": 1742.938
+      }
+    },
+    {
+      "frame_id": 12,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 251645,
+      "center": {
+        "frame_id": 12,
+        "valid": true,
+        "depth_m": 1.2938,
+        "near_m": 1.2254,
+        "valid_ratio": 0.9893229166666667,
+        "valid_count": 18995,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 12,
+          "valid": true,
+          "depth_m": 1.144,
+          "near_m": 1.0836,
+          "valid_ratio": 1.0,
+          "valid_count": 12300,
+          "pixel_count": 12300,
+          "roi": [
+            60,
+            133,
+            183,
+            233
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8182,
+          "confidence": 0.64599609375
+        },
+        {
+          "frame_id": 12,
+          "valid": true,
+          "depth_m": 1.1258,
+          "near_m": 1.1188,
+          "valid_ratio": 1.0,
+          "valid_count": 465,
+          "pixel_count": 465,
+          "roi": [
+            99,
+            322,
+            130,
+            337
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 4095,
+          "confidence": 0.418701171875
+        },
+        {
+          "frame_id": 12,
+          "valid": true,
+          "depth_m": 1.4384,
+          "near_m": 1.3228,
+          "valid_ratio": 0.950845907636031,
+          "valid_count": 4159,
+          "pixel_count": 4374,
+          "roi": [
+            310,
+            172,
+            391,
+            226
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 8171,
+          "confidence": 0.403564453125
+        }
+      ],
+      "skew_us": 14092,
+      "pairing": "timestamp",
+      "map_sha256": "a99902e490c23d08a5f82cee223f9ab3b512691627b824f337f26955276c2bdc",
+      "detections": 3,
+      "duration_us": {
+        "detect": 9047.352,
+        "depth": 1715.927
+      }
+    },
+    {
+      "frame_id": 13,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 250394,
+      "center": {
+        "frame_id": 13,
+        "valid": true,
+        "depth_m": 1.3128,
+        "near_m": 1.2424,
+        "valid_ratio": 0.99640625,
+        "valid_count": 19131,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 13,
+          "valid": true,
+          "depth_m": 1.148,
+          "near_m": 1.1368,
+          "valid_ratio": 1.0,
+          "valid_count": 450,
+          "pixel_count": 450,
+          "roi": [
+            115,
+            320,
+            145,
+            335
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 4097,
+          "confidence": 0.6826171875
+        },
+        {
+          "frame_id": 13,
+          "valid": true,
+          "depth_m": 1.163,
+          "near_m": 1.1038,
+          "valid_ratio": 1.0,
+          "valid_count": 12078,
+          "pixel_count": 12078,
+          "roi": [
+            76,
+            133,
+            198,
+            232
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8184,
+          "confidence": 0.478515625
+        },
+        {
+          "frame_id": 13,
+          "valid": true,
+          "depth_m": 1.0736,
+          "near_m": 1.0474,
+          "valid_ratio": 0.719047619047619,
+          "valid_count": 302,
+          "pixel_count": 420,
+          "roi": [
+            5,
+            361,
+            17,
+            396
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 4561,
+          "confidence": 0.34326171875
+        },
+        {
+          "frame_id": 13,
+          "valid": true,
+          "depth_m": 1.167,
+          "near_m": 1.1078,
+          "valid_ratio": 1.0,
+          "valid_count": 11880,
+          "pixel_count": 11880,
+          "roi": [
+            79,
+            133,
+            199,
+            232
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8163,
+          "confidence": 0.2958984375
+        }
+      ],
+      "skew_us": 13325,
+      "pairing": "timestamp",
+      "map_sha256": "70f49980d7b597b17f40d48c36213d6fadc33a20c86a94360a34b207028e6772",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9195.491,
+        "depth": 1770.972
+      }
+    },
+    {
+      "frame_id": 14,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 246070,
+      "center": {
+        "frame_id": 14,
+        "valid": true,
+        "depth_m": 1.3228,
+        "near_m": 1.2556,
+        "valid_ratio": 0.9972395833333333,
+        "valid_count": 19147,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 14,
+          "valid": true,
+          "depth_m": 1.1832,
+          "near_m": 1.1328,
+          "valid_ratio": 1.0,
+          "valid_count": 10961,
+          "pixel_count": 10961,
+          "roi": [
+            99,
+            131,
+            212,
+            228
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8184,
+          "confidence": 0.357666015625
+        },
+        {
+          "frame_id": 14,
+          "valid": true,
+          "depth_m": 1.1832,
+          "near_m": 1.1328,
+          "valid_ratio": 1.0,
+          "valid_count": 10848,
+          "pixel_count": 10848,
+          "roi": [
+            99,
+            131,
+            212,
+            227
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8186,
+          "confidence": 0.29736328125
+        }
+      ],
+      "skew_us": 12579,
+      "pairing": "timestamp",
+      "map_sha256": "9f487336ee5d8a33cc9fbb986a92ba7cccb85074024ac6a9d27febe7d53f6122",
+      "detections": 2,
+      "duration_us": {
+        "detect": 8939.473,
+        "depth": 1685.59
+      }
+    },
+    {
+      "frame_id": 15,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 242709,
+      "center": {
+        "frame_id": 15,
+        "valid": true,
+        "depth_m": 1.328,
+        "near_m": 1.2656,
+        "valid_ratio": 0.9996875,
+        "valid_count": 19194,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 15,
+          "valid": true,
+          "depth_m": 1.2122,
+          "near_m": 1.163,
+          "valid_ratio": 1.0,
+          "valid_count": 9765,
+          "pixel_count": 9765,
+          "roi": [
+            133,
+            133,
+            238,
+            226
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8184,
+          "confidence": 0.546875
+        }
+      ],
+      "skew_us": 9913,
+      "pairing": "timestamp",
+      "map_sha256": "9322ba5ec4d3e552019e6edfa7147de736659b06c4ea777e2b23ed02571d5ce5",
+      "detections": 1,
+      "duration_us": {
+        "detect": 8753.7,
+        "depth": 1491.209
+      }
+    },
+    {
+      "frame_id": 16,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 237051,
+      "center": {
+        "frame_id": 16,
+        "valid": true,
+        "depth_m": 1.333,
+        "near_m": 1.2746,
+        "valid_ratio": 0.99984375,
+        "valid_count": 19197,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 16,
+          "valid": true,
+          "depth_m": 1.2254,
+          "near_m": 1.1792,
+          "valid_ratio": 1.0,
+          "valid_count": 9568,
+          "pixel_count": 9568,
+          "roi": [
+            153,
+            128,
+            257,
+            220
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8167,
+          "confidence": 0.54296875
+        },
+        {
+          "frame_id": 16,
+          "valid": true,
+          "depth_m": 1.1992,
+          "near_m": 1.1912,
+          "valid_ratio": 1.0,
+          "valid_count": 434,
+          "pixel_count": 434,
+          "roi": [
+            176,
+            304,
+            207,
+            318
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3944,
+          "confidence": 0.46875
+        },
+        {
+          "frame_id": 16,
+          "valid": true,
+          "depth_m": 1.144,
+          "near_m": 1.0866,
+          "valid_ratio": 1.0,
+          "valid_count": 7458,
+          "pixel_count": 7458,
+          "roi": [
+            272,
+            302,
+            385,
+            368
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 7420,
+          "confidence": 0.350341796875
+        },
+        {
+          "frame_id": 16,
+          "valid": true,
+          "depth_m": 1.2254,
+          "near_m": 1.1792,
+          "valid_ratio": 1.0,
+          "valid_count": 9384,
+          "pixel_count": 9384,
+          "roi": [
+            157,
+            128,
+            259,
+            220
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8185,
+          "confidence": 0.341552734375
+        }
+      ],
+      "skew_us": 13809,
+      "pairing": "timestamp",
+      "map_sha256": "5ec84b1234571a5f1e56d0fc1598a3381611c797a05d14d681d5a1df6bf9bcd0",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9046.456,
+        "depth": 1847.426
+      }
+    },
+    {
+      "frame_id": 17,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 233170,
+      "center": {
+        "frame_id": 17,
+        "valid": true,
+        "depth_m": 1.333,
+        "near_m": 1.2746,
+        "valid_ratio": 0.9998958333333333,
+        "valid_count": 19198,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 17,
+          "valid": true,
+          "depth_m": 1.7772,
+          "near_m": 1.6898,
+          "valid_ratio": 1.0,
+          "valid_count": 4902,
+          "pixel_count": 4902,
+          "roi": [
+            447,
+            112,
+            576,
+            150
+          ],
+          "reason": "OK",
+          "class_id": 42,
+          "anchor": 8136,
+          "confidence": 0.45703125
+        },
+        {
+          "frame_id": 17,
+          "valid": true,
+          "depth_m": 1.2334,
+          "near_m": 1.1872,
+          "valid_ratio": 1.0,
+          "valid_count": 9844,
+          "pixel_count": 9844,
+          "roi": [
+            173,
+            123,
+            280,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8148,
+          "confidence": 0.394287109375
+        },
+        {
+          "frame_id": 17,
+          "valid": true,
+          "depth_m": 1.4878,
+          "near_m": 1.3812,
+          "valid_ratio": 0.9945652173913043,
+          "valid_count": 3843,
+          "pixel_count": 3864,
+          "roi": [
+            400,
+            176,
+            484,
+            222
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7147,
+          "confidence": 0.3486328125
+        },
+        {
+          "frame_id": 17,
+          "valid": true,
+          "depth_m": 1.152,
+          "near_m": 1.0906,
+          "valid_ratio": 1.0,
+          "valid_count": 7437,
+          "pixel_count": 7437,
+          "roi": [
+            298,
+            297,
+            409,
+            364
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 7422,
+          "confidence": 0.322509765625
+        },
+        {
+          "frame_id": 17,
+          "valid": true,
+          "depth_m": 1.2294,
+          "near_m": 1.1832,
+          "valid_ratio": 1.0,
+          "valid_count": 10230,
+          "pixel_count": 10230,
+          "roi": [
+            168,
+            122,
+            278,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8186,
+          "confidence": 0.2509765625
+        }
+      ],
+      "skew_us": 12289,
+      "pairing": "timestamp",
+      "map_sha256": "911f156d0ba33ff15f8056866e1ea656aa18aeaaa51a13784e7384146c099693",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9161.153,
+        "depth": 1936.487
+      }
+    },
+    {
+      "frame_id": 18,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 231872,
+      "center": {
+        "frame_id": 18,
+        "valid": true,
+        "depth_m": 1.333,
+        "near_m": 1.2696,
+        "valid_ratio": 0.9994270833333333,
+        "valid_count": 19189,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 18,
+          "valid": true,
+          "depth_m": 1.0222,
+          "near_m": 0.968,
+          "valid_ratio": 0.6638071895424836,
+          "valid_count": 9750,
+          "pixel_count": 14688,
+          "roi": [
+            48,
+            177,
+            144,
+            330
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8201,
+          "confidence": 0.517578125
+        },
+        {
+          "frame_id": 18,
+          "valid": true,
+          "depth_m": 1.2464,
+          "near_m": 1.2032,
+          "valid_ratio": 1.0,
+          "valid_count": 8730,
+          "pixel_count": 8730,
+          "roi": [
+            211,
+            116,
+            308,
+            206
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8149,
+          "confidence": 0.401611328125
+        },
+        {
+          "frame_id": 18,
+          "valid": true,
+          "depth_m": 1.2556,
+          "near_m": 1.0766,
+          "valid_ratio": 0.7740806211223181,
+          "valid_count": 22333,
+          "pixel_count": 28851,
+          "roi": [
+            88,
+            150,
+            265,
+            313
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8165,
+          "confidence": 0.36474609375
+        },
+        {
+          "frame_id": 18,
+          "valid": true,
+          "depth_m": 1.2294,
+          "near_m": 1.2204,
+          "valid_ratio": 1.0,
+          "valid_count": 351,
+          "pixel_count": 351,
+          "roi": [
+            226,
+            292,
+            253,
+            305
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3790,
+          "confidence": 0.33984375
+        },
+        {
+          "frame_id": 18,
+          "valid": true,
+          "depth_m": 1.4746,
+          "near_m": 1.3702,
+          "valid_ratio": 0.9942483660130719,
+          "valid_count": 3803,
+          "pixel_count": 3825,
+          "roi": [
+            424,
+            174,
+            509,
+            219
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7149,
+          "confidence": 0.310791015625
+        }
+      ],
+      "skew_us": 12951,
+      "pairing": "timestamp",
+      "map_sha256": "a91be34a543701f30b149b43809d4a25144d6764bfcd39b033269349368cd8c4",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9199.779,
+        "depth": 2072.368
+      }
+    },
+    {
+      "frame_id": 19,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 229323,
+      "center": {
+        "frame_id": 19,
+        "valid": true,
+        "depth_m": 1.333,
+        "near_m": 1.2656,
+        "valid_ratio": 0.9984375,
+        "valid_count": 19170,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 19,
+          "valid": true,
+          "depth_m": 1.2556,
+          "near_m": 1.2164,
+          "valid_ratio": 1.0,
+          "valid_count": 8008,
+          "pixel_count": 8008,
+          "roi": [
+            236,
+            117,
+            327,
+            205
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8149,
+          "confidence": 0.69287109375
+        },
+        {
+          "frame_id": 19,
+          "valid": true,
+          "depth_m": 1.2334,
+          "near_m": 1.2254,
+          "valid_ratio": 1.0,
+          "valid_count": 420,
+          "pixel_count": 420,
+          "roi": [
+            242,
+            287,
+            270,
+            302
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3712,
+          "confidence": 0.5830078125
+        },
+        {
+          "frame_id": 19,
+          "valid": true,
+          "depth_m": 1.0222,
+          "near_m": 0.958,
+          "valid_ratio": 0.6784936196700903,
+          "valid_count": 10900,
+          "pixel_count": 16065,
+          "roi": [
+            52,
+            175,
+            157,
+            328
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8203,
+          "confidence": 0.57763671875
+        },
+        {
+          "frame_id": 19,
+          "valid": true,
+          "depth_m": 1.4878,
+          "near_m": 1.3702,
+          "valid_ratio": 0.9949250288350634,
+          "valid_count": 4313,
+          "pixel_count": 4335,
+          "roi": [
+            441,
+            166,
+            526,
+            217
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 8175,
+          "confidence": 0.55810546875
+        },
+        {
+          "frame_id": 19,
+          "valid": true,
+          "depth_m": 1.6194,
+          "near_m": 1.5752,
+          "valid_ratio": 1.0,
+          "valid_count": 1296,
+          "pixel_count": 1296,
+          "roi": [
+            451,
+            147,
+            505,
+            171
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7030,
+          "confidence": 0.383056640625
+        }
+      ],
+      "skew_us": 11555,
+      "pairing": "timestamp",
+      "map_sha256": "eeeeae5cf4058dd5c47a26e12ffc19cef9b9387617bcf63c2d6875820574a5b5",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9282.184,
+        "depth": 1905.797
+      }
+    },
+    {
+      "frame_id": 20,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 227919,
+      "center": {
+        "frame_id": 20,
+        "valid": true,
+        "depth_m": 1.333,
+        "near_m": 1.2656,
+        "valid_ratio": 1.0,
+        "valid_count": 19200,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 20,
+          "valid": true,
+          "depth_m": 1.2606,
+          "near_m": 1.2204,
+          "valid_ratio": 1.0,
+          "valid_count": 7644,
+          "pixel_count": 7644,
+          "roi": [
+            255,
+            119,
+            346,
+            203
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8150,
+          "confidence": 0.61328125
+        },
+        {
+          "frame_id": 20,
+          "valid": true,
+          "depth_m": 1.2384,
+          "near_m": 1.2334,
+          "valid_ratio": 1.0,
+          "valid_count": 378,
+          "pixel_count": 378,
+          "roi": [
+            261,
+            288,
+            288,
+            302
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3714,
+          "confidence": 0.56396484375
+        },
+        {
+          "frame_id": 20,
+          "valid": true,
+          "depth_m": 1.0022,
+          "near_m": 0.9448,
+          "valid_ratio": 0.6326497128794093,
+          "valid_count": 11568,
+          "pixel_count": 18285,
+          "roi": [
+            57,
+            176,
+            172,
+            335
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8204,
+          "confidence": 0.45703125
+        },
+        {
+          "frame_id": 20,
+          "valid": true,
+          "depth_m": 1.4938,
+          "near_m": 1.3752,
+          "valid_ratio": 0.9957178273608294,
+          "valid_count": 4418,
+          "pixel_count": 4437,
+          "roi": [
+            462,
+            168,
+            549,
+            219
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7111,
+          "confidence": 0.34521484375
+        }
+      ],
+      "skew_us": 13314,
+      "pairing": "timestamp",
+      "map_sha256": "3348597768ec223b609cf5b236701b0f641371272e40790be82257270d12af65",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9169.057,
+        "depth": 1909.446
+      }
+    },
+    {
+      "frame_id": 21,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 226324,
+      "center": {
+        "frame_id": 21,
+        "valid": true,
+        "depth_m": 1.328,
+        "near_m": 1.2656,
+        "valid_ratio": 0.9994791666666667,
+        "valid_count": 19190,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 21,
+          "valid": true,
+          "depth_m": 0.9962,
+          "near_m": 0.9298,
+          "valid_ratio": 0.6107128634010355,
+          "valid_count": 12268,
+          "pixel_count": 20088,
+          "roi": [
+            61,
+            174,
+            185,
+            336
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8204,
+          "confidence": 0.7880859375
+        },
+        {
+          "frame_id": 21,
+          "valid": true,
+          "depth_m": 1.2656,
+          "near_m": 1.2254,
+          "valid_ratio": 1.0,
+          "valid_count": 7740,
+          "pixel_count": 7740,
+          "roi": [
+            276,
+            117,
+            366,
+            203
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8151,
+          "confidence": 0.640625
+        },
+        {
+          "frame_id": 21,
+          "valid": true,
+          "depth_m": 1.2384,
+          "near_m": 1.2334,
+          "valid_ratio": 1.0,
+          "valid_count": 420,
+          "pixel_count": 420,
+          "roi": [
+            276,
+            285,
+            304,
+            300
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3797,
+          "confidence": 0.63720703125
+        },
+        {
+          "frame_id": 21,
+          "valid": true,
+          "depth_m": 1.4808,
+          "near_m": 1.365,
+          "valid_ratio": 0.997389653535833,
+          "valid_count": 4203,
+          "pixel_count": 4214,
+          "roi": [
+            481,
+            172,
+            567,
+            221
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7112,
+          "confidence": 0.53125
+        },
+        {
+          "frame_id": 21,
+          "valid": true,
+          "depth_m": 1.5974,
+          "near_m": 1.554,
+          "valid_ratio": 1.0,
+          "valid_count": 1219,
+          "pixel_count": 1219,
+          "roi": [
+            493,
+            155,
+            546,
+            178
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7032,
+          "confidence": 0.332763671875
+        }
+      ],
+      "skew_us": 13036,
+      "pairing": "timestamp",
+      "map_sha256": "caa9a917f3f3be43146aafdb6b4533111635bf273e63dc43fa06d1d9453946d6",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9259.335,
+        "depth": 1919.463
+      }
+    },
+    {
+      "frame_id": 22,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 226190,
+      "center": {
+        "frame_id": 22,
+        "valid": true,
+        "depth_m": 1.328,
+        "near_m": 1.2656,
+        "valid_ratio": 0.9584375,
+        "valid_count": 18402,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 22,
+          "valid": true,
+          "depth_m": 1.2696,
+          "near_m": 1.2334,
+          "valid_ratio": 1.0,
+          "valid_count": 7052,
+          "pixel_count": 7052,
+          "roi": [
+            302,
+            118,
+            388,
+            200
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8151,
+          "confidence": 0.638671875
+        },
+        {
+          "frame_id": 22,
+          "valid": true,
+          "depth_m": 0.9882,
+          "near_m": 0.9178,
+          "valid_ratio": 0.6883709273182957,
+          "valid_count": 13733,
+          "pixel_count": 19950,
+          "roi": [
+            65,
+            164,
+            198,
+            314
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8204,
+          "confidence": 0.5947265625
+        },
+        {
+          "frame_id": 22,
+          "valid": true,
+          "depth_m": 1.4626,
+          "near_m": 1.349,
+          "valid_ratio": 0.9945054945054945,
+          "valid_count": 4887,
+          "pixel_count": 4914,
+          "roi": [
+            502,
+            174,
+            593,
+            228
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 8177,
+          "confidence": 0.4609375
+        },
+        {
+          "frame_id": 22,
+          "valid": false,
+          "depth_m": null,
+          "near_m": null,
+          "valid_ratio": 0.005188679245283019,
+          "valid_count": 11,
+          "pixel_count": 2120,
+          "roi": [
+            136,
+            304,
+            189,
+            344
+          ],
+          "reason": "LOW_COVERAGE",
+          "class_id": 64,
+          "anchor": 7451,
+          "confidence": 0.405517578125
+        },
+        {
+          "frame_id": 22,
+          "valid": true,
+          "depth_m": 1.148,
+          "near_m": 1.0866,
+          "valid_ratio": 1.0,
+          "valid_count": 8024,
+          "pixel_count": 8024,
+          "roi": [
+            388,
+            299,
+            506,
+            367
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8254,
+          "confidence": 0.36474609375
+        },
+        {
+          "frame_id": 22,
+          "valid": true,
+          "depth_m": 1.2424,
+          "near_m": 1.2384,
+          "valid_ratio": 1.0,
+          "valid_count": 405,
+          "pixel_count": 405,
+          "roi": [
+            294,
+            284,
+            321,
+            299
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7339,
+          "confidence": 0.332763671875
+        }
+      ],
+      "skew_us": 12968,
+      "pairing": "timestamp",
+      "map_sha256": "3e59a6bf5c7264674f34db3f65ec0cfd86c783a9717a18305873990de4f47266",
+      "detections": 6,
+      "duration_us": {
+        "detect": 9312.586,
+        "depth": 1990.923
+      }
+    },
+    {
+      "frame_id": 23,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 225174,
+      "center": {
+        "frame_id": 23,
+        "valid": true,
+        "depth_m": 1.3228,
+        "near_m": 1.2696,
+        "valid_ratio": 0.8778645833333333,
+        "valid_count": 16855,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 1.2424,
+          "near_m": 1.2384,
+          "valid_ratio": 1.0,
+          "valid_count": 420,
+          "pixel_count": 420,
+          "roi": [
+            313,
+            287,
+            341,
+            302
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7340,
+          "confidence": 0.6279296875
+        },
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 1.2656,
+          "near_m": 1.2334,
+          "valid_ratio": 1.0,
+          "valid_count": 7584,
+          "pixel_count": 7584,
+          "roi": [
+            310,
+            125,
+            406,
+            204
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8172,
+          "confidence": 0.5927734375
+        },
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 1.4144,
+          "near_m": 1.338,
+          "valid_ratio": 0.9425531914893617,
+          "valid_count": 3544,
+          "pixel_count": 3760,
+          "roi": [
+            521,
+            185,
+            601,
+            232
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7155,
+          "confidence": 0.517578125
+        },
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 0.977,
+          "near_m": 0.9056,
+          "valid_ratio": 0.6371607126200914,
+          "valid_count": 13662,
+          "pixel_count": 21442,
+          "roi": [
+            71,
+            165,
+            213,
+            316
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8206,
+          "confidence": 0.47265625
+        },
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 1.1328,
+          "near_m": 1.0736,
+          "valid_ratio": 1.0,
+          "valid_count": 8400,
+          "pixel_count": 8400,
+          "roi": [
+            407,
+            307,
+            527,
+            377
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8273,
+          "confidence": 0.43408203125
+        },
+        {
+          "frame_id": 23,
+          "valid": true,
+          "depth_m": 1.2464,
+          "near_m": 1.167,
+          "valid_ratio": 0.6372889771598809,
+          "valid_count": 2567,
+          "pixel_count": 4028,
+          "roi": [
+            561,
+            242,
+            614,
+            318
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 8238,
+          "confidence": 0.27197265625
+        }
+      ],
+      "skew_us": 13329,
+      "pairing": "timestamp",
+      "map_sha256": "6722433abc90c554b1e8747f9a9817b1b0f1351dfe61fb885a5bac0c19ceb0c0",
+      "detections": 6,
+      "duration_us": {
+        "detect": 9305.258,
+        "depth": 2016.909
+      }
+    },
+    {
+      "frame_id": 24,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 226417,
+      "center": {
+        "frame_id": 24,
+        "valid": true,
+        "depth_m": 1.3128,
+        "near_m": 1.2514,
+        "valid_ratio": 0.8161979166666666,
+        "valid_count": 15671,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 24,
+          "valid": true,
+          "depth_m": 1.2424,
+          "near_m": 1.2384,
+          "valid_ratio": 1.0,
+          "valid_count": 405,
+          "pixel_count": 405,
+          "roi": [
+            333,
+            286,
+            360,
+            301
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3724,
+          "confidence": 0.88818359375
+        },
+        {
+          "frame_id": 24,
+          "valid": true,
+          "depth_m": 1.333,
+          "near_m": 1.2836,
+          "valid_ratio": 0.8623376623376623,
+          "valid_count": 1992,
+          "pixel_count": 2310,
+          "roi": [
+            536,
+            209,
+            606,
+            242
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7156,
+          "confidence": 0.71533203125
+        },
+        {
+          "frame_id": 24,
+          "valid": true,
+          "depth_m": 1.2606,
+          "near_m": 1.2254,
+          "valid_ratio": 1.0,
+          "valid_count": 7098,
+          "pixel_count": 7098,
+          "roi": [
+            344,
+            124,
+            435,
+            202
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8153,
+          "confidence": 0.6669921875
+        },
+        {
+          "frame_id": 24,
+          "valid": true,
+          "depth_m": 0.968,
+          "near_m": 0.8956,
+          "valid_ratio": 0.6507936507936508,
+          "valid_count": 16031,
+          "pixel_count": 24633,
+          "roi": [
+            78,
+            170,
+            231,
+            331
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8225,
+          "confidence": 0.546875
+        },
+        {
+          "frame_id": 24,
+          "valid": true,
+          "depth_m": 1.54,
+          "near_m": 1.4998,
+          "valid_ratio": 0.7006172839506173,
+          "valid_count": 908,
+          "pixel_count": 1296,
+          "roi": [
+            560,
+            170,
+            614,
+            194
+          ],
+          "reason": "OK",
+          "class_id": 73,
+          "anchor": 7117,
+          "confidence": 0.33984375
+        }
+      ],
+      "skew_us": 13016,
+      "pairing": "timestamp",
+      "map_sha256": "3cf666eb1394849c71c17562faf8538099b365b771bd1f6498b6555531b27954",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9230.885,
+        "depth": 1921.254
+      }
+    },
+    {
+      "frame_id": 25,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 224695,
+      "center": {
+        "frame_id": 25,
+        "valid": true,
+        "depth_m": 1.3028,
+        "near_m": 1.1288,
+        "valid_ratio": 0.7247395833333333,
+        "valid_count": 13915,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 25,
+          "valid": true,
+          "depth_m": 1.2556,
+          "near_m": 1.2204,
+          "valid_ratio": 0.9970619658119658,
+          "valid_count": 7466,
+          "pixel_count": 7488,
+          "roi": [
+            377,
+            122,
+            473,
+            200
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8154,
+          "confidence": 0.5
+        },
+        {
+          "frame_id": 25,
+          "valid": true,
+          "depth_m": 1.2384,
+          "near_m": 1.2294,
+          "valid_ratio": 1.0,
+          "valid_count": 435,
+          "pixel_count": 435,
+          "roi": [
+            356,
+            285,
+            385,
+            300
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3806,
+          "confidence": 0.49609375
+        }
+      ],
+      "skew_us": 12968,
+      "pairing": "timestamp",
+      "map_sha256": "68b56dd3130ef3a62b19fb7e0e3e7506ce22fefffd4074a2842d7bb3dc9a8331",
+      "detections": 2,
+      "duration_us": {
+        "detect": 8903.534,
+        "depth": 1578.607
+      }
+    },
+    {
+      "frame_id": 26,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 223800,
+      "center": {
+        "frame_id": 26,
+        "valid": true,
+        "depth_m": 1.2938,
+        "near_m": 1.0604,
+        "valid_ratio": 0.6508854166666667,
+        "valid_count": 12497,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 26,
+          "valid": true,
+          "depth_m": 1.2424,
+          "near_m": 1.2082,
+          "valid_ratio": 1.0,
+          "valid_count": 8295,
+          "pixel_count": 8295,
+          "roi": [
+            387,
+            126,
+            492,
+            205
+          ],
+          "reason": "OK",
+          "class_id": 68,
+          "anchor": 8152,
+          "confidence": 0.7734375
+        },
+        {
+          "frame_id": 26,
+          "valid": false,
+          "depth_m": null,
+          "near_m": null,
+          "valid_ratio": 0.010416666666666666,
+          "valid_count": 18,
+          "pixel_count": 1728,
+          "roi": [
+            227,
+            293,
+            275,
+            329
+          ],
+          "reason": "LOW_COVERAGE",
+          "class_id": 64,
+          "anchor": 7376,
+          "confidence": 0.42431640625
+        },
+        {
+          "frame_id": 26,
+          "valid": true,
+          "depth_m": 1.2334,
+          "near_m": 1.2254,
+          "valid_ratio": 1.0,
+          "valid_count": 510,
+          "pixel_count": 510,
+          "roi": [
+            378,
+            290,
+            408,
+            307
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7344,
+          "confidence": 0.287841796875
+        }
+      ],
+      "skew_us": 13187,
+      "pairing": "timestamp",
+      "map_sha256": "4ae6ad93d3ea670e3005845cb418277329276ffd4cda3ed503aab92674161fe6",
+      "detections": 3,
+      "duration_us": {
+        "detect": 8957.266,
+        "depth": 1585.038
+      }
+    },
+    {
+      "frame_id": 27,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 226623,
+      "center": {
+        "frame_id": 27,
+        "valid": true,
+        "depth_m": 1.2424,
+        "near_m": 1.0222,
+        "valid_ratio": 0.62875,
+        "valid_count": 12072,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 1.2294,
+          "near_m": 1.2204,
+          "valid_ratio": 1.0,
+          "valid_count": 476,
+          "pixel_count": 476,
+          "roi": [
+            394,
+            296,
+            422,
+            313
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3811,
+          "confidence": 0.796875
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 1.0222,
+          "near_m": 0.963,
+          "valid_ratio": 1.0,
+          "valid_count": 9856,
+          "pixel_count": 9856,
+          "roi": [
+            279,
+            345,
+            391,
+            433
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8311,
+          "confidence": 0.49609375
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 1.2294,
+          "near_m": 1.1992,
+          "valid_ratio": 0.9996371552975326,
+          "valid_count": 8265,
+          "pixel_count": 8268,
+          "roi": [
+            416,
+            135,
+            522,
+            213
+          ],
+          "reason": "OK",
+          "class_id": 68,
+          "anchor": 8153,
+          "confidence": 0.4111328125
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 1.2334,
+          "near_m": 1.2032,
+          "valid_ratio": 0.9996289424860854,
+          "valid_count": 8082,
+          "pixel_count": 8085,
+          "roi": [
+            417,
+            138,
+            522,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8195,
+          "confidence": 0.405517578125
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 0.985,
+          "near_m": 0.9198,
+          "valid_ratio": 0.7684637124726711,
+          "valid_count": 14411,
+          "pixel_count": 18753,
+          "roi": [
+            166,
+            158,
+            307,
+            291
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8188,
+          "confidence": 0.359375
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 0.985,
+          "near_m": 0.9198,
+          "valid_ratio": 0.7711006442531536,
+          "valid_count": 14243,
+          "pixel_count": 18471,
+          "roi": [
+            166,
+            159,
+            307,
+            290
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8206,
+          "confidence": 0.346923828125
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 2.9574,
+          "near_m": 2.9574,
+          "valid_ratio": 1.0,
+          "valid_count": 304,
+          "pixel_count": 304,
+          "roi": [
+            214,
+            52,
+            233,
+            68
+          ],
+          "reason": "OK",
+          "class_id": 41,
+          "anchor": 1388,
+          "confidence": 0.275146484375
+        },
+        {
+          "frame_id": 27,
+          "valid": true,
+          "depth_m": 1.0384,
+          "near_m": 0.979,
+          "valid_ratio": 1.0,
+          "valid_count": 14774,
+          "pixel_count": 14774,
+          "roi": [
+            306,
+            344,
+            472,
+            433
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8312,
+          "confidence": 0.25390625
+        }
+      ],
+      "skew_us": 13862,
+      "pairing": "timestamp",
+      "map_sha256": "b4a2ea8a34ba4f2605f533bba2eda54036be2d12a611081a8c611a732d519721",
+      "detections": 8,
+      "duration_us": {
+        "detect": 9517.977,
+        "depth": 2456.555
+      }
+    },
+    {
+      "frame_id": 28,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 228642,
+      "center": {
+        "frame_id": 28,
+        "valid": true,
+        "depth_m": 1.0736,
+        "near_m": 1.0022,
+        "valid_ratio": 0.5644270833333334,
+        "valid_count": 10837,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 28,
+          "valid": true,
+          "depth_m": 0.985,
+          "near_m": 0.9178,
+          "valid_ratio": 0.8419084821428572,
+          "valid_count": 15087,
+          "pixel_count": 17920,
+          "roi": [
+            181,
+            152,
+            321,
+            280
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8207,
+          "confidence": 0.490234375
+        },
+        {
+          "frame_id": 28,
+          "valid": true,
+          "depth_m": 1.2254,
+          "near_m": 1.2204,
+          "valid_ratio": 1.0,
+          "valid_count": 476,
+          "pixel_count": 476,
+          "roi": [
+            406,
+            295,
+            434,
+            312
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 3813,
+          "confidence": 0.478515625
+        },
+        {
+          "frame_id": 28,
+          "valid": true,
+          "depth_m": 1.0222,
+          "near_m": 0.963,
+          "valid_ratio": 1.0,
+          "valid_count": 11070,
+          "pixel_count": 11070,
+          "roi": [
+            295,
+            342,
+            418,
+            432
+          ],
+          "reason": "OK",
+          "class_id": 66,
+          "anchor": 8331,
+          "confidence": 0.30078125
+        },
+        {
+          "frame_id": 28,
+          "valid": true,
+          "depth_m": 1.2254,
+          "near_m": 1.1912,
+          "valid_ratio": 0.9969738998865213,
+          "valid_count": 7907,
+          "pixel_count": 7931,
+          "roi": [
+            444,
+            138,
+            547,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 62,
+          "anchor": 8175,
+          "confidence": 0.273681640625
+        },
+        {
+          "frame_id": 28,
+          "valid": true,
+          "depth_m": 1.2254,
+          "near_m": 1.1912,
+          "valid_ratio": 0.9968370445344129,
+          "valid_count": 7879,
+          "pixel_count": 7904,
+          "roi": [
+            445,
+            138,
+            549,
+            214
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8194,
+          "confidence": 0.2568359375
+        }
+      ],
+      "skew_us": 13105,
+      "pairing": "timestamp",
+      "map_sha256": "cce9fda94a22451343217685b7d0ffdb2da9b2e7cda01bb681291b56c6aad56d",
+      "detections": 5,
+      "duration_us": {
+        "detect": 9223.141,
+        "depth": 2013.485
+      }
+    },
+    {
+      "frame_id": 29,
+      "valid": true,
+      "reason": "OK",
+      "valid_pixels": 226056,
+      "center": {
+        "frame_id": 29,
+        "valid": true,
+        "depth_m": 1.0384,
+        "near_m": 0.977,
+        "valid_ratio": 0.5235416666666667,
+        "valid_count": 10052,
+        "pixel_count": 19200,
+        "roi": [
+          240,
+          180,
+          400,
+          300
+        ],
+        "reason": "OK"
+      },
+      "targets": [
+        {
+          "frame_id": 29,
+          "valid": true,
+          "depth_m": 0.979,
+          "near_m": 0.9198,
+          "valid_ratio": 0.7629142857142858,
+          "valid_count": 13351,
+          "pixel_count": 17500,
+          "roi": [
+            200,
+            154,
+            340,
+            279
+          ],
+          "reason": "OK",
+          "class_id": 63,
+          "anchor": 8187,
+          "confidence": 0.58154296875
+        },
+        {
+          "frame_id": 29,
+          "valid": true,
+          "depth_m": 1.2164,
+          "near_m": 1.2082,
+          "valid_ratio": 1.0,
+          "valid_count": 570,
+          "pixel_count": 570,
+          "roi": [
+            423,
+            300,
+            453,
+            319
+          ],
+          "reason": "OK",
+          "class_id": 64,
+          "anchor": 7387,
+          "confidence": 0.435791015625
+        },
+        {
+          "frame_id": 29,
+          "valid": false,
+          "depth_m": null,
+          "near_m": null,
+          "valid_ratio": 0.0,
+          "valid_count": 0,
+          "pixel_count": 1785,
+          "roi": [
+            265,
+            293,
+            316,
+            328
+          ],
+          "reason": "NO_DEPTH",
+          "class_id": 64,
+          "anchor": 7378,
+          "confidence": 0.43212890625
+        },
+        {
+          "frame_id": 29,
+          "valid": true,
+          "depth_m": 1.2122,
+          "near_m": 1.1792,
+          "valid_ratio": 0.996662830840046,
+          "valid_count": 8661,
+          "pixel_count": 8690,
+          "roi": [
+            453,
+            136,
+            563,
+            215
+          ],
+          "reason": "OK",
+          "class_id": 68,
+          "anchor": 8154,
+          "confidence": 0.27197265625
+        }
+      ],
+      "skew_us": 13107,
+      "pairing": "timestamp",
+      "map_sha256": "2e7fdc6698c2d727ef2b01481a059c04b3d4b5e229b9d27133b0dc886ee880ad",
+      "detections": 4,
+      "duration_us": {
+        "detect": 9081.755,
+        "depth": 1963.433
+      }
+    }
+  ],
+  "summary": {
+    "frames": 30,
+    "detections": 125,
+    "targets": 125,
+    "valid_targets": 122,
+    "depth_step_p95_ms": 2.072368
+  },
+  "note": "Optical-axis metres. Inner half of same-frame boxes. No detection or range truth. Depth step includes surface and all ROI queries, excludes IO, inference and hashing."
+}

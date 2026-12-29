@@ -11,3 +11,5 @@ description: 评估 J11 机器人任务进度、完成召回、拒答和换指�
 - 1–5 级精确命中分母用全部任务，UNKNOWN 计未命中。误差报告双方都作答的数量和 MAE，另列拒答、真完成召回、错报完成。按源轨迹整组重采样。先比固定 3、终帧和六帧，再加轨迹。
 - [当前开发集](../../../projects/edgevision/docs/j13-droid28.md) 有 21 条参考 5 分、109 条其余等级。六帧完成召回 0/21。即使零误报也不能输出成功信号。COCO AP、相对检测器框一致率均不能替代机器人真值。
 - 最小回归用 `python3 -B tests/test_j13_compare.py` 与 `python3 -B tests/test_j13_flow_score.py`。改进后查被纠正、改错和转拒答的行，在独立轨迹上复验。
+
+[完成漏检审计](../../../projects/edgevision/docs/j11-completion-audit.md)用 `python3 -B tools/j11_completion_audit.py`。分别查同片换指令、同指令较短片和两类缺失，配对数与独立源组分列。

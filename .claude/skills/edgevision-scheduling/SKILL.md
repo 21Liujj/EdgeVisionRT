@@ -26,3 +26,5 @@ RGB 源可显式通过 `board(..., mono_path=..., relative_period=6)` 启用低�
 单目优先实验 `tools/j09_mixed.py --relative mono.engine --depth-trial` 保持周期，改变相同时限与周期内的顺序。仅在需要空间提示时选 `depth_first`。检查手与姿态的首周期代价，结果见 `docs/j12-rgbd.md`。
 
 纯端侧为 P0，默认关闭[端边协同 P1](../../../projects/edgevision/docs/aerial-vlm.md#edge-option)。固定实时视觉留在板端。仅在纯端侧验收后另测局域网语义请求的排队、过期、断网回退和重连，分列冷启动和最长空窗。方案尚未上线，离线双端对照单独报告。
+
+[人体与对接首周期权衡](../../../projects/edgevision/docs/j09-balance.md)限 mixed + relative=6。`tools/j09_mixed.py --balance-trial` 交错比较 depth_first 和 balanced，用 `tools/j09_balance.py` 聚合。首个周期、任务自身截止和有内容的输出分别统计。默认不变。

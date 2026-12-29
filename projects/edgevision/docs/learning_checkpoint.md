@@ -1,5 +1,7 @@
 # EdgeVisionRT · 学习与开发交接
 
+2026-12-30 · 查看 [30 分钟预检](j01-preflight.md)分钟表。按[调度代价](j09-balance.md)选优先级，分开[近景](j12-near.md)与通行结论。复核 [J11 对照组](j11-completion-audit.md)后再测目标与终点关系。
+
 2026-12-30 · [独立 F407 目标](j06-freertos.md)仅供协议与静态分配验证。现用板没有背光扩展。重放 [PTY 故障矩阵](j06-pty-faults.md)后再考虑扩大实板覆盖。
 
 2026-12-30 · 先复看 [J04 候选连续性](j04-continuity.md)与 [J05 撤手断点](j14-clearance-audit.md)。候选跳变和空帧无法单独说明同一目标持续存在，禁止用 h6 补写 h3。

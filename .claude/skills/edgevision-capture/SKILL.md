@@ -15,3 +15,5 @@ description: J01 USB 相机采集、V4L2 帧池、丢帧与拔插恢复。
 - Linux 构建启用 `-DEDGEVISION_ENABLE_V4L2=ON`。先在已构建目录执行 `ctest -R '^(capture_recovery|v4l2_capture|v4l2_backend)$' --output-on-failure`。
 - 需实机复测时查 `tools/j01_usb_run.sh` 的参数和 `J01_UPSTREAM_LIB`，用新目录保存原始计数。采样另开一轮，由同一采集者有界复制并计开销。
 - `docs/milestone-2026-12-27.md` 的 J01 短测为 640×360 YUYV，稳态 80 秒 2400 条，全程 READY 淘汰 66 帧、超时 1 次。历史 M2 R10 在途拔插见 `docs/m2-executor.md`，整机长稳另验。
+
+[30 分钟 USB 预检](../../../projects/edgevision/docs/j01-preflight.md)用 `python3 -B tools/j01_preflight.py --run "$NEW" --seconds 1800 --out "$OUT"`。区分启动淘汰、稳态帧龄、相邻结果空窗和墙钟遥测缺测。保留原始分母及退出状态。

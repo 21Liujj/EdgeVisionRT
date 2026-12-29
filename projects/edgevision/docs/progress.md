@@ -1,5 +1,7 @@
 # V3.1 acceptance ledger
 
+2026-12-30 · [J01 预检](j01-preflight.md)54,011 条，墙钟遥测缺 9 秒。[J09 平衡](j09-balance.md)提高人体、延后对接。[J12 网格](j12-near.md)6,720 格一致。[J11 正例](j11-completion-audit.md)区分换指令和进度不足。
+
 2026-12-30 · [PTY 故障](j06-pty-faults.md)6 轮，126 次请求，96 对接受。另有 [FreeRTOS/DMA](j06-freertos.md)三种 ARM 构建、环覆盖与背光隔离测试。未刷写。
 
 2026-12-30 · [J04 裁剪复验](j04-continuity.md)14 段 3,069 帧匿名候选一致。[J14 新推理](j14-clearance-audit.md)480 帧、16 事件、SDK 拒绝 0、MCAP 497 条。h3 撤手证据不足，保留 UNKNOWN。

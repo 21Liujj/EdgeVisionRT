@@ -12,6 +12,7 @@ from j12_rgbd import run, digest
 
 ORDER = ['burst', 'spread', 'spread', 'burst']
 DEPTH_ORDER = ['spread', 'depth_first', 'depth_first', 'spread']
+BALANCE_ORDER = ['depth_first', 'balanced', 'balanced', 'depth_first']
 HZ = 30
 
 
@@ -116,6 +117,8 @@ def bench(args):
             cap.release()
 
     check(not args.relative or args.clip, 'relative branch requires RGB-only video')
+    balance_trial = getattr(args, 'balance_trial', False)
+    check(not balance_trial or (args.relative and args.clip and not args.depth_trial), 'balance setup')
     with board('mixed', args.engine, args.lib, paths, mono_path=args.relative) as runner:
         # Warm every scheduled branch on each of the first six inputs. Conditional
         # keypoints only run for actual hand proposals. Reset at every new replay.
@@ -128,7 +131,7 @@ def bench(args):
                 if i:
                     samples[task].append(now()-start)
         costs = {k:sorted(v)[2] for k, v in samples.items()}
-        order = DEPTH_ORDER if args.depth_trial else ORDER
+        order = BALANCE_ORDER if balance_trial else DEPTH_ORDER if args.depth_trial else ORDER
         runs = [replay(runner, data, costs, policy) for policy in order]
     result = dict(hz=HZ, frames=len(data), rgbd=bool(args.rgbd), source_sha256=raw_id,
                   shape=list(data[0][0].shape), periods=runner.periods, cost_ns=costs,
@@ -139,8 +142,8 @@ def bench(args):
                   note='Predecoded RAM to latest in-process slot. Deadline from nominal release. Metric depth unavailable on RGB. '
                        'Deferral selects a newer frame. No ground truth or camera latency.', runs=runs)
     if args.relative:
-        if args.depth_trial:
-            result['depth_trial'] = True
+        if args.depth_trial or balance_trial:
+            result['balance_trial' if balance_trial else 'depth_trial'] = True
             for item in runs:
                 item['timeliness'] = timeliness(item['trace'])
         result['binaries']['relative'] = digest(args.relative)
@@ -158,21 +161,25 @@ def verify(report):
     check(report['frames'] == (24 if report['rgbd'] else 120), 'length')
     runs = report['runs']
     depth_trial = report.get('depth_trial', False)
-    check(not depth_trial or relative, 'no relative maps')
-    check([r['policy'] for r in runs]==(DEPTH_ORDER if depth_trial else ORDER), 'order')
+    balance_trial = report.get('balance_trial', False)
+    check(not (depth_trial and balance_trial), 'conflicting trials')
+    trial = depth_trial or balance_trial
+    check(not trial or (relative and not report['rgbd']), 'no relative maps')
+    order = BALANCE_ORDER if balance_trial else DEPTH_ORDER if depth_trial else ORDER
+    check([r['policy'] for r in runs] == order, 'order')
     check(len({r['outputs_sha256'] for r in runs})==1, 'primary results changed')
     for r in runs:
         check(stats(r['trace'], report['frames'], report['rgbd'], relative)==r['stats'], 'summary')
         if relative:
             check(len(r['available_kib']) == 20 and min(r['available_kib']) > 0, 'memory')
-        if depth_trial:
+        if trial:
             check(timeliness(r['trace']) == r['timeliness'], 'first tick')
         if r['policy']=='burst':
             check(all(j['delayed_input']==0 for j in r['stats'].values()), 'baseline')
     for task in report['periods']:
         print(task, ' '.join(str(r['stats'][task]['on_time'])+'/'+str(r['stats'][task]['requested'])
                              for r in runs), 'P95', [r['stats'][task]['response_p95_ms'] for r in runs],
-              'first tick', [r['timeliness'][task]['first_tick'] for r in runs] if depth_trial else '-')
+              'first tick', [r['timeliness'][task]['first_tick'] for r in runs] if trial else '-')
 
 
 if __name__ == '__main__':
@@ -182,10 +189,12 @@ if __name__ == '__main__':
         source.add_argument('--'+field, type=Path)
     for field in ('engine', 'lib', 'out', 'relative'):
         parser.add_argument('--'+field, type=Path)
-    parser.add_argument('--depth-trial', action='store_true', help='test tie break with --relative and --clip')
+    trial = parser.add_mutually_exclusive_group()
+    trial.add_argument('--depth-trial', action='store_true', help='test tie break with --relative and --clip')
+    trial.add_argument('--balance-trial', action='store_true', help='compare depth_first and balanced on RGB')
     args = parser.parse_args()
-    if args.depth_trial and not (args.clip and args.relative):
-        parser.error('--depth-trial requires --clip and --relative')
+    if (args.depth_trial or args.balance_trial) and not (args.clip and args.relative):
+        parser.error('trial requires --clip and --relative')
     if args.verify:
         verify(json.loads(args.verify.read_bytes()))
     elif all((args.lib, args.engine, args.out)):

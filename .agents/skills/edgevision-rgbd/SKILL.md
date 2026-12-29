@@ -16,3 +16,5 @@ description: J12 公开 RGB-D 配对、区域深度、无效值处理与空间�
 米制整图由 `tools/j12_map.py` 每帧生成一次，`tools/j12_replay.py` 通过 J09 取同帧框，`tools/j12_check_map.py` 独立查表和直方图复算。补测 `tests/test_j12_map.py`，关注缺帧、配准、时差以及重复帧。
 
 单目 `tools/j12_mono.py` 使用 MiDaS v2.1 Small ONNX（归一化内置），`relative_inv` 仅表同帧远近，禁止写成米数。`tools/j12_order.py` 以配准图作独立参考，评 10 cm 及以上点对顺序。运行 `tests/test_j12_mono.py`。
+
+[近景网格](../../../projects/edgevision/docs/j12-near.md)用 `python3 -B tools/j12_near.py --verify evidence/2026-12-30/j12-near-jetson.json`。NearGrid 仅订阅同帧米制 depth，覆盖不足返回未知。按格统计近景，不作通行或制动判断。

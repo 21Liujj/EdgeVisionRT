@@ -18,10 +18,12 @@ SPECIAL = {'pose', 'hand', 'segment'}
 class Scheduler:
     """User-selected periodic requests. No carried-over image or result, just pending work."""
     def __init__(self, periods, policy, hz, estimates):
-        if policy not in ('burst', 'spread', 'depth_first') or not 1 <= hz <= 120:
+        if policy not in ('burst', 'spread', 'depth_first', 'balanced') or not 1 <= hz <= 120:
             raise ValueError('BAD_POLICY')
         if policy == 'depth_first' and 'relative' not in periods:
             raise ValueError('NEEDS_RELATIVE')
+        if policy == 'balanced' and periods != dict(PROFILES['mixed'], relative=6):
+            raise ValueError('NEEDS_MIXED_RELATIVE')
         if not periods or any(type(p) is not int or p < 1 for p in periods.values()):
             raise ValueError('BAD_PERIOD')
         self.periods = dict(periods)
@@ -47,7 +49,15 @@ class Scheduler:
     def take(self, elapsed):
         # Force service on the final tick. Do not silently drop slow tasks.
         def key(t):
-            # Break equal deadline/period ties only. Never delay a more urgent request.
+            # On simultaneous releases only, try the 5 Hz group before a fresh dock.
+            # Alternate which human task goes first on both segmentation phases.
+            # Only the ordering changes. Admission and real deadlines below still apply.
+            if (self.policy == 'balanced' and self.seq % 6 == 0 and self.pending[t] == self.seq
+                    and t in ('dock', 'relative', 'pose', 'hand')):
+                pose_first = (self.seq//6) % 4 in (0, 3)
+                human = ('pose', 'hand') if pose_first else ('hand', 'pose')
+                return (self.seq+6, 6, ('relative', *human, 'dock').index(t), 0)
+            # depth_first only breaks equal deadline/period ties.
             prefer = self.policy == 'depth_first' and t == 'relative'
             return (self.pending[t]+self.periods[t], self.periods[t], not prefer, -self.cost[t])
         order = list(self.pending)

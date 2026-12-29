@@ -40,5 +40,8 @@ attempt board_replay python3 -B tools/j04_bottle.py --root "$e/J04/J04-20261229-
 if [[ -f "$work/blind.json" ]]; then
     attempt digest python3 -B -c 'import json,sys; a,b=[json.load(open(p)) for p in sys.argv[1:]]; sys.exit(a!=b["jetson"]["replay"])' "$work/blind.json" evidence/2026-12-29/j04-bottle.json
 fi
+attempt continuity_tests python3 -B tests/test_j04_continuity.py
+attempt continuity python3 -B tools/j04_continuity.py --root "$e/J04/J04-20261229-r1" --out "$work/continuity.json"
+attempt clearance_tests python3 -B tests/test_j14_clearance_audit.py
 attempt cached_delivery python3 -B tools/j14_run.py verify "$e/J14/J14-20261227-afqEB5/full"
 exit "$bad"

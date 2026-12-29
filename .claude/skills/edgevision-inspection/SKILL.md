@@ -18,3 +18,5 @@ description: J04 机器人操作物体漏检、RTMDet 实例分割、掩膜解�
 - 按片段报告同类命中、候选量和新增与丢失。单个 Primary 框无法评估全图误报、遮挡身份或任务成功。不要把 J05 的杯瓶过滤条件用于评测碗。
 
 [小瓶实验](../../../projects/edgevision/docs/j04-bottle.md)用 `tools/j04_center.py` 对固定中央区补推，`tools/j04_bottle.py --blind` 在板端复核建议框，主机单独评分。先跑 `python3 -B tests/test_j04_bottle.py`。副候选保留来源，不覆盖强框，不作为执行或完成证据。
+
+[候选连续性](../../../projects/edgevision/docs/j04-continuity.md)用 `python3 -B tools/j04_continuity.py --verify evidence/2026-12-30/j04-continuity.json`。分片统计强框、副候选、段长、跳变和中断。全片无目标的内中断可为零。无独立标注时不报命中率。

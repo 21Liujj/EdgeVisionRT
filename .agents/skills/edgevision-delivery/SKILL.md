@@ -14,3 +14,5 @@ description: J07 独立 SDK 消费、J14 系统交付、分级长稳和故障恢
 - 故障另轮注入，量解除至首个新鲜合法结果，核查陈旧提交、重复提交和未恢复数。交付独立复算、环境锁、部署与回退步骤。
 - 部署核对端口、配置和唯一相机所有者，保留旧服务与用户修改。Web 走 ControlRouter，断开浏览器不停止采集。预览、编码和写盘限频且有界。
 - `site/dist/` 只展示已验证的静态证据，核对页面与台账。实时控制台、RTSP 与硬件编码逐项实测，不能从参数推断 NVENC 能力。
+
+核对[第 269 帧后的撤手证据](../../../projects/edgevision/docs/j14-clearance-audit.md)，运行 `python3 -B tests/test_j14_clearance_audit.py` 和 `python3 -B tools/j14_clearance_audit.py --run "$RUN" --out "$NEW"`。加 `--mcap` 需安装 Python MCAP 与 ROS 2 解码依赖。分开检查同手、所有可见手、无观测和取消。

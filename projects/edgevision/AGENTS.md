@@ -6,11 +6,11 @@
 
 | 范围 | 按问题选择技能 |
 |---|---|
-| 进度与交付 | 接手 `resume`，实验复算 `evidence`，长稳与恢复 `delivery` |
+| 进度与交付 | 接手 `resume`，实验复算 `evidence`，撤手证据复算、长稳与恢复 `delivery` |
 | J01 / J08 推理 | 同图双端或 COCO `replay`，模型来源与转换 `model`，PTQ 与逐层误差 `quantization`，CUDA 与 TensorRT `gpu-inference` |
 | 设备与运行时 | V4L2 `capture`，UVC 内核 `kernel-trace`，时钟与帧龄 `timing`，状态机与取消 `core-control` |
 | J02 / J12 几何 | 相机和桌面 `calibration`，裁剪与坐标恢复 `roi`，统一调度的深度图与目标区域 `rgbd` |
-| J03–J05 感知 | 关键点 `pose`，分割、小瓶候选与机器人目标漏检 `inspection`，身份与遮挡 `track`，手势 `gestures`，手物事件 `hand-object` |
+| J03–J05 感知 | 关键点 `pose`，分割、小瓶候选连续性与机器人目标漏检 `inspection`，身份与遮挡 `track`，手势 `gestures`，手物事件 `hand-object` |
 | J06 F407 | UART 重开、IMU 审计、对时与复位检查 `comms`，USB-CAN 与 Modbus `industrial-bus` |
 | J07 输出 | C++ 结果契约 `sdk`，ROS 2 / MCAP `ros2`，LCD 与以太网 `display` |
 | J09 / J10 | 调度及可选端边对照 `scheduling`，本地千问与可选语义卸载 `vlm-agent`，只读诊断与 MCP `diagnostics` |

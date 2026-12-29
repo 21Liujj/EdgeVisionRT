@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "mode": "OFFLINE_REPLAY",
+  "frames": 480,
+  "events": 16,
+  "inputs": {
+    "vision/tracks.jsonl": "69e671fa64afe4695c037584601cbb0371d3b26906b85338b86768fd3f57684c",
+    "vision/events.jsonl": "13ed0363103add770821100e2ba8191080773ccf14e580923c85adad1e936616",
+    "clearance.json": "70df04ce6c40524a2ab8d76dcfd638ad68a198f041f1f38839a4abd7c7d07372",
+    "task/decision.json": "7b26a6970d7dd2df080ee3c8c22c85391e8881e3f9e3c9df5b96a7fa09d2c7f0"
+  },
+  "task": {
+    "status": "UNKNOWN",
+    "reason": "MISSING_TASK_EVIDENCE"
+  },
+  "missing": [
+    "instruction",
+    "target_candidates",
+    "left_mm",
+    "red_mm",
+    "on_plane_ranges",
+    "operation_ended",
+    "decision_t_s",
+    "calibration"
+  ],
+  "criteria": {
+    "dwell_s": 0.4,
+    "max_gap_s": 0.15,
+    "limit_s": 10.0,
+    "min_valid_points": 5,
+    "min_box_gap_image_diagonal": 0.02,
+    "max_anchor_diameter_image_diagonal": 0.01
+  },
+  "events_by_geometry": {
+    "box": 8,
+    "mask": 8
+  },
+  "observations": [
+    {
+      "geometry": "box",
+      "place_frame": 269,
+      "track_id": 1,
+      "owner": "h3",
+      "owner_events": [
+        [
+          129,
+          "APPROACH",
+          null
+        ],
+        [
+          140,
+          "GRASP_CANDIDATE",
+          null
+        ],
+        [
+          234,
+          "MOVE",
+          null
+        ],
+        [
+          269,
+          "PLACE",
+          null
+        ],
+        [
+          441,
+          "UNKNOWN",
+          "HAND_LOST"
+        ]
+      ],
+      "clearance": "VISIBLE_HANDS_CLEAR_UNCONFIRMED",
+      "window": [
+        416,
+        428
+      ],
+      "reliable_ids": [
+        "h6"
+      ],
+      "place_to_window_end_ns": 5300000000,
+      "segments": [
+        {
+          "frames": [
+            269,
+            409
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [
+            "h3"
+          ],
+          "all_boxes_far": false,
+          "owner_points": [
+            7,
+            21
+          ],
+          "gap_px": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "frames": [
+            410,
+            410
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [],
+          "all_boxes_far": true,
+          "owner_points": [
+            3,
+            3
+          ],
+          "gap_px": [
+            41.28,
+            41.28
+          ]
+        },
+        {
+          "frames": [
+            411,
+            411
+          ],
+          "visible": [],
+          "reliable": [],
+          "all_boxes_far": null,
+          "owner_points": null,
+          "gap_px": null
+        },
+        {
+          "frames": [
+            412,
+            412
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [],
+          "all_boxes_far": true,
+          "owner_points": [
+            0,
+            0
+          ],
+          "gap_px": [
+            81.31,
+            81.31
+          ]
+        },
+        {
+          "frames": [
+            413,
+            415
+          ],
+          "visible": [],
+          "reliable": [],
+          "all_boxes_far": null,
+          "owner_points": null,
+          "gap_px": null
+        },
+        {
+          "frames": [
+            416,
+            428
+          ],
+          "visible": [
+            "h6"
+          ],
+          "reliable": [
+            "h6"
+          ],
+          "all_boxes_far": true,
+          "owner_points": null,
+          "gap_px": [
+            139.5,
+            204.935
+          ]
+        }
+      ],
+      "before_window": {
+        "last_owner_frame": 412,
+        "elapsed_ns": 133333333,
+        "iou_by_reliable_id": {
+          "h6": 0.053777
+        }
+      }
+    },
+    {
+      "geometry": "mask",
+      "place_frame": 269,
+      "track_id": 1,
+      "owner": "h3",
+      "owner_events": [
+        [
+          129,
+          "APPROACH",
+          null
+        ],
+        [
+          140,
+          "GRASP_CANDIDATE",
+          null
+        ],
+        [
+          234,
+          "MOVE",
+          null
+        ],
+        [
+          269,
+          "PLACE",
+          null
+        ],
+        [
+          441,
+          "UNKNOWN",
+          "HAND_LOST"
+        ]
+      ],
+      "clearance": "VISIBLE_HANDS_CLEAR_UNCONFIRMED",
+      "window": [
+        416,
+        428
+      ],
+      "reliable_ids": [
+        "h6"
+      ],
+      "place_to_window_end_ns": 5300000000,
+      "segments": [
+        {
+          "frames": [
+            269,
+            409
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [
+            "h3"
+          ],
+          "all_boxes_far": false,
+          "owner_points": [
+            7,
+            21
+          ],
+          "gap_px": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "frames": [
+            410,
+            410
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [],
+          "all_boxes_far": true,
+          "owner_points": [
+            3,
+            3
+          ],
+          "gap_px": [
+            41.28,
+            41.28
+          ]
+        },
+        {
+          "frames": [
+            411,
+            411
+          ],
+          "visible": [],
+          "reliable": [],
+          "all_boxes_far": null,
+          "owner_points": null,
+          "gap_px": null
+        },
+        {
+          "frames": [
+            412,
+            412
+          ],
+          "visible": [
+            "h3"
+          ],
+          "reliable": [],
+          "all_boxes_far": true,
+          "owner_points": [
+            0,
+            0
+          ],
+          "gap_px": [
+            81.31,
+            81.31
+          ]
+        },
+        {
+          "frames": [
+            413,
+            415
+          ],
+          "visible": [],
+          "reliable": [],
+          "all_boxes_far": null,
+          "owner_points": null,
+          "gap_px": null
+        },
+        {
+          "frames": [
+            416,
+            428
+          ],
+          "visible": [
+            "h6"
+          ],
+          "reliable": [
+            "h6"
+          ],
+          "all_boxes_far": true,
+          "owner_points": null,
+          "gap_px": [
+            139.5,
+            204.935
+          ]
+        }
+      ],
+      "before_window": {
+        "last_owner_frame": 412,
+        "elapsed_ns": 133333333,
+        "iou_by_reliable_id": {
+          "h6": 0.053777
+        }
+      }
+    }
+  ],
+  "mcap": {
+    "sha256": "3bb722646465ba0f2c5a4e8d428751ec57c3921191476952e4a661fd078e7c72",
+    "decoded": {
+      "perception": 480,
+      "events": 16,
+      "decision": 1
+    }
+  },
+  "consumer_log": {
+    "lines": 480,
+    "accepted": 480,
+    "malformed": 0,
+    "rejected": {},
+    "hands": 448,
+    "objects": 963,
+    "max_gap_ns": 33333334
+  }
+}

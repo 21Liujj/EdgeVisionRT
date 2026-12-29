@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · 补全 [J04 匿名连续性](projects/edgevision/docs/j04-continuity.md)工具、单测与板端裁剪复核，[J14 审计](projects/edgevision/docs/j14-clearance-audit.md)独立读回历史 MCAP，核对新推理和原手缺口。未引入原始片段或修改标注。
+
 2026-12-30 · [J06 串口与 IMU](projects/edgevision/docs/j06-reopen.md)接续未提交的 IMU 复算器，增加线协议、量程和估计核验与六轮启动对照。保持 FW 1.11 和外部探针不变，提交脱敏汇总。
 
 2026-12-29 · [J04 小瓶](projects/edgevision/docs/j04-bottle.md)新增中央裁剪双端推理、低分候选分析和原配置回退。J06 增加分代时钟统计与离线交接检查，无固件更改。J09 与 J10 仅增加端边协同 P1 规划。

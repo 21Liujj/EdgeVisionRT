@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "mode": "OFFLINE_CACHE_REPLAY",
+  "host": "Windows x64",
+  "python": "3.11.9",
+  "packages": {
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "scipy": "1.15.3",
+    "pycocotools": "2.0.11",
+    "mcap": "1.7.0",
+    "mcap-ros2-support": "0.7.0"
+  },
+  "consumer": {
+    "compiler": "MSYS2 UCRT64 g++ 15.2.0 C++17 -O2",
+    "nlohmann_json": "3.12.0",
+    "binary_sha256": "1b632bc5e154265b9e17958aff7a247391ab009ef377c7569fe175082f50bc3e"
+  },
+  "input_sha256": "440547ebdde205010834f8b502dfb4616754d5a413adff60f9c7d84590b6097b",
+  "source_sha256": {
+    "j14_run.py": "5a63b5287df6a47929a938afae6e8800b08197564d81e7dd3ff12412ae57f938",
+    "j05_pipeline.py": "b89827812285535b51fcd3cc111bbfeb511044cea16ff6cc21cb847cbef7c01f",
+    "j05_mask_dedup.py": "1d2733a0fa76bbbca39e7bda2054d2b991ef0c86d90ec911b082b73b5adeebab",
+    "j05_clearance.py": "93ca98a05a97f8a01d4357ca1163dd0d4c6eee5fbe22289ee9757a2a955f469f",
+    "j10_grounding.py": "5cbc8137b2ac3b25219f0ec4dc17f8fd9c7f38f0f7a567f0fc5db81f5003ebfe",
+    "j11_replay.py": "af49e6f8cac16363920cc4f5b5b75c9b4d8463a6c61f44764b1959eeafa864a8",
+    "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+    "j14_viewer.py": "5b0e9bc4845cdddb118f0572c8478b8b3d979509b3889bc31a213b1fbc61934d",
+    "j14_clearance_audit.py": "cf9d84b63740acdbc137e933df8cc2a28ea48f4d8ce78db584b75db4122cf37b"
+  },
+  "differs_from_frozen": {
+    "j14_run.py": "19f8ded863fbc3cbe2b4fb55688082edf1d2d4147b3b96db0b37e1beea6cf504",
+    "j14_viewer.py": "7c87f888a0fc491833db3a7c71d6afb9fecb56dc391ba373710875a3a4e13336"
+  },
+  "partial_rerun": {
+    "verified_files": 5,
+    "manifest_files": 41,
+    "raw_frames": 480,
+    "only_completed_mono_ns_changed": 480
+  },
+  "independent_clips": 1,
+  "trials": [
+    {
+      "trial": "A1",
+      "elapsed_s": 21.015,
+      "steps_s": {
+        "replay": 19.313,
+        "consumer": 0.156,
+        "clearance": 0.844,
+        "judge": 0.531
+      },
+      "fusion_ms": {
+        "p50": 8.18,
+        "p95": 19.94
+      }
+    },
+    {
+      "trial": "B1",
+      "elapsed_s": 11.453,
+      "steps_s": {
+        "dedup": 1.407,
+        "replay": 8.531,
+        "consumer": 0.219,
+        "clearance": 0.593,
+        "judge": 0.532
+      },
+      "fusion_ms": {
+        "p50": 8.08,
+        "p95": 18.61
+      }
+    },
+    {
+      "trial": "B2",
+      "elapsed_s": 9.907,
+      "steps_s": {
+        "dedup": 1.204,
+        "replay": 7.296,
+        "consumer": 0.156,
+        "clearance": 0.563,
+        "judge": 0.578
+      },
+      "fusion_ms": {
+        "p50": 7.49,
+        "p95": 17.99
+      }
+    },
+    {
+      "trial": "A2",
+      "elapsed_s": 8.64,
+      "steps_s": {
+        "replay": 7.375,
+        "consumer": 0.172,
+        "clearance": 0.516,
+        "judge": 0.5
+      },
+      "fusion_ms": {
+        "p50": 7.9,
+        "p95": 17.68
+      }
+    },
+    {
+      "trial": "A3",
+      "elapsed_s": 11.079,
+      "steps_s": {
+        "replay": 9.672,
+        "consumer": 0.203,
+        "clearance": 0.563,
+        "judge": 0.562
+      },
+      "fusion_ms": {
+        "p50": 8.85,
+        "p95": 24.76
+      }
+    },
+    {
+      "trial": "B3",
+      "elapsed_s": 10.312,
+      "steps_s": {
+        "dedup": 1.343,
+        "replay": 7.579,
+        "consumer": 0.14,
+        "clearance": 0.469,
+        "judge": 0.641
+      },
+      "fusion_ms": {
+        "p50": 7.79,
+        "p95": 18.16
+      }
+    }
+  ],
+  "groups": {
+    "A": {
+      "jetson_reference": "inference",
+      "lf_sha256": {
+        "tracks.jsonl": "2b101689517116690adbe2730e64e5996669a805b4ca7a1ad3026c239c4e4ca3",
+        "events.jsonl": "ea6f0cdbada8bb26253340af5f9d87201ea36d9d52922bc4e1c037b5aef537b9",
+        "rejects.jsonl": "204638a91474d727a25adfd354659863e4d1922f9345bb2bafca7533cb9ebf72"
+      },
+      "events": {
+        "box:APPROACH": 2,
+        "mask:APPROACH": 2,
+        "box:UNKNOWN/HAND_LOST": 1,
+        "mask:UNKNOWN/HAND_LOST": 1,
+        "box:GRASP_CANDIDATE": 1,
+        "mask:GRASP_CANDIDATE": 1,
+        "box:MOVE": 1,
+        "box:UNKNOWN/TARGET_HELD_BY_OTHER_HAND": 1,
+        "mask:MOVE": 1,
+        "mask:UNKNOWN/TARGET_HELD_BY_OTHER_HAND": 1,
+        "box:UNKNOWN/TARGET_ID_CONFLICT": 1,
+        "mask:UNKNOWN/TARGET_ID_CONFLICT": 1
+      },
+      "consumer": {
+        "lines": 480,
+        "accepted": 480,
+        "malformed": 0,
+        "rejected": {},
+        "hands": 448,
+        "objects": 993,
+        "max_gap_ns": 33333334
+      },
+      "task": {
+        "status": "UNKNOWN",
+        "reason": "MISSING_TASK_EVIDENCE"
+      },
+      "frames": 480,
+      "mask_dedup": false,
+      "median_elapsed_s": 11.079
+    },
+    "B": {
+      "jetson_reference": "vision",
+      "lf_sha256": {
+        "tracks.jsonl": "69e671fa64afe4695c037584601cbb0371d3b26906b85338b86768fd3f57684c",
+        "events.jsonl": "13ed0363103add770821100e2ba8191080773ccf14e580923c85adad1e936616",
+        "rejects.jsonl": "204638a91474d727a25adfd354659863e4d1922f9345bb2bafca7533cb9ebf72"
+      },
+      "events": {
+        "box:APPROACH": 2,
+        "mask:APPROACH": 2,
+        "box:UNKNOWN/HAND_LOST": 2,
+        "mask:UNKNOWN/HAND_LOST": 2,
+        "box:GRASP_CANDIDATE": 1,
+        "mask:GRASP_CANDIDATE": 1,
+        "box:MOVE": 1,
+        "box:UNKNOWN/TARGET_HELD_BY_OTHER_HAND": 1,
+        "mask:MOVE": 1,
+        "mask:UNKNOWN/TARGET_HELD_BY_OTHER_HAND": 1,
+        "box:PLACE": 1,
+        "mask:PLACE": 1
+      },
+      "consumer": {
+        "lines": 480,
+        "accepted": 480,
+        "malformed": 0,
+        "rejected": {},
+        "hands": 448,
+        "objects": 963,
+        "max_gap_ns": 33333334
+      },
+      "task": {
+        "status": "UNKNOWN",
+        "reason": "MISSING_TASK_EVIDENCE"
+      },
+      "frames": 480,
+      "mask_dedup": true,
+      "changed_frames": 13,
+      "filtered_sha256": "f35b5abad1123b1f22b7ab15f9b9bfc253113e93ed51e8a2395735b94f13daff",
+      "median_elapsed_s": 10.312
+    }
+  }
+}

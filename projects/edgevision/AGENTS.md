@@ -11,7 +11,7 @@
 | 设备与运行时 | V4L2 `capture`，UVC 内核 `kernel-trace`，时钟与帧龄 `timing`，状态机与取消 `core-control` |
 | J02 / J12 几何 | 相机和桌面 `calibration`，裁剪与坐标恢复 `roi`，统一调度的深度图、目标区域与近景网格 `rgbd` |
 | J03–J05 感知 | 关键点 `pose`，分割、小瓶按需补推、连续性与机器人目标漏检 `inspection`，身份与遮挡 `track`，手势 `gestures`，手物事件 `hand-object` |
-| J06 F407 | FreeRTOS/DMA 独立目标、UART 重开、IMU 审计与复位检查 `comms`，USB-CAN 与 Modbus `industrial-bus` |
+| J06 F407 | FreeRTOS/DMA 独立目标、UART 重开、租约恢复、IMU 审计与复位检查 `comms`，USB-CAN 与 Modbus `industrial-bus` |
 | J07 输出 | C++ 结果契约 `sdk`，ROS 2 / MCAP `ros2`，LCD 与以太网 `display` |
 | J09 / J10 | 多模型调度、首周期平衡及可选端边对照 `scheduling`，本地千问与可选语义卸载 `vlm-agent`，只读诊断与 MCP `diagnostics` |
 | J13 → J11 | 光轮与 DROID 接入 `datasets`，逐帧到轨迹提示 `robot-flow`，任务盲评与完成召回 `task-eval` |

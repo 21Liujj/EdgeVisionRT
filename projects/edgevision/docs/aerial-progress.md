@@ -21,7 +21,7 @@
 | J03 人与手 | 公开样本评估和实拍手轨迹已有结果 | 降低遮挡后的手部 ID 切换 |
 | J04 物体身份 | 分割与遮挡恢复有基线。[双端机器人回放](j04-robot-misses.md)复核组 Jetson 同类命中 YOLO 292/1982，RTMDet 757/1982 | [连续性复算](j04-continuity.md)核对 3,069 帧。[按需补推](j04-union.md)仅执行 1,288 次，候选逐帧一致。[片段 240](j04-bottle.md)弱候选覆盖 19 → 162/269，片段 29 仍为 0/232。独立留出与误选待测 |
 | J05 手物交互 | [480 帧实拍回放](j05-real-replay.md)，第 269 帧为放置候选 | [第 412→416 帧手框 IoU 0.054](j14-clearance-audit.md)，身份中断。需独立撤手标签 |
-| **J06 F407** | [USB 串口实板](j06-hardware.md)复位后重握手。[工业总线](j06-workcell.md)完成 CAN 软件收发与 Modbus 模拟。[独立 FreeRTOS 目标](j06-freertos.md)仅交叉编译和主机测试 | [IMU 复算](j06-imu.md)已跑，已知偏差、物理复位 A/B 和断连仍待验。外接 USB-CAN、固件、物理总线和 LED 光学回路待验 |
+| **J06 F407** | [USB 串口实板](j06-hardware.md)复位后重握手。[工业总线](j06-workcell.md)完成 CAN 软件收发与 Modbus 模拟。[独立 FreeRTOS 目标](j06-freertos.md)仅交叉编译和主机测试 | [持续打开与换代](j06-holdover.md)8 次恢复。[IMU 复算](j06-imu.md)已跑，已知偏差、物理复位 A/B 和断连仍待验。外接 USB-CAN、固件、物理总线和 LED 光学回路待验 |
 | J07 系统接口 | [C++ SDK](j07-sdk.md) 独立消费 480/480，[原 MCAP](j07-ros-replay.md) 读回 497 条，[机器人回放](j13-flow.md)另读回 11,995 条 | 在线发布、慢订阅与取消、RViz |
 | J08 跨平台优化 | 已有部分模型基线 | 同源 Pose 对照、精度与回退 |
 | J09 多模型实时调度 | [原五组实验](j09-scheduling.md)和[七项混合感知](j09-vision.md)。TUM 深度短测每轮按时 21/24 → 24/24 | [平衡调度](j09-balance.md)人体首周期 4 → 70/160，对接 160 → 94/160。连续运行、取消与热恢复未验。Agent 扩展暂停 |

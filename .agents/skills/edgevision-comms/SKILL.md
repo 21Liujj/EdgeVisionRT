@@ -21,3 +21,5 @@ description: J06 STM32F407 串口协议、复位重握手、时间映射与 LED 
 [重开实板对照](../../../projects/edgevision/docs/j06-reopen.md)用 `python3 -B tools/j06_reopen.py --verify evidence/2026-12-30/j06-reopen.json`。三轮对三轮测主机重新打开后的启动，区分首帧前噪声与会话内错误。按 [IMU 复算](../../../projects/edgevision/docs/j06-imu.md)用 `tools/j06_imu_report.py LOG --known-bias 1 --out NEW.json` 验证原生轴、量程、质量位、缺号与时钟估计。生产者成功位不能替代主机 valid。
 
 [Linux PTY 故障实验](../../../projects/edgevision/docs/j06-pty-faults.md)只对新建伪终端运行。按原探针哈希、4 对以上和超时后的实测节拍复核，实际 USB 另验。[FreeRTOS 诊断目标](../../../projects/edgevision/docs/j06-freertos.md)在 firmware/f407_freertos，先运行 `python3 -B build.py --out NEW` 验证 DMA 模型及协议。实验版无 IMU，背光默认禁用，不能当作现用固件或向 FW 1.11 发送背光扩展。
+
+[同口租约恢复与稳态](../../../projects/edgevision/docs/j06-holdover.md)用 `python3 -B tests/test_j06_holdover.py`、`python3 -B tools/j06_holdover_report.py --verify evidence/2026-12-30/j06-holdover-4.json` 复核。runner 主动让两次租约失效，仅限核实过的空闲实验板。旧探针只用于原始记录，跨代序号缺口单列。

@@ -1,0 +1,660 @@
+{
+  "trials": [
+    {
+      "name": "U1",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 1000,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30013529356,
+        "user_s": 0.10588399999999999,
+        "system_s": 0.11003299999999999,
+        "peak_kib": 16676,
+        "log_sha256": "5682e3f9a655ee791bd7acb55b1cd9d43357cd336e5dca5d3a6d80e76c1b5446"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 510,
+          "first_to_third_us": 411917,
+          "first_three_intervals_us": [
+            202292,
+            200160,
+            1000945
+          ],
+          "accepted": 31,
+          "usable_window": true,
+          "samples": 2904,
+          "estimated": 2862,
+          "rtt": {
+            "n": 31,
+            "p50_us": 10717,
+            "p95_us": 10817,
+            "p99_us": 10830
+          },
+          "steady_min_us": 1000512,
+          "steady_max_us": 1004518,
+          "hello_ms": 922,
+          "first_index": 966969,
+          "last_index": 969872,
+          "gap_since_previous_t1_us": null,
+          "before": 41,
+          "after": 1,
+          "longest": 1,
+          "interruptions": 1
+        }
+      ],
+      "imu": {
+        "imu_samples": 2904,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2862,
+        "scale_known_samples": 2902,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2904,
+        "blocked_by_bias_alone_samples": 2902,
+        "known_bias_samples": 2904,
+        "wire_imu": 2904,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 892,
+      "elapsed_ms": 30008,
+      "requests": 31,
+      "accepted": 31,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "V1",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 900,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30010085129,
+        "user_s": 0.080398,
+        "system_s": 0.12273999999999999,
+        "peak_kib": 17088,
+        "log_sha256": "4454d8e744e12c7ac6327229b42c6d909b86b80dd85c26e3501144990e61d450"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 6,
+          "hello_to_assoc_ms": 435,
+          "first_to_third_us": 412157,
+          "first_three_intervals_us": [
+            201246,
+            200242,
+            901173
+          ],
+          "accepted": 35,
+          "usable_window": true,
+          "samples": 2967,
+          "estimated": 2927,
+          "rtt": {
+            "n": 35,
+            "p50_us": 10719,
+            "p95_us": 11309,
+            "p99_us": 11371
+          },
+          "steady_min_us": 900145,
+          "steady_max_us": 901285,
+          "hello_ms": 296,
+          "first_index": 970312,
+          "last_index": 973278,
+          "gap_since_previous_t1_us": null,
+          "before": 40,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 2967,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2927,
+        "scale_known_samples": 2967,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2967,
+        "blocked_by_bias_alone_samples": 2967,
+        "known_bias_samples": 2967,
+        "wire_imu": 2967,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 1004,
+      "elapsed_ms": 30004,
+      "requests": 35,
+      "accepted": 35,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "V2",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 900,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30012118583,
+        "user_s": 0.096665,
+        "system_s": 0.113477,
+        "peak_kib": 17088,
+        "log_sha256": "73e47f1c1d3b096384840ee59a7886c514cd71e611c1648666367563f16b7906"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 6,
+          "hello_to_assoc_ms": 468,
+          "first_to_third_us": 416362,
+          "first_three_intervals_us": [
+            200993,
+            204709,
+            903178
+          ],
+          "accepted": 35,
+          "usable_window": true,
+          "samples": 2950,
+          "estimated": 2909,
+          "rtt": {
+            "n": 35,
+            "p50_us": 9468,
+            "p95_us": 10804,
+            "p99_us": 11334
+          },
+          "steady_min_us": 900347,
+          "steady_max_us": 906547,
+          "hello_ms": 461,
+          "first_index": 973734,
+          "last_index": 976683,
+          "gap_since_previous_t1_us": null,
+          "before": 41,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 2950,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2909,
+        "scale_known_samples": 2950,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2950,
+        "blocked_by_bias_alone_samples": 2950,
+        "known_bias_samples": 2950,
+        "wire_imu": 2950,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 1004,
+      "elapsed_ms": 30008,
+      "requests": 35,
+      "accepted": 35,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "U2",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 1000,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30010846635,
+        "user_s": 0.08405699999999999,
+        "system_s": 0.128041,
+        "peak_kib": 17088,
+        "log_sha256": "020b5d65852bbb7a542551c221b3376577635f1fa31c7be636f1c735c8fad032"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 493,
+          "first_to_third_us": 415761,
+          "first_three_intervals_us": [
+            206238,
+            200082,
+            1000773
+          ],
+          "accepted": 31,
+          "usable_window": true,
+          "samples": 2933,
+          "estimated": 2892,
+          "rtt": {
+            "n": 31,
+            "p50_us": 9467,
+            "p95_us": 9551,
+            "p99_us": 14413
+          },
+          "steady_min_us": 1000123,
+          "steady_max_us": 1001349,
+          "hello_ms": 637,
+          "first_index": 977157,
+          "last_index": 980089,
+          "gap_since_previous_t1_us": null,
+          "before": 41,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 2933,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2892,
+        "scale_known_samples": 2933,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2933,
+        "blocked_by_bias_alone_samples": 2933,
+        "known_bias_samples": 2933,
+        "wire_imu": 2933,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 892,
+      "elapsed_ms": 30002,
+      "requests": 31,
+      "accepted": 31,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "U3",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 1000,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30007586152,
+        "user_s": 0.093613,
+        "system_s": 0.10628299999999999,
+        "peak_kib": 17088,
+        "log_sha256": "d2ab534b7a173920f02ca8d2b39bf938fd357996d8e0a7bf0c5386435a29d785"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 6,
+          "hello_to_assoc_ms": 436,
+          "first_to_third_us": 415896,
+          "first_three_intervals_us": [
+            206287,
+            200143,
+            1000611
+          ],
+          "accepted": 31,
+          "usable_window": true,
+          "samples": 2897,
+          "estimated": 2856,
+          "rtt": {
+            "n": 31,
+            "p50_us": 9466,
+            "p95_us": 9493,
+            "p99_us": 14350
+          },
+          "steady_min_us": 1000385,
+          "steady_max_us": 1001250,
+          "hello_ms": 994,
+          "first_index": 980599,
+          "last_index": 983495,
+          "gap_since_previous_t1_us": null,
+          "before": 41,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 2897,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2856,
+        "scale_known_samples": 2897,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2897,
+        "blocked_by_bias_alone_samples": 2897,
+        "known_bias_samples": 2897,
+        "wire_imu": 2897,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 892,
+      "elapsed_ms": 30003,
+      "requests": 31,
+      "accepted": 31,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "V3",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 900,
+          "lease": 0,
+          "duration": 30000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 30010865018,
+        "user_s": 0.091227,
+        "system_s": 0.130346,
+        "peak_kib": 17088,
+        "log_sha256": "8ca4b10e2d83bca66d59491c9aa91a458293a58f112a1ae4666462163190da5a"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 473,
+          "first_to_third_us": 415882,
+          "first_three_intervals_us": [
+            206359,
+            200071,
+            900750
+          ],
+          "accepted": 35,
+          "usable_window": true,
+          "samples": 2961,
+          "estimated": 2920,
+          "rtt": {
+            "n": 35,
+            "p50_us": 9465,
+            "p95_us": 9507,
+            "p99_us": 14393
+          },
+          "steady_min_us": 900291,
+          "steady_max_us": 901175,
+          "hello_ms": 355,
+          "first_index": 983941,
+          "last_index": 986901,
+          "gap_since_previous_t1_us": null,
+          "before": 41,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 2961,
+        "valid_samples": 0,
+        "clock_estimated_samples": 2920,
+        "scale_known_samples": 2961,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 2961,
+        "blocked_by_bias_alone_samples": 2961,
+        "known_bias_samples": 2961,
+        "wire_imu": 2961,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 1004,
+      "elapsed_ms": 30003,
+      "requests": 35,
+      "accepted": 35,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "lease-A",
+      "run": {
+        "settings": {
+          "start": 1000,
+          "steady": 1000,
+          "lease": 1,
+          "duration": 15000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 15020336957,
+        "user_s": 0.055101,
+        "system_s": 0.06310199999999999,
+        "peak_kib": 17088,
+        "log_sha256": "5b7f0dcda141a08fa6cb45f6b3f3818c161c0f43a3610a26be5ee68b1e006ea5"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 2024,
+          "first_to_third_us": 2016728,
+          "first_three_intervals_us": [
+            1006558,
+            1000707,
+            1000712
+          ],
+          "accepted": 6,
+          "usable_window": true,
+          "samples": 801,
+          "estimated": 400,
+          "rtt": {
+            "n": 6,
+            "p50_us": 9467,
+            "p95_us": 14349,
+            "p99_us": 14349
+          },
+          "steady_min_us": 1000712,
+          "steady_max_us": 1000790,
+          "hello_ms": 511,
+          "first_index": 987363,
+          "last_index": 988163,
+          "gap_since_previous_t1_us": null,
+          "before": 201,
+          "after": 200,
+          "longest": 200,
+          "interruptions": 1
+        },
+        {
+          "generation": 2,
+          "hello_to_ack_ms": 6,
+          "hello_to_assoc_ms": 2025,
+          "first_to_third_us": 2011803,
+          "first_three_intervals_us": [
+            999881,
+            1001134,
+            1001032
+          ],
+          "accepted": 7,
+          "usable_window": true,
+          "samples": 645,
+          "estimated": 445,
+          "rtt": {
+            "n": 7,
+            "p50_us": 10786,
+            "p95_us": 14306,
+            "p99_us": 14306
+          },
+          "steady_min_us": 1000702,
+          "steady_max_us": 1001043,
+          "hello_ms": 8538,
+          "first_index": 988165,
+          "last_index": 988809,
+          "gap_since_previous_t1_us": 3016840,
+          "before": 200,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 1446,
+        "valid_samples": 0,
+        "clock_estimated_samples": 845,
+        "scale_known_samples": 1446,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 1446,
+        "blocked_by_bias_alone_samples": 1446,
+        "known_bias_samples": 1446,
+        "wire_imu": 1446,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 412,
+      "elapsed_ms": 15009,
+      "requests": 13,
+      "accepted": 13,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    },
+    {
+      "name": "lease-B",
+      "run": {
+        "settings": {
+          "start": 200,
+          "steady": 1000,
+          "lease": 1,
+          "duration": 15000
+        },
+        "probe_sha256": "46ac9c0ce9f57ab3573cea892eabe946017978cdd96d89155c1e8341cc5d9ffa",
+        "exit_code": 0,
+        "elapsed_ns": 15008864674,
+        "user_s": 0.058134,
+        "system_s": 0.062355999999999995,
+        "peak_kib": 17088,
+        "log_sha256": "542b683eab562118bb5489e9617940d58a028a97e01969cdabfddcd46fd8517d"
+      },
+      "windows": [
+        {
+          "generation": 1,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 465,
+          "first_to_third_us": 411990,
+          "first_three_intervals_us": [
+            201031,
+            200164,
+            1000953
+          ],
+          "accepted": 6,
+          "usable_window": true,
+          "samples": 641,
+          "estimated": 400,
+          "rtt": {
+            "n": 6,
+            "p50_us": 10795,
+            "p95_us": 11328,
+            "p99_us": 11328
+          },
+          "steady_min_us": 1000953,
+          "steady_max_us": 1001158,
+          "hello_ms": 469,
+          "first_index": 989267,
+          "last_index": 989907,
+          "gap_since_previous_t1_us": null,
+          "before": 40,
+          "after": 201,
+          "longest": 201,
+          "interruptions": 1
+        },
+        {
+          "generation": 2,
+          "hello_to_ack_ms": 7,
+          "hello_to_assoc_ms": 444,
+          "first_to_third_us": 410961,
+          "first_three_intervals_us": [
+            200063,
+            200124,
+            1001240
+          ],
+          "accepted": 10,
+          "usable_window": true,
+          "samples": 808,
+          "estimated": 768,
+          "rtt": {
+            "n": 10,
+            "p50_us": 10764,
+            "p95_us": 15364,
+            "p99_us": 15364
+          },
+          "steady_min_us": 1001102,
+          "steady_max_us": 1001431,
+          "hello_ms": 6896,
+          "first_index": 989909,
+          "last_index": 990716,
+          "gap_since_previous_t1_us": 3022555,
+          "before": 40,
+          "after": 0,
+          "longest": 0,
+          "interruptions": 0
+        }
+      ],
+      "imu": {
+        "imu_samples": 1449,
+        "valid_samples": 0,
+        "clock_estimated_samples": 1168,
+        "scale_known_samples": 1449,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 1449,
+        "blocked_by_bias_alone_samples": 1449,
+        "known_bias_samples": 1449,
+        "wire_imu": 1449,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 496,
+      "elapsed_ms": 15002,
+      "requests": 16,
+      "accepted": 16,
+      "timeouts": 0,
+      "rejected": 0,
+      "parser_errors": {}
+    }
+  ],
+  "groups": {
+    "U": {
+      "samples_after_first": 8611,
+      "missing": 1,
+      "worst_run": 1,
+      "interruptions": 1,
+      "requests": 93,
+      "tx_bytes": 2676,
+      "cpu_ms": 627.911,
+      "peak_kib": 17088
+    },
+    "V": {
+      "samples_after_first": 8756,
+      "missing": 0,
+      "worst_run": 0,
+      "interruptions": 0,
+      "requests": 105,
+      "tx_bytes": 3012,
+      "cpu_ms": 634.853,
+      "peak_kib": 17088
+    }
+  },
+  "renewal_index_gaps": {
+    "lease-A": 1,
+    "lease-B": 1
+  }
+}

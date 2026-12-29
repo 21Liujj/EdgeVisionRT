@@ -1,0 +1,107 @@
+[
+  {
+    "run": 1,
+    "files": {
+      "layers-1.json": "aff77511372a2253e92e0bc5415703bfa04be89f3c5312a64f9d170608f34b73",
+      "profile-1.json": "75eb0eedeea6c38d623725766e5c5139e58532e22b23cef8eeaad9762c97e739",
+      "times-1.json": "a8506bfdf1ad77805acadd8813a6b76a47ad8bcd7cba06dd978338c5bba77713"
+    },
+    "timed_count": 752,
+    "profiled_count": 910,
+    "positive_entries": 127,
+    "reformat_name_pct": 7.938207,
+    "reformat_type_pct": null,
+    "timings": {
+      "computeMs": {
+        "p50": 3.99939,
+        "p95": 4.0061,
+        "p99": 4.00928
+      },
+      "latencyMs": {
+        "p50": 4.49341,
+        "p95": 4.50415,
+        "p99": 4.50757
+      },
+      "h2dMs": {
+        "p50": 0.279297,
+        "p95": 0.285156,
+        "p99": 0.287109
+      },
+      "d2hMs": {
+        "p50": 0.215332,
+        "p95": 0.217285,
+        "p99": 0.218262
+      }
+    }
+  },
+  {
+    "run": 2,
+    "files": {
+      "layers-2.json": "aff77511372a2253e92e0bc5415703bfa04be89f3c5312a64f9d170608f34b73",
+      "profile-2.json": "1a6e13233855e9b26987b40b16bab5ff0407d450d433c0a484c660c2178ecb0d",
+      "times-2.json": "6351bd9c6c92f88333be5e68b884b121db29c676ef1ef40d8d879c3b752d26c5"
+    },
+    "timed_count": 754,
+    "profiled_count": 910,
+    "positive_entries": 127,
+    "reformat_name_pct": 7.98138,
+    "reformat_type_pct": null,
+    "timings": {
+      "computeMs": {
+        "p50": 3.98572,
+        "p95": 3.99365,
+        "p99": 3.99609
+      },
+      "latencyMs": {
+        "p50": 4.47827,
+        "p95": 4.48853,
+        "p99": 4.49268
+      },
+      "h2dMs": {
+        "p50": 0.278931,
+        "p95": 0.284424,
+        "p99": 0.286499
+      },
+      "d2hMs": {
+        "p50": 0.214722,
+        "p95": 0.217041,
+        "p99": 0.218018
+      }
+    }
+  },
+  {
+    "run": 3,
+    "files": {
+      "layers-3.json": "aff77511372a2253e92e0bc5415703bfa04be89f3c5312a64f9d170608f34b73",
+      "profile-3.json": "fd28129a3748e6a0410685f2d4c9f31dc284b03259cfa950fde3ff35ac582b09",
+      "times-3.json": "dfef43e606eb285859a99d33e99b914d8c725912744a65a9283d5e357be5bf25"
+    },
+    "timed_count": 750,
+    "profiled_count": 907,
+    "positive_entries": 127,
+    "reformat_name_pct": 8.152567,
+    "reformat_type_pct": null,
+    "timings": {
+      "computeMs": {
+        "p50": 4.0094,
+        "p95": 4.01562,
+        "p99": 4.01794
+      },
+      "latencyMs": {
+        "p50": 4.50659,
+        "p95": 4.51709,
+        "p99": 4.52148
+      },
+      "h2dMs": {
+        "p50": 0.285645,
+        "p95": 0.291748,
+        "p99": 0.293457
+      },
+      "d2hMs": {
+        "p50": 0.212036,
+        "p95": 0.214111,
+        "p99": 0.214844
+      }
+    }
+  }
+]

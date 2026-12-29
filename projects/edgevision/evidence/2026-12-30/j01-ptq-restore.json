@@ -1,0 +1,37 @@
+{
+  "target": "/model.22/dfl/conv/Conv",
+  "consumer": "/model.22/dfl/Reshape_1",
+  "before": {
+    "nodes": 553,
+    "initializers": 514,
+    "operators": {
+      "Conv": 64,
+      "QuantizeLinear": 123,
+      "DequantizeLinear": 187
+    }
+  },
+  "after": {
+    "nodes": 548,
+    "initializers": 508,
+    "operators": {
+      "Conv": 64,
+      "QuantizeLinear": 121,
+      "DequantizeLinear": 184
+    }
+  },
+  "removed_initializers": 7,
+  "restored_weight": "model.22.dfl.conv.weight",
+  "float_weight_sha256": "68edd2807c9456b84828dc6da0c8ccfc2a31e150daee99d5309a37bb8b002c0d",
+  "input_sha256": {
+    "split.json": "f2265858c96f7e314ec188e00199de0c70b01d55700943bd8eed9cdaff56d38f",
+    "float13.onnx": "87f9b0f16b55457b71491de92da353d61e9e90acee3e00e5e11c6f86119da641",
+    "conv-qdq.onnx": "0d28121a2d6a8862fd9af6ae45325909874deda7d586d68701970fdd81ef43aa"
+  },
+  "output_sha256": "77c33b94aaf5b127bf0a53150ba4e83d8eb185ce9895859c6fa6d8dc2ccd3557",
+  "bytes": 3529623,
+  "calibration": 32,
+  "held": 168,
+  "onnx": "1.17.0",
+  "script_sha256": "0d862afddb2334913b5d2b35f2941d778015146c24f78a5ee73b9063f9e948fe",
+  "scope": "ONNX graph check only. No engine precision, AP or latency claim."
+}

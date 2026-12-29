@@ -12,3 +12,5 @@ description: 诊断 J01/J08 INT8 PTQ、QDQ、逐张量误差、TensorRT 融合�
 - `tools/j01_engine_profile.py` 按独立轮次统计时延和层表，分开计时与 profiling。融合层和 ONNX 算子无法简单一一对应。候选重排成本高，先做单层或层组精度回退，再测小目标 AP、漏检、时延和能量。
 - [PTQ 实测](../../../projects/edgevision/docs/j01-ptq.md) 中 AP 38.66 → 36.07，GPU 计算 P50 增加 2.50%。保留 FP16。Pose 和 QAT 另验，不能沿用检测器成绩。
 - 最小验证用 `python3 -B tests/test_j01_tensor_error.py` 和 `python3 -B tests/test_j01_engine_profile.py`。
+
+[DFL 单层回退与原图重建](../../../projects/edgevision/docs/j01-dfl.md)先跑 `python3 -B tools/j01_dfl_report.py` 和 `python3 -B tests/test_j01_dfl_report.py`。按控制图、历史引擎、本轮重建分组。比较分类张量、固定阈值命中与 COCO AP，分别量 trtexec、DROID 同步调用与板输入能耗。重做使用 `tools/j01_dfl_bench.sh`，实验输出必须另建目录。

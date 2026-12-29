@@ -9,6 +9,7 @@
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./style.css">
 <script src="./data.js" defer></script>
+<script src="./results.js" defer></script>
 <script src="./main.js" defer></script>
 </head>
 <body>
@@ -34,7 +35,7 @@
 <div><span>轻量检测 · 稳态</span><b>30 <small>FPS</small></b><p>USB 单路短测 · 80 秒</p></div>
 <div><span>FP16 · GPU 计算</span><b>3.982 <small>ms</small></b><p>固定输入 · 三轮 P50 中位数</p></div>
 <div><span>机器人任务</span><b>130 <small>条</small></b><p>28 个源组 · 77 个视频</p></div>
-<div><span>实板对时配对</span><b>238 <small>/ 239</small></b><p>串口测试 · 1 次运行中复位</p></div>
+<div><span>实板对时配对</span><b>238 <small>/ 239</small></b><p>12 月 27 日 · 1 次运行中复位</p></div>
 </div>
 </section>
 <section class="wrap block" id="deploy">
@@ -73,6 +74,31 @@
 <article><h3>5 张终帧的杯瓶检出结果改变</h3><p>FP16 与混合精度在 77 张终帧中，有 4 张对杯子、1 张对瓶子的检出状态不同。没有逐框真值，不能把分歧当成误检率。</p>
 <p>评分模型 Qwen3-VL-2B 直接看图片和指令。检测框还没接入评分流程，两组结果按样本编号关联，无法据此判断量化对任务成功率的影响。</p>
 <div class="between"><a data-doc="j13-linked">同视频核对 ↗</a><a data-doc="robot-video-benchmark">逐帧评测方案 ↗</a></div></article></div>
+<div class="spacer"></div>
+<div class="eyebrow">02B <b>/</b> TRACKING</div><h2>从瓶子候选到撤手判断</h2>
+<p class="lead">两组独立回放。机器人视频用来比较候选框的连续性，单瓶实拍用来检查手部身份丢失后，系统能否保留未知状态。</p>
+<div class="grid experiments">
+<article id="continuity">
+<div class="between"><h3>小瓶候选的覆盖与跳变</h3><span class="flag">J04</span></div>
+<div class="samples" id="proposals" role="group" aria-label="选择小瓶候选策略">
+<button>全图弱框</button><button>前帧重叠</button><button>补充裁剪</button>
+</div>
+<div aria-live="polite">
+<div class="value"><span id="available"></span><small id="frameTotal"></small></div>
+<div class="coverage" aria-hidden="true"><i id="strong"></i><i id="added"></i></div>
+<div class="legend"><span id="baseFrames"></span><span id="extraFrames"></span></div>
+<p id="jumpRate"></p></div>
+<p class="note" id="clipNote"></p>
+<div class="between sources"><a data-doc="j04-continuity">对照方法 ↗</a><a data-doc="j04-union">按需补推 ↗</a><a data-result="j04-continuity">逐段数据 ↗</a></div>
+</article>
+<article id="clearance">
+<div class="between"><h3>放瓶的手离开了吗？</h3><span class="flag sim">UNKNOWN</span></div>
+<p id="replayNote"></p>
+<ol class="timeline" id="handTrace"></ol>
+<p class="note">原手 h3 的观测中断。仅凭新编号 h6 的位置无法确认原手撤离，任务还缺少独立指令、目标区域与标定。</p>
+<div class="between sources"><a data-doc="j14-clearance-audit">撤手复盘 ↗</a><a data-result="j14-jetson">板端记录 ↗</a></div>
+</article>
+</div>
 </section>
 <section id="device" class="wrap block">
 <div class="eyebrow">03 <b>/</b> DUAL DISPLAY</div><h2>一份检测结果，两个显示端</h2>
@@ -85,20 +111,38 @@
 <div class="between"><span class="note">DP v1 · 30 字节</span><a data-doc="j07-dual-display">双屏设计 ↗</a></div></div>
 </article>
 <div class="spacer"></div>
-<div class="eyebrow">04 <b>/</b> HARDWARE</div><h2>重启后，要等多久才能用新数据？</h2>
+<div class="eyebrow">04 <b>/</b> HARDWARE</div><h2>主机重开串口后，多久恢复对时？</h2>
+<p class="lead">Jetson 重开串口，STM32F407 持续供电。只缩短前两个请求间隔，第 4 次请求恢复到 1 秒。本轮未按 RESET，也未拔插设备。</p>
+<article id="reopen">
+<div class="between"><h3>对时启动 A/B</h3><span class="flag">实板 · 12 月 30 日</span></div>
+<div class="grid">
+<div>
+<div class="samples" id="endpoints" role="group" aria-label="选择对时统计指标">
+<button>时钟关联</button><button>第三次应答</button><button>未估计样本</button>
+</div>
+<div aria-live="polite"><div class="value"><span id="saved"></span><small id="savedUnit"></small></div>
+<div id="reopenBars"></div><p class="note" id="endpoint"></p></div>
+</div>
+<div>
+<div class="legend"><span>A · 1,000 ms</span><span>B · 200 ms</span></div>
+<table aria-label="主机重开串口三轮原值"><thead><tr><th id="trialUnit"></th><th>A</th><th>B</th></tr></thead><tbody id="rawTrials"></tbody></table>
+<p class="note" id="reopenNote"></p></div></div>
+<div class="between sources"><a data-doc="j06-reopen">实板 A/B 报告 ↗</a><a data-doc="j06-holdover">续约恢复 ↗</a><a data-result="j06-reopen">六轮数据 ↗</a></div>
+</article>
+<p class="note history">12 月 27 日的实板复位与虚拟串口基线</p>
 <div class="grid"><article><div class="between"><h3>STM32F407 串口</h3><span class="flag">实板</span></div>
 <div class="value">2,095 <small>ms</small></div><p>从收到新 HELLO 到首次观察到时间估计。握手只用了 8 ms，前三次对时请求的发出时刻相隔 2,006.779 ms。</p>
 <p class="note">运行中复位仅一次，未计按键到 HELLO。23,611 条 IMU 数据均未通过当前有效性检查。</p><a data-doc="j06-hardware">查看串口记录 ↗</a></article>
 <article><div class="between"><h3>缩短前两个对时间隔</h3><span class="flag sim">虚拟串口</span></div>
 <div class="value">−79.36<small>%</small></div><div id="clockbars"></div>
-<p class="note">Jetson Linux PTY，每组 3 次。从首次请求到第三个有效回复，取中位数。与左侧实板计时起止点不同，实板收益待测。</p><a data-doc="j06-clock-start">查看主机补丁与复测 ↗</a></article></div>
+<p class="note">Jetson Linux PTY，每组 3 次。从首次请求到第三个有效回复，取中位数。两项计时起止点不同，物理复位的 A/B 收益待测。</p><div class="between"><a data-doc="j06-clock-start">主机补丁 ↗</a><a data-doc="j06-pty-faults">故障注入 ↗</a></div></article></div>
 </section>
 <section class="wrap block" id="stages"><div class="eyebrow">05 <b>/</b> ROADMAP</div><h2>阶段进度与验证边界</h2>
 <p class="lead">按阶段查看已有证据和下一项验收。离线回放、虚拟总线和实物测试分别记录。</p>
 <div id="stageList"></div><div class="actions"><a class="primary" data-doc="aerial-progress">查看完整台账 ↗</a><a href="https://github.com/21Liujj/EdgeVisionRT/tree/main/projects/edgevision/evidence/2026-12-27">数据与复算脚本 ↗</a></div>
 </section>
 </main>
-<footer><div class="wrap"><strong>EdgeVisionRT <span> / 2026.12.27</span></strong><p>机器人片段来自 <a href="https://huggingface.co/datasets/teetone/RoboReward/tree/469b9af76e8539e8d2ac553b081307738fd92ca5">teetone / RoboReward</a> 的 <a href="https://droid-dataset.github.io/">DROID</a> 验证子集，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 选帧、缩放、填边、拼接并叠加模型预测。指令已译为中文。所有演示均为离线记录。</p></div></footer>
+<footer><div class="wrap"><strong>EdgeVisionRT <span> / 2026.12.30</span></strong><p>机器人片段来自 <a href="https://huggingface.co/datasets/teetone/RoboReward/tree/469b9af76e8539e8d2ac553b081307738fd92ca5">teetone / RoboReward</a> 的 <a href="https://droid-dataset.github.io/">DROID</a> 验证子集，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 选帧、缩放、填边、拼接并叠加模型预测。指令已译为中文。所有演示均为离线记录。</p></div></footer>
 <dialog id="dialog"><div class="between"><h3 id="dlgtitle">引擎层</h3><button id="close" aria-label="关闭">×</button></div>
 <input id="search" aria-label="搜索引擎层" placeholder="搜索层名称，如 Softmax"><div id="results"></div></dialog>
 </body></html>

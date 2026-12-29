@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-29 · [J04 小瓶](projects/edgevision/docs/j04-bottle.md)新增中央裁剪双端推理、低分候选分析和原配置回退。J06 增加分代时钟统计与离线交接检查，无固件更改。J09 与 J10 仅增加端边协同 P1 规划。
+
 2026-12-29 · [J04 机器人目标框回放](projects/edgevision/docs/j04-robot-misses.md)复用冻结的 YOLOv8n、RTMDet-Ins-tiny 与 RoboInter-DROID 14 段。拆分 NumPy 框处理，新增匿名双端回放、固定切片和主机配对计分。无新权重、视频或标注入库。
 
 2026-12-29 · [J01 双端复测](projects/edgevision/docs/j01-dual.md)复用冻结的 YOLOv8n、COCO、自采与合成输入，补充 GPU 直接对照和阈值差异记录。只纳入汇总与摘要。

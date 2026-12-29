@@ -16,3 +16,5 @@ description: J04 机器人操作物体漏检、RTMDet 实例分割、掩膜解�
 - 按[双端实验](../../../projects/edgevision/docs/j04-robot-misses.md)重放。先跑 `python3 -B tests/test_j04_robot.py`。仅向 `tools/j04_robot_probe.py` 提供匿名 MP4 和对应模型，主机保留真值，用 `tools/j04_robot_score.py` 复算。每轮使用新目录。
 - 逐帧核对解码 BGR 和各模型输入摘要。主机 Linux OpenCV 轮子可用 `--ffmpeg-scalar` 排除 CPU 路径差异。YOLO 居中填充，RTMDet 左上对齐，框解码共用 `perception/edgevision_perception/rtmdet_boxes.py` 中的 RTMDet 实现。
 - 按片段报告同类命中、候选量和新增与丢失。单个 Primary 框无法评估全图误报、遮挡身份或任务成功。不要把 J05 的杯瓶过滤条件用于评测碗。
+
+[小瓶实验](../../../projects/edgevision/docs/j04-bottle.md)用 `tools/j04_center.py` 对固定中央区补推，`tools/j04_bottle.py --blind` 在板端复核建议框，主机单独评分。先跑 `python3 -B tests/test_j04_bottle.py`。副候选保留来源，不覆盖强框，不作为执行或完成证据。

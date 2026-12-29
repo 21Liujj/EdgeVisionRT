@@ -1,0 +1,344 @@
+{
+  "host": {
+    "center": {
+      "backend": "ORT CUDA",
+      "detector": "center",
+      "first_frame_kernels": {
+        "CUDAExecutionProvider": 217
+      },
+      "floor": 0.05,
+      "model": "7073920079fae86c7a341eedd10be88ede80ec8832501d76b0116faed24b35b0",
+      "ort": "1.22.0",
+      "roi": [
+        70,
+        0,
+        250,
+        180
+      ],
+      "scalar_avutil": "libavutil-a0a0531e.so.57.28.100",
+      "sha256": "557b3b596e354ce6bb185660c967816318bd0f5c82ce5cf03d1a48b9d1a8ee6a",
+      "tf32": false,
+      "watch": [
+        39,
+        41,
+        45
+      ]
+    },
+    "confirm": {
+      "base": {
+        "added": 0,
+        "bottle_boxes": 200,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 19
+        },
+        "frames": 1982,
+        "hits": 758,
+        "off_target_class": 0
+      },
+      "center10": {
+        "added": 1305,
+        "bottle_boxes": 1505,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 157
+        },
+        "frames": 1982,
+        "hits": 896,
+        "off_target_class": 862
+      },
+      "repeat10": {
+        "added": 732,
+        "bottle_boxes": 932,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 145
+        },
+        "frames": 1982,
+        "hits": 884,
+        "off_target_class": 443
+      },
+      "union10": {
+        "added": 1374,
+        "bottle_boxes": 1574,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 181
+        },
+        "frames": 1982,
+        "hits": 920,
+        "off_target_class": 913
+      },
+      "weak10": {
+        "added": 854,
+        "bottle_boxes": 1054,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 160
+        },
+        "frames": 1982,
+        "hits": 899,
+        "off_target_class": 526
+      },
+      "weak20": {
+        "added": 318,
+        "bottle_boxes": 518,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 98
+        },
+        "frames": 1982,
+        "hits": 837,
+        "off_target_class": 176
+      }
+    },
+    "pilot": {
+      "base": {
+        "added": 0,
+        "bottle_boxes": 341,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 0
+      },
+      "center10": {
+        "added": 496,
+        "bottle_boxes": 837,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 447
+      },
+      "repeat10": {
+        "added": 489,
+        "bottle_boxes": 830,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 489
+      },
+      "union10": {
+        "added": 585,
+        "bottle_boxes": 926,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 536
+      },
+      "weak10": {
+        "added": 508,
+        "bottle_boxes": 849,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 507
+      },
+      "weak20": {
+        "added": 156,
+        "bottle_boxes": 497,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 156
+      }
+    },
+    "replay": {
+      "digest": "f79498adaf52eb8d120bf12fae6ae5386b6152ccb26c0476f26ec06eef5a0098",
+      "frames": 3069,
+      "proposals": {
+        "center10": 1801,
+        "repeat10": 1221,
+        "union10": 1959,
+        "weak10": 1362,
+        "weak20": 474
+      }
+    }
+  },
+  "jetson": {
+    "center": {
+      "backend": "TensorRT",
+      "detector": "center",
+      "floor": 0.05,
+      "model": "396512e891fec6b4c750f9566181a4ba3b7d85a8c8bdb8cb991cdc2ca21b6adf",
+      "roi": [
+        70,
+        0,
+        250,
+        180
+      ],
+      "sha256": "71a59ad795a3e28c3257f9b6bb277b649772e703888fcd9246d657162e465a39",
+      "trt": "10.3.0",
+      "watch": [
+        39,
+        41,
+        45
+      ]
+    },
+    "confirm": {
+      "base": {
+        "added": 0,
+        "bottle_boxes": 214,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 19
+        },
+        "frames": 1982,
+        "hits": 757,
+        "off_target_class": 0
+      },
+      "center10": {
+        "added": 1302,
+        "bottle_boxes": 1516,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 159
+        },
+        "frames": 1982,
+        "hits": 897,
+        "off_target_class": 861
+      },
+      "repeat10": {
+        "added": 721,
+        "bottle_boxes": 935,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 146
+        },
+        "frames": 1982,
+        "hits": 884,
+        "off_target_class": 429
+      },
+      "union10": {
+        "added": 1367,
+        "bottle_boxes": 1581,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 181
+        },
+        "frames": 1982,
+        "hits": 919,
+        "off_target_class": 908
+      },
+      "weak10": {
+        "added": 854,
+        "bottle_boxes": 1068,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 162
+        },
+        "frames": 1982,
+        "hits": 900,
+        "off_target_class": 521
+      },
+      "weak20": {
+        "added": 316,
+        "bottle_boxes": 530,
+        "bottles": {
+          "29": 0,
+          "101": 31,
+          "240": 102
+        },
+        "frames": 1982,
+        "hits": 840,
+        "off_target_class": 170
+      }
+    },
+    "pilot": {
+      "base": {
+        "added": 0,
+        "bottle_boxes": 361,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 0
+      },
+      "center10": {
+        "added": 499,
+        "bottle_boxes": 860,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 444
+      },
+      "repeat10": {
+        "added": 483,
+        "bottle_boxes": 844,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 483
+      },
+      "union10": {
+        "added": 591,
+        "bottle_boxes": 952,
+        "bottles": {
+          "675": 56
+        },
+        "frames": 1087,
+        "hits": 369,
+        "off_target_class": 535
+      },
+      "weak10": {
+        "added": 506,
+        "bottle_boxes": 867,
+        "bottles": {
+          "675": 56
+        },
+        "frames": 1087,
+        "hits": 369,
+        "off_target_class": 504
+      },
+      "weak20": {
+        "added": 156,
+        "bottle_boxes": 517,
+        "bottles": {
+          "675": 55
+        },
+        "frames": 1087,
+        "hits": 368,
+        "off_target_class": 156
+      }
+    },
+    "replay": {
+      "digest": "092e4e3c44fc4975e95bd259a69be1b26e61cdc2a29cdf2d7d44ef298742f738",
+      "frames": 3069,
+      "proposals": {
+        "center10": 1801,
+        "repeat10": 1204,
+        "union10": 1958,
+        "weak10": 1360,
+        "weak20": 472
+      }
+    }
+  },
+  "paired_frames": 3069
+}

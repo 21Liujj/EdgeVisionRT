@@ -15,3 +15,5 @@ description: J06 STM32F407 串口协议、复位重握手、时间映射与 LED 
 - `tools/j06_clock_start.patch` 作用于外部主机探针。按 `docs/j06-clock-start.md` 核对版本，PTY 仅测首个 t1 到第三个 t4。
 - 接板前核对板型、电平、串口归属、RTS/DTR、固件备份与构建。光学实验单刺激在途，硬件计时器量 LED 切换至视觉变化后完整回执，单列漏回和旧回执。
 - CAN 与 Modbus 查 `edgevision-industrial-bus`，屏幕同步查 `edgevision-display`。
+
+[12 月 29 日板端任务](../../../projects/edgevision/docs/prompts/J06_2026-12-29_home.md)包含已核对的探针与设备路径。运行 `bash tools/j06_offline.sh` 不打开物理串口。对真实日志用 `tools/j06_clock_report.py` 分代计算 HELLO 至首次关联和首个 t1 至第三个 t4，先跑 `tests/test_j06_clock_report.py`。每轮另核实设备、调制解调信号和人工复位时刻。

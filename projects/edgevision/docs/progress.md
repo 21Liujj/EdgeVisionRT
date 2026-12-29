@@ -1,5 +1,7 @@
 # V3.1 acceptance ledger
 
+2026-12-30 · [J04 按需补推](j04-union.md)四轮同指纹，补推分支时间 −57.06%，整轮板输入能耗 −57.33%。[J01 缺模型](j01-preflight.md)零发布，下一进程两次恢复。
+
 2026-12-30 · [J01 预检](j01-preflight.md)54,011 条，墙钟遥测缺 9 秒。[J09 平衡](j09-balance.md)提高人体、延后对接。[J12 网格](j12-near.md)6,720 格一致。[J11 正例](j11-completion-audit.md)区分换指令和进度不足。
 
 2026-12-30 · [PTY 故障](j06-pty-faults.md)6 轮，126 次请求，96 对接受。另有 [FreeRTOS/DMA](j06-freertos.md)三种 ARM 构建、环覆盖与背光隔离测试。未刷写。

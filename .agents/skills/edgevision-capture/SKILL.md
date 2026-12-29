@@ -17,3 +17,5 @@ description: J01 USB 相机采集、V4L2 帧池、丢帧与拔插恢复。
 - `docs/milestone-2026-12-27.md` 的 J01 短测为 640×360 YUYV，稳态 80 秒 2400 条，全程 READY 淘汰 66 帧、超时 1 次。历史 M2 R10 在途拔插见 `docs/m2-executor.md`，整机长稳另验。
 
 [30 分钟 USB 预检](../../../projects/edgevision/docs/j01-preflight.md)用 `python3 -B tools/j01_preflight.py --run "$NEW" --seconds 1800 --out "$OUT"`。区分启动淘汰、稳态帧龄、相邻结果空窗和墙钟遥测缺测。保留原始分母及退出状态。
+
+[模型缺失与重启](../../../projects/edgevision/docs/j01-preflight.md)只用新目录下不存在的模型参数引发错误。核对零发布、提交守恒、退出忙槽、相机释放和两次重启。按进程重启归档，物理重插另验。

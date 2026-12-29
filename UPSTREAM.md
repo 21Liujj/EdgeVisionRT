@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · [按需裁剪](projects/edgevision/docs/j04-union.md)复用既有匿名输入、缓存和 RTMDet 引擎，仅提交判定逻辑、基准、测试与脱敏数值。[相机恢复](projects/edgevision/docs/j01-preflight.md)复用既有探针。
+
 2026-12-30 · [J01 预检](projects/edgevision/docs/j01-preflight.md)、[J09 首周期调度](projects/edgevision/docs/j09-balance.md)、[J12 网格](projects/edgevision/docs/j12-near.md)和 [J11 配对审计](projects/edgevision/docs/j11-completion-audit.md)复用冻结视频、已有引擎和 TUM、Redwood 数据，不改默认模型或在线配置。
 
 2026-12-30 · [F407 静态任务、DMA 和可选背光](projects/edgevision/docs/j06-freertos.md)仅提交自研代码与依赖锁，FreeRTOS、CMSIS 和设备头外部获取。[PTY 故障矩阵](projects/edgevision/docs/j06-pty-faults.md)复用外部主机探针。

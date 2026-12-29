@@ -1,0 +1,465 @@
+{
+  "scope": "HOST_REOPEN",
+  "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+  "link": {
+    "name": "link",
+    "log_sha256": "f76b7519278f98b37e63c2dcbeaacb9e5a2f02885f616f488f9042f9a3e6030a",
+    "firmware": {
+      "major": 1,
+      "minor": 11,
+      "capability_bits": 7
+    },
+    "before_first_frame": {},
+    "parser_errors": {},
+    "requests": 299,
+    "accepted": 299,
+    "timeouts": 0,
+    "rejected": 0,
+    "rtt_us": {
+      "n": 299,
+      "p50_us": 9464,
+      "p95_us": 9541,
+      "p99_us": 14824
+    },
+    "open_to_ack_ms": 981,
+    "first_request_to_estimated_rx_ns": 2015598220,
+    "missing_before_first": 200,
+    "imu": {
+      "imu_samples": 29874,
+      "valid_samples": 0,
+      "clock_estimated_samples": 29672,
+      "scale_known_samples": 29874,
+      "clipped_samples": 0,
+      "sample_index_gaps": 0,
+      "producer_valid_samples": 29874,
+      "blocked_by_bias_alone_samples": 29874,
+      "known_bias_samples": 29874,
+      "wire_imu": 29874,
+      "unpublished_wire_imu": 0
+    },
+    "hello_to_ack_ms": 8,
+    "hello_to_assoc_ms": 2060,
+    "first_to_third_us": 2011741,
+    "first_three_intervals_us": [
+      1000615,
+      1001624,
+      1000949
+    ],
+    "elapsed_ms": 300004,
+    "opens": 1,
+    "disconnects": 0,
+    "handshakes": 1,
+    "rx_frames": 30475,
+    "tx_bytes": 8396
+  },
+  "trials": [
+    {
+      "name": "A1",
+      "log_sha256": "b073a1ef273ccbb2372e844fe9e6caedd70369af79cf0a73d8b8def39598d87e",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {},
+      "parser_errors": {},
+      "requests": 45,
+      "accepted": 45,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 45,
+        "p50_us": 10670,
+        "p95_us": 10789,
+        "p99_us": 11337
+      },
+      "open_to_ack_ms": 645,
+      "first_request_to_estimated_rx_ns": 2019719038,
+      "missing_before_first": 201,
+      "imu": {
+        "imu_samples": 4437,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4219,
+        "scale_known_samples": 4437,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4437,
+        "blocked_by_bias_alone_samples": 4437,
+        "known_bias_samples": 4437,
+        "wire_imu": 4437,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 6,
+      "hello_to_assoc_ms": 2086,
+      "first_to_third_us": 2016582,
+      "first_three_intervals_us": [
+        1000509,
+        1006617,
+        999601
+      ],
+      "elapsed_ms": 45003,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4530,
+      "tx_bytes": 1284,
+      "resources": {
+        "user_s": 0.15334899999999999,
+        "system_s": 0.159401,
+        "max_rss_kib": 9356,
+        "elapsed_s": 45.005972302
+      }
+    },
+    {
+      "name": "B1",
+      "log_sha256": "da8ce94502027a4405c86e00a87e4340de49d7164ba6748e0c54802c76bd509d",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {},
+      "parser_errors": {},
+      "requests": 46,
+      "accepted": 46,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 46,
+        "p50_us": 10694,
+        "p95_us": 10874,
+        "p99_us": 16145
+      },
+      "open_to_ack_ms": 592,
+      "first_request_to_estimated_rx_ns": 421279952,
+      "missing_before_first": 41,
+      "imu": {
+        "imu_samples": 4440,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4398,
+        "scale_known_samples": 4440,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4440,
+        "blocked_by_bias_alone_samples": 4440,
+        "known_bias_samples": 4440,
+        "wire_imu": 4440,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 7,
+      "hello_to_assoc_ms": 447,
+      "first_to_third_us": 417336,
+      "first_three_intervals_us": [
+        200892,
+        207010,
+        1002209
+      ],
+      "elapsed_ms": 45006,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4534,
+      "tx_bytes": 1312,
+      "resources": {
+        "user_s": 0.182245,
+        "system_s": 0.133797,
+        "max_rss_kib": 9360,
+        "elapsed_s": 45.009357025
+      }
+    },
+    {
+      "name": "B2",
+      "log_sha256": "8ce2df3f67d9060db17dc6aede077f288f0fd49fc9fc2af471124f9c1d6ca2a3",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {},
+      "parser_errors": {},
+      "requests": 46,
+      "accepted": 46,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 46,
+        "p50_us": 10634,
+        "p95_us": 10791,
+        "p99_us": 11306
+      },
+      "open_to_ack_ms": 867,
+      "first_request_to_estimated_rx_ns": 415297246,
+      "missing_before_first": 40,
+      "imu": {
+        "imu_samples": 4417,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4351,
+        "scale_known_samples": 4417,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4417,
+        "blocked_by_bias_alone_samples": 4417,
+        "known_bias_samples": 4417,
+        "wire_imu": 4417,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 7,
+      "hello_to_assoc_ms": 467,
+      "first_to_third_us": 410758,
+      "first_three_intervals_us": [
+        200535,
+        199589,
+        1005099
+      ],
+      "elapsed_ms": 45002,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4511,
+      "tx_bytes": 1312,
+      "resources": {
+        "user_s": 0.15645499999999998,
+        "system_s": 0.152648,
+        "max_rss_kib": 9352,
+        "elapsed_s": 45.005278376
+      }
+    },
+    {
+      "name": "A2",
+      "log_sha256": "3b5cbf47b4f54f0515ec52412147cf845ed96790778d37c0225822bb1a16d246",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {},
+      "parser_errors": {},
+      "requests": 45,
+      "accepted": 45,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 45,
+        "p50_us": 9477,
+        "p95_us": 10785,
+        "p99_us": 14371
+      },
+      "open_to_ack_ms": 278,
+      "first_request_to_estimated_rx_ns": 2022649645,
+      "missing_before_first": 201,
+      "imu": {
+        "imu_samples": 4474,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4250,
+        "scale_known_samples": 4474,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4474,
+        "blocked_by_bias_alone_samples": 4474,
+        "known_bias_samples": 4474,
+        "wire_imu": 4474,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 6,
+      "hello_to_assoc_ms": 2061,
+      "first_to_third_us": 2018085,
+      "first_three_intervals_us": [
+        1005514,
+        1001863,
+        999434
+      ],
+      "elapsed_ms": 45008,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4567,
+      "tx_bytes": 1284,
+      "resources": {
+        "user_s": 0.169546,
+        "system_s": 0.13708,
+        "max_rss_kib": 9360,
+        "elapsed_s": 45.010689509
+      }
+    },
+    {
+      "name": "A3",
+      "log_sha256": "13784c5b03ee6766aa8830604799a720f4dcebedc6a01d53762f89ccdff94e9a",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {},
+      "parser_errors": {},
+      "requests": 45,
+      "accepted": 45,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 45,
+        "p50_us": 9487,
+        "p95_us": 10792,
+        "p99_us": 15251
+      },
+      "open_to_ack_ms": 239,
+      "first_request_to_estimated_rx_ns": 2018794241,
+      "missing_before_first": 201,
+      "imu": {
+        "imu_samples": 4471,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4259,
+        "scale_known_samples": 4471,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4471,
+        "blocked_by_bias_alone_samples": 4471,
+        "known_bias_samples": 4471,
+        "wire_imu": 4471,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 6,
+      "hello_to_assoc_ms": 2092,
+      "first_to_third_us": 2015092,
+      "first_three_intervals_us": [
+        1005953,
+        999681,
+        1000317
+      ],
+      "elapsed_ms": 45008,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4564,
+      "tx_bytes": 1284,
+      "resources": {
+        "user_s": 0.164769,
+        "system_s": 0.147633,
+        "max_rss_kib": 9344,
+        "elapsed_s": 45.011201456
+      }
+    },
+    {
+      "name": "B3",
+      "log_sha256": "514dcc231bc6209ab77ce150bab4f86b39855b647bb057a46cd0ca76e6a51b01",
+      "firmware": {
+        "major": 1,
+        "minor": 11,
+        "capability_bits": 7
+      },
+      "before_first_frame": {
+        "crc": 1,
+        "discarded_bytes": 31
+      },
+      "parser_errors": {
+        "crc": 1,
+        "discarded_bytes": 31
+      },
+      "requests": 47,
+      "accepted": 47,
+      "timeouts": 0,
+      "rejected": 0,
+      "rtt_us": {
+        "n": 47,
+        "p50_us": 10749,
+        "p95_us": 14392,
+        "p99_us": 16037
+      },
+      "open_to_ack_ms": 160,
+      "first_request_to_estimated_rx_ns": 415030089,
+      "missing_before_first": 40,
+      "imu": {
+        "imu_samples": 4481,
+        "valid_samples": 0,
+        "clock_estimated_samples": 4440,
+        "scale_known_samples": 4481,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 4481,
+        "blocked_by_bias_alone_samples": 4481,
+        "known_bias_samples": 4481,
+        "wire_imu": 4481,
+        "unpublished_wire_imu": 0
+      },
+      "hello_to_ack_ms": 6,
+      "hello_to_assoc_ms": 453,
+      "first_to_third_us": 410464,
+      "first_three_intervals_us": [
+        199410,
+        200305,
+        1001559
+      ],
+      "elapsed_ms": 45002,
+      "opens": 1,
+      "disconnects": 0,
+      "handshakes": 1,
+      "rx_frames": 4576,
+      "tx_bytes": 1340,
+      "resources": {
+        "user_s": 0.18932,
+        "system_s": 0.11068599999999999,
+        "max_rss_kib": 9360,
+        "elapsed_s": 45.004768837
+      }
+    }
+  ],
+  "groups": {
+    "A": {
+      "n": 3,
+      "clean_startups": 3,
+      "median": {
+        "hello_to_ack_ms": 6,
+        "hello_to_assoc_ms": 2086,
+        "first_to_third_us": 2016582,
+        "first_request_to_estimated_rx_ns": 2019719038,
+        "open_to_ack_ms": 278,
+        "missing_before_first": 201
+      },
+      "imu": {
+        "imu_samples": 13382,
+        "valid_samples": 0,
+        "clock_estimated_samples": 12728,
+        "scale_known_samples": 13382,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 13382,
+        "blocked_by_bias_alone_samples": 13382,
+        "known_bias_samples": 13382,
+        "wire_imu": 13382,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 3852,
+      "accepted": 135,
+      "cpu_ms": 931.778,
+      "peak_kib": 9360
+    },
+    "B": {
+      "n": 3,
+      "clean_startups": 2,
+      "median": {
+        "hello_to_ack_ms": 7,
+        "hello_to_assoc_ms": 453,
+        "first_to_third_us": 410758,
+        "first_request_to_estimated_rx_ns": 415297246,
+        "open_to_ack_ms": 592,
+        "missing_before_first": 40
+      },
+      "imu": {
+        "imu_samples": 13338,
+        "valid_samples": 0,
+        "clock_estimated_samples": 13189,
+        "scale_known_samples": 13338,
+        "clipped_samples": 0,
+        "sample_index_gaps": 0,
+        "producer_valid_samples": 13338,
+        "blocked_by_bias_alone_samples": 13338,
+        "known_bias_samples": 13338,
+        "wire_imu": 13338,
+        "unpublished_wire_imu": 0
+      },
+      "tx_bytes": 3964,
+      "accepted": 139,
+      "cpu_ms": 925.151,
+      "peak_kib": 9360
+    }
+  }
+}

@@ -28,7 +28,13 @@ sim() {
 attempt serial_tests python3 -B tests/test_j06_serial.py -v
 attempt clock_tests python3 -B tests/test_j06_clock_report.py
 attempt historical python3 -B tools/j06_clock_report.py "$q/J06-hw-20261227-R9zDLT/board02.jsonl" --out "$work/history.json"
+attempt imu_tests python3 -B tests/test_j06_imu_report.py
+attempt reopen_tests python3 -B tests/test_j06_reopen.py
+attempt imu_history python3 -B tools/j06_imu_report.py "$q/J06-hw-20261227-R9zDLT/board02.jsonl" --known-bias 1 --out "$work/imu-history.json"
 attempt simulation sim
+if [[ -f "$work/pty/probe.jsonl" ]]; then
+    attempt imu_pty python3 -B tools/j06_imu_report.py "$work/pty/probe.jsonl" --known-bias 1 --out "$work/imu-pty.json"
+fi
 attempt bottle_tests python3 -B tests/test_j04_bottle.py
 attempt board_replay python3 -B tools/j04_bottle.py --root "$e/J04/J04-20261229-r1" --blind --out "$work/blind.json"
 if [[ -f "$work/blind.json" ]]; then

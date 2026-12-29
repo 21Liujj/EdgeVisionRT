@@ -1,0 +1,125 @@
+{
+  "log_sha256": "f76b7519278f98b37e63c2dcbeaacb9e5a2f02885f616f488f9042f9a3e6030a",
+  "source_sha256": {
+    "j06_imu_report.py": "d5823964e6eb8eaf7591fcd594652daefa54876aa15d6fdc1f27491bd574a308",
+    "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+    "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd"
+  },
+  "expected_known_bias": 1,
+  "sessions": [
+    {
+      "generation": 1,
+      "imu_samples": 29874,
+      "valid_samples": 0,
+      "producer_valid_samples": 29874,
+      "blocked_by_bias_alone_samples": 29874,
+      "raw_axis_counts": {
+        "ax": {
+          "min": -2122,
+          "max": 1330,
+          "mean": -188.43435763540202
+        },
+        "ay": {
+          "min": -1180,
+          "max": 586,
+          "mean": -312.07451295440853
+        },
+        "az": {
+          "min": 28904,
+          "max": 30158,
+          "mean": 29224.52661176943
+        },
+        "gx": {
+          "min": -488,
+          "max": -344,
+          "mean": -414.854555801031
+        },
+        "gy": {
+          "min": -125,
+          "max": -25,
+          "mean": -77.84240476668676
+        },
+        "gz": {
+          "min": -3,
+          "max": 178,
+          "mean": 92.92337818839124
+        }
+      },
+      "scale_known_samples": 29874,
+      "clock_estimated_samples": 29672,
+      "first_index": 363418,
+      "last_index": 393291,
+      "index_wraps": 0,
+      "sample_index_gaps": 0,
+      "max_missing_run": 0,
+      "metadata_conflict": false,
+      "last_sensor_info": {
+        "sensor_kind": 1,
+        "requested_odr_hz": 100,
+        "accel_range": 0,
+        "gyro_range": 0,
+        "timestamp_kind": 2,
+        "coordinate_frame": 0
+      },
+      "quality_counts": {
+        "missing_metadata": 0,
+        "unsupported_metadata": 0,
+        "producer_invalid": 0,
+        "reserved_flags": 0,
+        "timestamp_mismatch": 0,
+        "clipped": 0,
+        "stale": 0,
+        "uncalibrated": 29874,
+        "known_bias": 29874,
+        "index_gap": 0,
+        "clock_backwards": 0
+      },
+      "clipped_samples": 0,
+      "clipped_axes": {
+        "ax": 0,
+        "ay": 0,
+        "az": 0,
+        "gx": 0,
+        "gy": 0,
+        "gz": 0
+      },
+      "sensor_interval": {
+        "n": 29873,
+        "p50_us": 10000,
+        "p95_us": 10000,
+        "p99_us": 10009,
+        "max_us": 10207
+      },
+      "host_rx_interval": {
+        "n": 29873,
+        "p50_us": 10043.141,
+        "p95_us": 10094.887,
+        "p99_us": 12258.97,
+        "max_us": 16675.566
+      },
+      "host_rx_minus_estimate": {
+        "n": 29672,
+        "p50_us": 7356.209,
+        "p95_us": 9489.505,
+        "p99_us": 10409.326,
+        "max_us": 15053.383
+      },
+      "negative_rx_minus_estimate": 0
+    }
+  ],
+  "parser_errors": {},
+  "totals": {
+    "imu_samples": 29874,
+    "valid_samples": 0,
+    "clock_estimated_samples": 29672,
+    "scale_known_samples": 29874,
+    "clipped_samples": 0,
+    "sample_index_gaps": 0,
+    "producer_valid_samples": 29874,
+    "blocked_by_bias_alone_samples": 29874,
+    "known_bias_samples": 29874,
+    "wire_imu": 29874,
+    "unpublished_wire_imu": 0
+  },
+  "note": "Counts describe logged samples, not calibration. KnownBias is a host policy. Intervals are nearest-rank microseconds. Signed age uses an estimated host timestamp."
+}

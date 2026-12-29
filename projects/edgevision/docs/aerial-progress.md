@@ -1,6 +1,6 @@
 # 机器人多模态视觉感知与操作理解 · 进度台账
 
-## 2026-12-29 · 当前阶段总览
+## 2026-12-30 · 当前阶段总览
 
 [模型与任务分工](aerial-indoor.md) · [五组调度实验](j09-scheduling.md) · [按模块继续开发](../AGENTS.md)
 
@@ -10,7 +10,7 @@
 
 [Jetson 本地只读助手](agent-products.md)曾验证三个 MCP 工具、文档检索、千问选证和资源事件。用户已暂停应用 Agent，服务已停。[同批视频对照](j13-flow.md)包含逐帧检测、轨迹摘要、任务评分和 ROS 2 读回。
 
-[交互实验室](https://21liujj.github.io/EdgeVisionRT/) · [阶段总结与证据](milestone-2026-12-27.md) · [端侧部署实验设计](edge-deployment.md)。[启动对时补丁](j06-clock-start.md)已完成 Jetson PTY 对照，实板收益待测。[双屏显示](j07-dual-display.md)仅离线验证。
+[交互实验室](https://21liujj.github.io/EdgeVisionRT/) · [阶段总结与证据](milestone-2026-12-27.md) · [端侧部署实验设计](edge-deployment.md)。[启动对时补丁](j06-clock-start.md)已完成 Jetson PTY 对照，[实板重开对照](j06-reopen.md)首次关联 2,086 → 453 ms，复位收益待测。[双屏显示](j07-dual-display.md)仅离线验证。
 
 **算法主线转到 J13 公开机器人数据接入与 J10、J11 任务评测，硬件线在 J06。** [光轮智能与 RoboReward 首轮实验](j13-public.md)已有板端结果。主要精度证据来自可追溯的公开数据，USB 与 IMX415 用于各自平台的采集、驱动和稳定性验证。无需自建机器人场景。下表对应[阶段规划](aerial-roadmap.md)，文末 12 月 25 日的清单为历史快照。
 
@@ -21,7 +21,7 @@
 | J03 人与手 | 公开样本评估和实拍手轨迹已有结果 | 降低遮挡后的手部 ID 切换 |
 | J04 物体身份 | 分割与遮挡恢复有基线。[双端机器人回放](j04-robot-misses.md)复核组 Jetson 同类命中 YOLO 292/1982，RTMDet 757/1982 | [片段 240](j04-bottle.md)弱候选覆盖 19 → 162/269，片段 29 仍为 0/232。独立留出与误选待测 |
 | J05 手物交互 | [480 帧实拍回放](j05-real-replay.md)，第 269 帧为放置候选 | 核实撤手与失败样例，比较规则和时序模型 |
-| **J06 F407** | [USB 串口实板](j06-hardware.md)复位后重握手。[工业总线](j06-workcell.md)完成 CAN 软件收发与 Modbus 模拟 | [居家任务](prompts/J06_2026-12-29_home.md)先对时实板 A/B 和断连。外接 USB-CAN、固件、物理总线和 LED 光学回路待验 |
+| **J06 F407** | [USB 串口实板](j06-hardware.md)复位后重握手。[工业总线](j06-workcell.md)完成 CAN 软件收发与 Modbus 模拟 | [IMU 复算](j06-imu.md)已跑，已知偏差、物理复位 A/B 和断连仍待验。外接 USB-CAN、固件、物理总线和 LED 光学回路待验 |
 | J07 系统接口 | [C++ SDK](j07-sdk.md) 独立消费 480/480，[原 MCAP](j07-ros-replay.md) 读回 497 条，[机器人回放](j13-flow.md)另读回 11,995 条 | 在线发布、慢订阅与取消、RViz |
 | J08 跨平台优化 | 已有部分模型基线 | 同源 Pose 对照、精度与回退 |
 | J09 多模型实时调度 | [原五组实验](j09-scheduling.md)和[七项混合感知](j09-vision.md)。TUM 深度短测每轮按时 21/24 → 24/24 | [业务用例](robot-vision-use-cases.md)还需长视频和真值。连续运行、取消与热恢复未验。Agent 扩展暂停 |

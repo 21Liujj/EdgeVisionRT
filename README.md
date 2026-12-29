@@ -1,5 +1,7 @@
 # EdgeVisionRT — Jetson 机器人端侧感知与操作验证
 
+**[12 月 30 日实板交接与验收表](projects/edgevision/docs/home-2026-12-30.md)**　[F407 对时与恢复](projects/edgevision/docs/j06-holdover.md) · [小瓶按需裁剪](projects/edgevision/docs/j04-union.md) · [DFL 量化回退](projects/edgevision/docs/j01-dfl.md) · [USB 相机预检](projects/edgevision/docs/j01-preflight.md)
+
 [实验总览与验收目标](projects/edgevision/docs/milestone-2026-12-27.md) · [公开基线与业务指标](projects/edgevision/docs/business-baselines.md) · [J01–J15 进度](projects/edgevision/docs/aerial-progress.md) · [大疆端侧 AI 系统岗位逐项核对](projects/edgevision/docs/dji-audit.md)
 
 [Jetson 本机只读 Agent 与调度](projects/edgevision/docs/agent-products.md) · [同批机器人视频与 Qwen 视觉剪枝对照](projects/edgevision/docs/j13-flow.md) · [可复算数据](projects/edgevision/evidence/2026-12-27/flow/)

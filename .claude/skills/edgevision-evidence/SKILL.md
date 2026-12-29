@@ -14,3 +14,5 @@ description: 冻结实验口径、复算指标、核对哈希、归档失败与�
 - 精选证据放 `evidence/`，剔除凭据、私有路径、权重、引擎、个人影像和完整 bag。大文本可压缩，保留可独立复算的清单。
 - 例如 `python3 -B evidence/2026-12-27/flow/verify.py` 可离线核对 J13 配对统计、调度与 MCAP 绑定。原始输入、汇总与脚本版本需对应。
 - 核对本地、目标端与待发布 Git blob 的 SHA-256，注意换行和 `-text`。涉及验收、交接或贡献时分别更新 `docs/progress.md`、`docs/learning_checkpoint.md`、`../../UPSTREAM.md`，引用证据即可。
+
+[Jetson 回归清单](../../../projects/edgevision/docs/home-2026-12-30.md)用 `-DEDGEVISION_ENABLE_EVIDENCE_TESTS=ON` 注册 18 个 CTest 离线检查。按 `ctest -L evidence` 单独运行，分文件 Python 测试与 CTest 有重叠，跳过和未测均单列。

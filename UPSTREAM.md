@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · [交付复核](projects/edgevision/docs/home-2026-12-30.md)对应 661dde0 的实板测试。仅同步脱敏结果清单，原始日志和固件构建物仍留在各自实验目录。
+
 2026-12-30 · [J01 量化回退](projects/edgevision/docs/j01-dfl.md)复用旧 M3、COCO 子集与 DROID 终帧。新增 ONNX 变换、匹配及负对照脚本、汇总、测试与 CTest 入口。模型、输入和构建日志未入库。
 
 2026-12-30 · [展示站生成器](showcase/build_results.py)从已入库的 J04、J14、J06 脱敏汇总生成 results.js。站点沿用原有媒体，未加入录像或实板日志。

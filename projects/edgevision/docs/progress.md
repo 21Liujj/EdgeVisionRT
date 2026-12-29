@@ -1,5 +1,7 @@
 # V3.1 acceptance ledger
 
+2026-12-30 · [实板交接](home-2026-12-30.md)与[回归清单](../evidence/2026-12-30/home-checks.json)。Jetson 40 项 CTest、503 项分文件 Python 测试通过，口径有交叉。F407 三个主机配置通过地址与未定义行为检查。
+
 2026-12-30 · [J01 DFL 对照](j01-dfl.md)同晚重建 36.193 → 36.743 AP，命中 652/1,361 不变，GPU P50 4.077 → 4.017 ms。保留 FP16。
 
 2026-12-30 · [展示站](https://21liujj.github.io/EdgeVisionRT/)集成 J04、J14、J06 三组交互式实测记录，保留 12 月 27 日历史对照。

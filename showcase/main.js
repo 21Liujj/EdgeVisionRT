@@ -3,6 +3,7 @@ const $ = sel => document.querySelector(sel);
 const all = sel => Array.from(document.querySelectorAll(sel));
 const root = 'https://github.com/21Liujj/EdgeVisionRT/blob/main/projects/edgevision/docs/';
 for (const a of all('[data-doc]')) a.href = root + a.dataset.doc + '.md';
+for (const a of all('[data-result]')) a.href = new URL('../evidence/2026-12-30/'+a.dataset.result+'.json',root);
 const captions = [
  ['餐桌倒料','把白盘里的东西倒进右边的杯子。',
   '终帧最高分的杯子在左侧。要核验这条指令，还得辨认右边的目标杯，跟踪倾倒动作并检查最终状态。'],
@@ -79,6 +80,48 @@ function chart(title,a,b,unit,digits){
 }
 $('#compare').innerHTML=chart('检测 AP50–95 · 越高越好',38.66,36.07,'%',2)+chart('GPU 计算 P50 · 越低越好',3.982,4.082,' ms',3)+chart('引擎文件大小 · 越低越好',9.0289,6.041548,' MB',2);
 $('#clockbars').innerHTML=chart('原间隔 1,000 ms  /  启动间隔 200 ms',2022.855,417.558,' ms',1);
+const number=n=>n.toLocaleString('en-US');
+const bottles=trials.bottles;
+$('#frameTotal').textContent=' / '+number(bottles.frames)+' 帧有瓶框';
+$('#baseFrames').textContent='强框 '+bottles.strong+' 帧';
+$('#strong').style.width=bottles.strong/bottles.frames*100+'%';
+$('#clipNote').textContent='RoboInter-DROID 共 '+bottles.clips+' 段。相邻副候选框的 IoU 低于 0.30 记一次跳变。有框帧数不能衡量目标召回率。';
+function showProposals(i){
+ const {added,jumps,adjacent}=bottles.variants[i];
+ const methods=['无强框时补一个全图弱候选。','要求弱候选与前帧小瓶框重叠，复用全图推理。','全图缺候选时用中央裁剪补充，本轮每帧多推理一次。'];
+ press('#proposals',i);
+ $('#available').textContent=number(bottles.strong+added);
+ $('#added').style.width=added/bottles.frames*100+'%';
+ $('#extraFrames').textContent='新增 '+number(added)+' 帧';
+ $('#jumpRate').textContent=methods[i]+number(adjacent)+' 对相邻副候选中，'+jumps+' 对发生跳变（'+(100*jumps/adjacent).toFixed(1)+'%）。';
+}
+pair('#proposals',showProposals);showProposals(1);
+const hand=trials.clearance;
+$('#replayNote').textContent='J14 · 单瓶实拍回放，共 '+hand.frames+' 帧。系统在第 '+hand.near[0]+' 帧发现放置候选。';
+for(const [frames,text] of [
+ [hand.near.join('–'),'h3 的手框与瓶框间距始终为 0 像素。'],
+ [hand.weak.join('、'),'h3 只有 '+hand.points.join(' 和 ')+' 个有效关键点，均不足 5 个。'],
+ [hand.window.join('–'),'h6 连续远离瓶框，最小间距为 '+hand.gap+' 像素。']
+]){
+ const item=document.createElement('li'), label=document.createElement('b');
+ label.textContent=frames+' 帧';item.append(label,text);$('#handTrace').append(item);
+}
+function showEndpoint(i){
+ const series=trials.reopen.metrics[i], scale=i===1?1000:1, digits=i===1?3:0, unit=i===2?' 条':' ms';
+ const values=series.map(rows=>rows.map(n=>n/scale));
+ const [a,b]=values.map(rows=>[...rows].sort((x,y)=>x-y)[1]);
+ const labels=['从收到首条 HELLO 到首次观察到时钟关联。探针约每 100 ms 报告一次状态。','从第一个对时请求排队到第三个完整应答，不包含握手等待。','收到首条带时刻估计的 IMU 样本前，有多少条样本没有时间估计。已知偏差仍阻止融合。'];
+ press('#endpoints',i);
+ $('#saved').textContent=(i===2?'减少 ':'提前 ')+number(a-b);
+ $('#savedUnit').textContent=unit;
+ $('#reopenBars').innerHTML=chart('每组三轮中位数',a,b,unit,digits);
+ $('#endpoint').textContent=labels[i];
+ $('#trialUnit').textContent='轮次 /'+unit;
+ $('#rawTrials').innerHTML=values[0].map((_,j)=>'<tr><td>第 '+(j+1)+' 轮</td>'+values.map(v=>'<td>'+v[j].toFixed(digits)+'</td>').join('')+'</tr>').join('');
+}
+const serial=trials.reopen;
+$('#reopenNote').textContent='六轮 '+serial.requests+' 次请求全部配对。发送量从 '+number(serial.tx[0])+' 增至 '+number(serial.tx[1])+' 字节。B3 首条 HELLO 前出现一次 CRC 错误。';
+pair('#endpoints',showEndpoint);showEndpoint(0);
 const compact=name=>name.includes('Reformatting CopyNode')?'Reformat · '+name.split(' to ').pop().slice(0,21):name.replaceAll('PWN(','').replace(/model\.[^ ]+weight_quantized \+ /,'').replace(/\/model\./g,'M').split(' + ')[0].slice(0,28);
 function showLayers(i){
  profile=i;press('#profile',i);

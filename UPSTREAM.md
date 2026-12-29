@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · [展示站生成器](showcase/build_results.py)从已入库的 J04、J14、J06 脱敏汇总生成 results.js。站点沿用原有媒体，未加入录像或实板日志。
+
 2026-12-30 · [续约恢复](projects/edgevision/docs/j06-holdover.md)在旧主机快照的启动补丁之后叠加可选稳态和租约探针。四批仅共享计数和摘要，不含原始串口数据。
 
 2026-12-30 · [按需裁剪](projects/edgevision/docs/j04-union.md)复用既有匿名输入、缓存和 RTMDet 引擎，仅提交判定逻辑、基准、测试与脱敏数值。[相机恢复](projects/edgevision/docs/j01-preflight.md)复用既有探针。

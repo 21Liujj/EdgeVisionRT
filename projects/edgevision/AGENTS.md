@@ -15,7 +15,7 @@
 | J07 输出 | C++ 结果契约 `sdk`，ROS 2 / MCAP `ros2`，LCD 与以太网 `display` |
 | J09 / J10 | 多模型调度、首周期平衡及可选端边对照 `scheduling`，本地千问与可选语义卸载 `vlm-agent`，只读诊断与 MCP `diagnostics` |
 | J13 → J11 | 光轮与 DROID 接入 `datasets`，逐帧到轨迹提示 `robot-flow`，任务盲评与完成召回 `task-eval` |
-| J14 / J15 | 展示网站与离线审阅 `showcase`，示教与实物扩展 `manipulation` |
+| J14 / J15 | 展示站实测卡片与离线审阅 `showcase`，示教与实物扩展 `manipulation` |
 
 ## 证据与改动
 

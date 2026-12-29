@@ -1,0 +1,105 @@
+{
+  "run_id": "j06-freertos-20261230-win64",
+  "scope": "host fixtures and offline ARM link only",
+  "baseline": {
+    "source_sha256": {
+      "app.c": "bf46712e2225081075aaa5b30ca5304c4e29e215a0488782cbbe0bc305f0fb94",
+      "build.py": "797f8eae93521a56b1a26efa10c146ce4e9f3e96003314c0f812f1ea02c1d54b",
+      "deps.lock.json": "eabcef2ed9e0e6c0155980b5681ea818da1d8ec068586f6052c5c7ac7ead24d2",
+      "FreeRTOSConfig.h": "594a2b34a2751083343de9565f3dcc60455961241e6d74faa8c3435085b82ca1",
+      "interop.py": "e90db8b498623f8bb09e600ff080569b88bb5bea0c5c0c236a101bdaf43c79e8",
+      "link.c": "fb8de84ffe1d1511d1108796a29b2cacd422fcea3b34c1650b46c6163089327f",
+      "link.h": "093b098e76306c8e0fb43bec95372f33b63f227d21f7ab9902a8d1aa1a96edb6",
+      "memory.ld": "50fcad468521507f80bad22560e05e020ca3b514e7702c171b9f7f5578526077",
+      "startup.c": "84f39943233132c9635330afe7dadc4afc88c9e87baa0c9a2340f99b700ad148",
+      "test.c": "36a34b5657a30c03e04c5b5e7fc664e5b736eb44e7e892cb819ad4fe7cb5745c",
+      "../../tools/j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5"
+    },
+    "host_compiler": "gcc (Rev8, Built by MSYS2 project) 15.2.0",
+    "backlight": null,
+    "start_dark": false,
+    "host": {
+      "ring_offsets": 1024,
+      "ndtr_only_missed_full_laps": 1024,
+      "rejected_full_laps": 1024,
+      "backlight": {
+        "inputs": 11,
+        "accepted": 0,
+        "simulated_pin_changes": 0
+      },
+      "faulted_commands_rejected": 416,
+      "split_positions": 27,
+      "ordered_packets": 20,
+      "expected_replies": 11,
+      "counters": {
+        "light_changes": 0,
+        "levels": 0,
+        "frames": 16,
+        "crc": 1,
+        "bad_header": 0,
+        "partial": 1,
+        "unsupported": 1,
+        "stale": 3,
+        "duplicate": 3,
+        "sessions": 2,
+        "lease_expired": 1,
+        "tx_full": 1
+      }
+    },
+    "board_tested": false,
+    "cortex_m4": {
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+      "elf_sha256": "8eb6204680b47dbdcdd9d41fa2bda85d45f6da37f67c9dd72d08496d6fe59f59",
+      "flash_bytes": 7456,
+      "static_sram_bytes": 6520,
+      "exception_stack_bytes": 2048,
+      "dma_bytes": 1068,
+      "allocator_symbols": 0,
+      "vectors_checked": 8,
+      "revisions": {
+        "kernel": "dbf70559b27d39c1fdb68dfb9a32140b6a6777a0",
+        "core": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+        "device": "5f41fb29d22773896c780052bf61e47fc924d524"
+      }
+    }
+  },
+  "clean_fetch_elf_match": true,
+  "negative_exit_codes": {
+    "start_dark_without_polarity": 2,
+    "dependency_mismatch": 1
+  },
+  "optional_variants": [
+    {
+      "backlight": "active-low",
+      "start_dark": true,
+      "pin_fixture": {
+        "inputs": 11,
+        "accepted": 2,
+        "simulated_pin_changes": 2
+      },
+      "elf_sha256": "c94bbca33dde1c6bee8a82613f6eaa5e52756d3f07fc391a7697578537880e47",
+      "flash_bytes": 7808,
+      "static_sram_bytes": 6528,
+      "exception_stack_bytes": 2048,
+      "dma_bytes": 1068,
+      "allocator_symbols": 0,
+      "vectors_checked": 8
+    },
+    {
+      "backlight": "active-high",
+      "start_dark": false,
+      "pin_fixture": {
+        "inputs": 11,
+        "accepted": 2,
+        "simulated_pin_changes": 2
+      },
+      "elf_sha256": "40c1884d06475a4e09ac34328db4e62c9683041e4c9ac3fd3b6d8cc4671e5aa0",
+      "flash_bytes": 7808,
+      "static_sram_bytes": 6528,
+      "exception_stack_bytes": 2048,
+      "dma_bytes": 1068,
+      "allocator_symbols": 0,
+      "vectors_checked": 8
+    }
+  ]
+}

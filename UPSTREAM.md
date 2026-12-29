@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · [F407 静态任务、DMA 和可选背光](projects/edgevision/docs/j06-freertos.md)仅提交自研代码与依赖锁，FreeRTOS、CMSIS 和设备头外部获取。[PTY 故障矩阵](projects/edgevision/docs/j06-pty-faults.md)复用外部主机探针。
+
 2026-12-30 · 补全 [J04 匿名连续性](projects/edgevision/docs/j04-continuity.md)工具、单测与板端裁剪复核，[J14 审计](projects/edgevision/docs/j14-clearance-audit.md)独立读回历史 MCAP，核对新推理和原手缺口。未引入原始片段或修改标注。
 
 2026-12-30 · [J06 串口与 IMU](projects/edgevision/docs/j06-reopen.md)接续未提交的 IMU 复算器，增加线协议、量程和估计核验与六轮启动对照。保持 FW 1.11 和外部探针不变，提交脱敏汇总。

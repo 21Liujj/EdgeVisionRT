@@ -1,0 +1,842 @@
+{
+  "A1": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 1000,
+    "start_unix_ns": 1798565181516424805,
+    "start_mono_ns": 6154209383143,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "1000"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17628,
+    "user_s": 0.009899,
+    "system_s": 0.014889999999999999,
+    "log_sha256": "04b665f54845395533821950d9c045e964ac251ac44b0242a085ad04b10b2e6c",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 511,
+        "hello_to_assoc_ms": 2645,
+        "first_to_third_us": 2024507,
+        "first_three_intervals_us": [
+          1009363,
+          1009636,
+          1017931
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5493,
+          "p95_us": 5558,
+          "p99_us": 5558
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 2130,
+        "first_to_third_us": 2024719,
+        "first_three_intervals_us": [
+          1009600,
+          1009569,
+          1009818
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5550,
+          "p95_us": 5631,
+          "p99_us": 5631
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 4,
+        "hello_to_assoc_ms": 2129,
+        "first_to_third_us": 2024179,
+        "first_three_intervals_us": [
+          1009276,
+          1009337,
+          1009251
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5540,
+          "p95_us": 5645,
+          "p99_us": 5645
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2024545,
+    "disconnect_to_open_ms": 253,
+    "reopen_to_ack_ms": 5,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6173203674642,
+    "end_unix_ns": 1798565200510735495
+  },
+  "B1": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 200,
+    "start_unix_ns": 1798565200616961201,
+    "start_mono_ns": 6173309916963,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "200"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17628,
+    "user_s": 0.006924,
+    "system_s": 0.013881,
+    "log_sha256": "53133a7d4a12b7e449d2c1dab89a303d06c02c6d9b48338ecc7377335202e14a",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 511,
+        "hello_to_assoc_ms": 1030,
+        "first_to_third_us": 418074,
+        "first_three_intervals_us": [
+          206238,
+          206338,
+          1009254
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5498,
+          "p95_us": 5633,
+          "p99_us": 5633
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 4,
+        "hello_to_assoc_ms": 522,
+        "first_to_third_us": 418040,
+        "first_three_intervals_us": [
+          206196,
+          206239,
+          1009085
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5553,
+          "p95_us": 5644,
+          "p99_us": 5644
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 523,
+        "first_to_third_us": 418009,
+        "first_three_intervals_us": [
+          206217,
+          206245,
+          1009281
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5516,
+          "p95_us": 5579,
+          "p99_us": 5579
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2024373,
+    "disconnect_to_open_ms": 253,
+    "reopen_to_ack_ms": 5,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6187470472751,
+    "end_unix_ns": 1798565214777533603
+  },
+  "B2": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 200,
+    "start_unix_ns": 1798565252083926067,
+    "start_mono_ns": 6224776883407,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "200"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17608,
+    "user_s": 0.008413,
+    "system_s": 0.008361,
+    "log_sha256": "df6e7c11530e1af0dc3edd7456cbf6bb1d30f6b0eb3a6ea4895f17f404841997",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 511,
+        "hello_to_assoc_ms": 1029,
+        "first_to_third_us": 417476,
+        "first_three_intervals_us": [
+          206105,
+          205935,
+          1008375
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5436,
+          "p95_us": 5490,
+          "p99_us": 5490
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 523,
+        "first_to_third_us": 417847,
+        "first_three_intervals_us": [
+          206211,
+          206130,
+          1008485
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5508,
+          "p95_us": 5546,
+          "p99_us": 5546
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 522,
+        "first_to_third_us": 417330,
+        "first_three_intervals_us": [
+          205932,
+          205943,
+          1008154
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5438,
+          "p95_us": 5514,
+          "p99_us": 5514
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2022720,
+    "disconnect_to_open_ms": 253,
+    "reopen_to_ack_ms": 5,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6238926868727,
+    "end_unix_ns": 1798565266233929353
+  },
+  "A2": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 1000,
+    "start_unix_ns": 1798565266342340327,
+    "start_mono_ns": 6239035295901,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "1000"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17620,
+    "user_s": 0.011647,
+    "system_s": 0.007776,
+    "log_sha256": "38fdfbbf84aca6ff3980f625e3b9f50c496a776c6ec325405f72ae84e3a5dabb",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 511,
+        "hello_to_assoc_ms": 2634,
+        "first_to_third_us": 2022806,
+        "first_three_intervals_us": [
+          1008613,
+          1008666,
+          1008641
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5491,
+          "p95_us": 5527,
+          "p99_us": 5527
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 4,
+        "hello_to_assoc_ms": 2128,
+        "first_to_third_us": 2022869,
+        "first_three_intervals_us": [
+          1008630,
+          1008735,
+          1008709
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5499,
+          "p95_us": 5533,
+          "p99_us": 5533
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 2127,
+        "first_to_third_us": 2022171,
+        "first_three_intervals_us": [
+          1008341,
+          1008303,
+          1008566
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5478,
+          "p95_us": 5527,
+          "p99_us": 5527
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2022876,
+    "disconnect_to_open_ms": 253,
+    "reopen_to_ack_ms": 5,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6258002840501,
+    "end_unix_ns": 1798565285309901672
+  },
+  "A3": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 1000,
+    "start_unix_ns": 1798565285416162566,
+    "start_mono_ns": 6258109118918,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "1000"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17628,
+    "user_s": 0.010173,
+    "system_s": 0.010097,
+    "log_sha256": "73b45334708a93407d74327e42a3117dab3ac566569cfb5bf1c092793c8b6138",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 511,
+        "hello_to_assoc_ms": 2634,
+        "first_to_third_us": 2022904,
+        "first_three_intervals_us": [
+          1008629,
+          1008747,
+          1008672
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5524,
+          "p95_us": 5534,
+          "p99_us": 5534
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 4,
+        "hello_to_assoc_ms": 2127,
+        "first_to_third_us": 2022657,
+        "first_three_intervals_us": [
+          1008500,
+          1008610,
+          1008301
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5562,
+          "p95_us": 5641,
+          "p99_us": 5641
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 2130,
+        "first_to_third_us": 2024992,
+        "first_three_intervals_us": [
+          1009630,
+          1009793,
+          1009658
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5569,
+          "p95_us": 5618,
+          "p99_us": 5618
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2039670,
+    "disconnect_to_open_ms": 254,
+    "reopen_to_ack_ms": 6,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6277134123231,
+    "end_unix_ns": 1798565304441184030
+  },
+  "B3": {
+    "mode": "PTY_SIMULATION",
+    "clock_start_ms": 200,
+    "start_unix_ns": 1798565304549495176,
+    "start_mono_ns": 6277242450643,
+    "status": "PASS",
+    "source_sha256": {
+      "j06_pty_faults.py": "250139da1e0810543dd5eff6510814a9180dde13f51f3ac0e1bec0ab9e096579",
+      "j06_pty.py": "e45aff56aa481bd97bd5e2b218d72cfdab6c02bd1e41171216d6bc6dc88b797f",
+      "j06_protocol.py": "afc4cd1345ce6ab94c0683a3aa6ec1f77529140e7d17053ab45e3dfbddf019d5",
+      "j06_serial.py": "6bbc3cfb3f844bb5658ef0e1fbed0ff55b8141e38a13b2fddd6e74515b4387fd",
+      "j06_clock_report.py": "9befac88eda4f482b7e3bfa05fe93a0ae6df3a578a9369ae57f2ac89b973f707"
+    },
+    "probe_sha256": "43c36d2ebce74170cb76effee23aa08172093b8a11a9163d9463dcfdc2592587",
+    "options": [
+      "--duration-ms",
+      "45000",
+      "--chunk",
+      "5",
+      "--imu",
+      "1",
+      "--clock",
+      "1",
+      "--known-bias",
+      "1",
+      "--clock-start-ms",
+      "200"
+    ],
+    "probe_exit": 0,
+    "max_rss_kib": 17624,
+    "user_s": 0.0,
+    "system_s": 0.016672,
+    "log_sha256": "0f795d65e24b5cd802e87862213e20d9814a57f82c3ab477491cabd53f704acc",
+    "windows": [
+      {
+        "generation": 1,
+        "hello_to_ack_ms": 512,
+        "hello_to_assoc_ms": 1032,
+        "first_to_third_us": 418944,
+        "first_three_intervals_us": [
+          206656,
+          206724,
+          1010594
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5512,
+          "p95_us": 5564,
+          "p99_us": 5564
+        }
+      },
+      {
+        "generation": 2,
+        "hello_to_ack_ms": 5,
+        "hello_to_assoc_ms": 524,
+        "first_to_third_us": 418789,
+        "first_three_intervals_us": [
+          206702,
+          206566,
+          1009903
+        ],
+        "accepted": 8,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 8,
+          "p50_us": 5521,
+          "p95_us": 5627,
+          "p99_us": 5627
+        }
+      },
+      {
+        "generation": 3,
+        "hello_to_ack_ms": 4,
+        "hello_to_assoc_ms": 523,
+        "first_to_third_us": 418131,
+        "first_three_intervals_us": [
+          206311,
+          206271,
+          1009096
+        ],
+        "accepted": 4,
+        "usable_window": true,
+        "host_roundtrip": {
+          "n": 4,
+          "p50_us": 5509,
+          "p95_us": 5549,
+          "p99_us": 5549
+        }
+      }
+    ],
+    "parser_errors": {
+      "discarded_bytes": 98,
+      "crc": 1,
+      "version": 1,
+      "length": 1,
+      "partial_timeout": 1
+    },
+    "requests": 21,
+    "accepted": 16,
+    "timeouts": 2,
+    "rejected": 5,
+    "rejected_id_code": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "missing_ids": [
+      5,
+      10,
+      11,
+      12,
+      17
+    ],
+    "post_expiry_first_to_third_us": 2026498,
+    "disconnect_to_open_ms": 253,
+    "reopen_to_ack_ms": 5,
+    "imu_samples": 16,
+    "estimates": 8,
+    "end_mono_ns": 6291415626917,
+    "end_unix_ns": 1798565318722687451
+  }
+}

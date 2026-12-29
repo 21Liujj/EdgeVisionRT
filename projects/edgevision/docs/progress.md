@@ -1,5 +1,7 @@
 # V3.1 acceptance ledger
 
+2026-12-30 · [PTY 故障](j06-pty-faults.md)6 轮，126 次请求，96 对接受。另有 [FreeRTOS/DMA](j06-freertos.md)三种 ARM 构建、环覆盖与背光隔离测试。未刷写。
+
 2026-12-30 · [J04 裁剪复验](j04-continuity.md)14 段 3,069 帧匿名候选一致。[J14 新推理](j14-clearance-audit.md)480 帧、16 事件、SDK 拒绝 0、MCAP 497 条。h3 撤手证据不足，保留 UNKNOWN。
 
 2026-12-30 · [J06 实板重开](j06-reopen.md)链路 299/299 对，交错六轮 274/274 对。新 HELLO 至首次关联中位数 2,086 → 453 ms，B3 首帧前 1 次 CRC 异常。物理复位 A/B 和拔插待验。

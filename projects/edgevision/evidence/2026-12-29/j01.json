@@ -1,0 +1,145 @@
+{
+  "host_date": "2026-12-29",
+  "source_commit": "970414a289fa91177d48904274192d0c63dab0b0",
+  "board_date_synced": false,
+  "onnx_sha256": "e4b6513441dd6ba0976b5ab2b9702811f5a2265342baa0aca0c082cffdea7940",
+  "engine_sha256": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+  "onnxruntime": "1.22.0",
+  "tensorrt": "10.3.0",
+  "audit": {
+    "j01": {
+      "samples": 28,
+      "CUDA_kernels": 4956,
+      "RGB_verified": 28,
+      "local_decode_checked": 24,
+      "decode_mismatch": 0,
+      "letterbox_mismatch": 0
+    },
+    "m3fixed": {
+      "samples": 24,
+      "CUDA_kernels": 4248,
+      "RGB_verified": 24,
+      "local_decode_checked": 0,
+      "decode_mismatch": 0,
+      "letterbox_mismatch": 0
+    }
+  },
+  "board_repeat_j01": {
+    "equal": 28,
+    "raw_files": 28,
+    "detection_log_equal": true
+  },
+  "groups": {
+    "j01": {
+      "manifest_sha256": "0eaa7a83987da82bd3f4e52669d4239e94e25c7e571b5917346eb00e37b2b5fc",
+      "parser_failures": [],
+      "matches": {
+        "cpu_to_cuda": {
+          "reference": "ort-cpu-pc",
+          "matched": 92,
+          "reference_detections": 92,
+          "target_detections": 92,
+          "match_fraction": 1.0,
+          "pass": true,
+          "coord_max": 7.239166259765625,
+          "score_max": 0.01685929298400879
+        },
+        "cpu_to_trt": {
+          "reference": "ort-cpu-pc",
+          "matched": 92,
+          "reference_detections": 92,
+          "target_detections": 92,
+          "match_fraction": 1.0,
+          "pass": true,
+          "coord_max": 17.184539794921875,
+          "score_max": 0.03443816304206848
+        },
+        "cuda_to_trt": {
+          "reference": "ort-cuda-pc",
+          "matched": 92,
+          "reference_detections": 92,
+          "target_detections": 92,
+          "match_fraction": 1.0,
+          "pass": true,
+          "coord_max": 16.75384521484375,
+          "score_max": 0.03404688835144043
+        }
+      },
+      "source_counts": {
+        "own_usb_capture": 12,
+        "coco_val2017": 12,
+        "synthetic_uniform": 4
+      },
+      "trt_ground_truth": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 5,
+        "ignored": 0,
+        "images": 12
+      },
+      "empty": {
+        "images": 6,
+        "cup_bottle_false_positives": 0
+      }
+    },
+    "m3fixed": {
+      "manifest_sha256": "0361b7d2b1418478085b3fd75fb5507662acc6dd90b0c487913b65712e8cd12e",
+      "parser_failures": [],
+      "matches": {
+        "cpu_to_cuda": {
+          "reference": "ort-cpu-pc",
+          "matched": 199,
+          "reference_detections": 200,
+          "target_detections": 199,
+          "match_fraction": 0.995,
+          "pass": true,
+          "coord_max": 3.98687744140625,
+          "score_max": 0.007066249847412109
+        },
+        "cpu_to_trt": {
+          "reference": "ort-cpu-pc",
+          "matched": 199,
+          "reference_detections": 200,
+          "target_detections": 199,
+          "match_fraction": 0.995,
+          "pass": true,
+          "coord_max": 16.570709228515625,
+          "score_max": 0.13469401001930237
+        },
+        "cuda_to_trt": {
+          "reference": "ort-cuda-pc",
+          "matched": 198,
+          "reference_detections": 199,
+          "target_detections": 199,
+          "match_fraction": 0.9949748743718593,
+          "pass": true,
+          "coord_max": 18.7821044921875,
+          "score_max": 0.12979716062545776
+        }
+      }
+    }
+  },
+  "hashes": {
+    "weekend-kit.zip": "47a9eed7ccc950d047d7166828c90148bc1451e75be02cf7849b7f6949f2089f",
+    "formal/pc-out.zip": "aacfd1ebf5868f2a69d38529421ae036a1c708b3de2d6ed0a3ab6b6b828ebe5a",
+    "board-receipt.zip": "6613a16054078aff981e3b958e1fd0667c42b96513d144e15bd360c563b72ebc",
+    "m3-retest.zip": "a04d86fe5f3d3d95e64b59d845f8ac6eb2fc625e1b757cd0ce135ff541950093"
+  },
+  "m3_boundary": {
+    "coco_id": 470924,
+    "class_index": 56,
+    "threshold_strictly_greater_than": 0.25,
+    "anchors": {
+      "1642": {
+        "trt_fp16": 0.2493896484375,
+        "cpu": 0.25263524055480957,
+        "cuda": 0.25194644927978516
+      },
+      "6842": {
+        "trt_fp16": 0.251708984375,
+        "cpu": 0.25153449177742004,
+        "cuda": 0.2499423623085022
+      }
+    }
+  }
+}

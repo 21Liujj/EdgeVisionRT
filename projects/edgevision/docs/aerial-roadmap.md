@@ -33,6 +33,8 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 <a id="route"></a>
 ## J01–J15 阶段表
 
+2026-12-29 增补 · J09 与 J10 保持纯端侧 P0，Jetson 独立完成感知与按需语义推理。两阶段共用[端边协同推理 P1 对照](aerial-vlm.md#edge-option)。仅限有授权局域网和 5070 的开发环境，独立记录收益与断网代价，不设为 J11 或 J14 前置条件。
+
 | 阶段 | 优先级 | 任务与算法 | 前置条件和退出证据 |
 |---|---|---|---|
 | [J01](aerial-claude.md) | P0 | 双端基线 · 复用 M3 YOLOv8n、ONNX、TensorRT、V4L2 | 同图张量及框差异、真实 USB、独立统计、失败样例与离线交接 |
@@ -43,8 +45,8 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 | [J06](aerial-robot-comms.md) | P0 | STM32F407 · UART、DMA、FreeRTOS、定时器 | C0/C1 可先行。串口 RTT、LED 光学回路、掉线复位各有独立证据 |
 | [J07](aerial-job-extensions.md) | P0 | C++ SDK、ROS 2、MCAP、RViz | J05 事件。独立消费者、录放一致性、慢订阅和取消，接入 J06 时带时钟质量 |
 | [J08](aerial-cross-platform-ai.md) | P0 | 跨平台优化 · Pose、图重写、INT8、算子分析 | J03 基线。共同参考、单变量对照与回退。按误差验证蒸馏等候选 |
-| [J09](aerial-vlm.md) | P0 | 多模型实时系统 · CUDA Stream、内存池、调度 | J04/J05/J07。单路和并发压力下的延迟、内存、热状态、拒绝和恢复 |
-| [J10](aerial-vlm.md) | P0 | Qwen3-VL-2B-Instruct 部署与模型优化 | 复用 M7，实测原版与至少一项模型级变体，取证精度、首 token、资源和对实时流的影响 |
+| [J09](aerial-vlm.md) | P0 | 多模型实时系统 · CUDA Stream、内存池、调度 | J04/J05/J07。单路和并发压力下的延迟、内存、热状态、拒绝和恢复。可选对比端边调度与断网降级 |
+| [J10](aerial-vlm.md) | P0 | Qwen3-VL-2B-Instruct 部署与模型优化 | 复用 M7，实测原版与至少一项模型级变体，取证精度、首 token、资源和对实时流的影响。可选同源模型远端语义复核 |
 | [J11](aerial-task.md) | P0 | 任务理解与数据闭环 · 语言定位、完成判断、动作切片、质检 | J05/J07/J10。分辨错拿、未完成与不可判，导出片段、人工复核和留出集回归 |
 | [J12](aerial-robotics.md) | P1 | 单目相对深度、公开 RGB-D、点云、6DoF | J02+J04。先做单目和公开数据回放。分栏报告深度来源、配准和位姿真值 |
 | [J13](j13-public.md) | P0 | 主实验数据 · 光轮智能、RoboReward、DROID、LeRobot | 记录版本、许可、源轨迹和时间轴。盲评任务进度，独立核对指令与截断对照 |

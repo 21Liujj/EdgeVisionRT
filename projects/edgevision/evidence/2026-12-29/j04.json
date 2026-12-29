@@ -1,0 +1,1088 @@
+{
+  "comparison": {
+    "b0_agnostic_changes": 0,
+    "b0_hit_changes": 0,
+    "identical_frames": 3069,
+    "identical_tensor_sets": 9207
+  },
+  "groups": {
+    "confirm": {
+      "category": {
+        "bottle": {
+          "frames": 743,
+          "host": {
+            "rtm": 50,
+            "tiles": 20,
+            "yolo": 18
+          },
+          "jetson": {
+            "rtm": 50,
+            "tiles": 20,
+            "yolo": 18
+          },
+          "rtm_low": 204,
+          "tiles_low": 32,
+          "yolo_low": 115,
+          "yolo_raw_low": 115
+        },
+        "bowl": {
+          "frames": 468,
+          "host": {
+            "rtm": 271,
+            "tiles": 140,
+            "yolo": 80
+          },
+          "jetson": {
+            "rtm": 269,
+            "tiles": 141,
+            "yolo": 80
+          },
+          "rtm_low": 389,
+          "tiles_low": 222,
+          "yolo_low": 128,
+          "yolo_raw_low": 141
+        },
+        "cup": {
+          "frames": 771,
+          "host": {
+            "rtm": 437,
+            "tiles": 137,
+            "yolo": 194
+          },
+          "jetson": {
+            "rtm": 438,
+            "tiles": 137,
+            "yolo": 194
+          },
+          "rtm_low": 529,
+          "tiles_low": 360,
+          "yolo_low": 443,
+          "yolo_raw_low": 450
+        }
+      },
+      "episodes": {
+        "1": {
+          "category": "bowl",
+          "edge": 76,
+          "frames": 104,
+          "host": {
+            "rtm": 9,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 8,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "median_wh": [
+            54.0,
+            13.5
+          ],
+          "rtm_low": 76,
+          "tiles_low": 0,
+          "yolo_low": 1,
+          "yolo_raw_low": 1
+        },
+        "29": {
+          "category": "bottle",
+          "edge": 5,
+          "frames": 232,
+          "host": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "median_wh": [
+            12.0,
+            7.0
+          ],
+          "rtm_low": 0,
+          "tiles_low": 0,
+          "yolo_low": 0,
+          "yolo_raw_low": 0
+        },
+        "42": {
+          "category": "cup",
+          "edge": 0,
+          "frames": 312,
+          "host": {
+            "rtm": 302,
+            "tiles": 57,
+            "yolo": 80
+          },
+          "jetson": {
+            "rtm": 302,
+            "tiles": 57,
+            "yolo": 80
+          },
+          "median_wh": [
+            24.0,
+            40.0
+          ],
+          "rtm_low": 312,
+          "tiles_low": 199,
+          "yolo_low": 292,
+          "yolo_raw_low": 294
+        },
+        "101": {
+          "category": "bottle",
+          "edge": 0,
+          "frames": 242,
+          "host": {
+            "rtm": 31,
+            "tiles": 20,
+            "yolo": 18
+          },
+          "jetson": {
+            "rtm": 31,
+            "tiles": 20,
+            "yolo": 18
+          },
+          "median_wh": [
+            41.0,
+            18.0
+          ],
+          "rtm_low": 39,
+          "tiles_low": 28,
+          "yolo_low": 28,
+          "yolo_raw_low": 28
+        },
+        "110": {
+          "category": "bowl",
+          "edge": 0,
+          "frames": 278,
+          "host": {
+            "rtm": 176,
+            "tiles": 67,
+            "yolo": 6
+          },
+          "jetson": {
+            "rtm": 175,
+            "tiles": 68,
+            "yolo": 6
+          },
+          "median_wh": [
+            34.0,
+            22.0
+          ],
+          "rtm_low": 227,
+          "tiles_low": 142,
+          "yolo_low": 43,
+          "yolo_raw_low": 54
+        },
+        "130": {
+          "category": "bowl",
+          "edge": 0,
+          "frames": 86,
+          "host": {
+            "rtm": 86,
+            "tiles": 73,
+            "yolo": 74
+          },
+          "jetson": {
+            "rtm": 86,
+            "tiles": 73,
+            "yolo": 74
+          },
+          "median_wh": [
+            30.0,
+            22.0
+          ],
+          "rtm_low": 86,
+          "tiles_low": 80,
+          "yolo_low": 84,
+          "yolo_raw_low": 86
+        },
+        "240": {
+          "category": "bottle",
+          "edge": 0,
+          "frames": 269,
+          "host": {
+            "rtm": 19,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 19,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "median_wh": [
+            10,
+            16
+          ],
+          "rtm_low": 165,
+          "tiles_low": 4,
+          "yolo_low": 87,
+          "yolo_raw_low": 87
+        },
+        "245": {
+          "category": "cup",
+          "edge": 0,
+          "frames": 304,
+          "host": {
+            "rtm": 30,
+            "tiles": 26,
+            "yolo": 26
+          },
+          "jetson": {
+            "rtm": 30,
+            "tiles": 26,
+            "yolo": 26
+          },
+          "median_wh": [
+            33.0,
+            31.0
+          ],
+          "rtm_low": 82,
+          "tiles_low": 39,
+          "yolo_low": 32,
+          "yolo_raw_low": 37
+        },
+        "462": {
+          "category": "cup",
+          "edge": 0,
+          "frames": 155,
+          "host": {
+            "rtm": 105,
+            "tiles": 54,
+            "yolo": 88
+          },
+          "jetson": {
+            "rtm": 106,
+            "tiles": 54,
+            "yolo": 88
+          },
+          "median_wh": [
+            13,
+            22
+          ],
+          "rtm_low": 135,
+          "tiles_low": 122,
+          "yolo_low": 119,
+          "yolo_raw_low": 119
+        }
+      },
+      "frames": 1982,
+      "host": {
+        "reasons": {
+          "below_threshold": 390,
+          "hit": 292,
+          "near_box": 1,
+          "not_top1": 1,
+          "other_class": 104,
+          "remaining": 1193,
+          "suppressed": 1
+        },
+        "rtm": {
+          "agnostic": 825,
+          "at25": 828,
+          "hit": 758,
+          "low": 1116,
+          "n": 13082,
+          "n25": 24145,
+          "near": 7,
+          "nlow": 196138
+        },
+        "tiles": {
+          "agnostic": 362,
+          "at25": 297,
+          "hit": 297,
+          "low": 615,
+          "n": 5223,
+          "n25": 5223,
+          "near": 1,
+          "nlow": 39486
+        },
+        "yolo": {
+          "agnostic": 407,
+          "at25": 292,
+          "hit": 292,
+          "low": 684,
+          "n": 4773,
+          "n25": 4773,
+          "near": 6,
+          "nlow": 23349,
+          "raw_low": 705
+        },
+        "yolo_vs_rtm": {
+          "both": 283,
+          "first_only": 9,
+          "neither": 1215,
+          "second_only": 475
+        },
+        "yolo_vs_tiles": {
+          "both": 206,
+          "first_only": 86,
+          "neither": 1599,
+          "second_only": 91
+        }
+      },
+      "jetson": {
+        "reasons": {
+          "below_threshold": 392,
+          "hit": 292,
+          "near_box": 1,
+          "not_top1": 1,
+          "other_class": 101,
+          "remaining": 1194,
+          "suppressed": 1
+        },
+        "rtm": {
+          "agnostic": 822,
+          "at25": 831,
+          "hit": 757,
+          "low": 1122,
+          "n": 12990,
+          "n25": 24042,
+          "near": 7,
+          "nlow": 195950
+        },
+        "tiles": {
+          "agnostic": 360,
+          "at25": 298,
+          "hit": 298,
+          "low": 614,
+          "n": 5215,
+          "n25": 5215,
+          "near": 1,
+          "nlow": 39304
+        },
+        "yolo": {
+          "agnostic": 405,
+          "at25": 292,
+          "hit": 292,
+          "low": 686,
+          "n": 4775,
+          "n25": 4775,
+          "near": 6,
+          "nlow": 23207,
+          "raw_low": 706
+        },
+        "yolo_vs_rtm": {
+          "both": 284,
+          "first_only": 8,
+          "neither": 1217,
+          "second_only": 473
+        },
+        "yolo_vs_tiles": {
+          "both": 206,
+          "first_only": 86,
+          "neither": 1598,
+          "second_only": 92
+        }
+      },
+      "phase": {
+        "pick": {
+          "frames": 1066,
+          "host": {
+            "rtm": 416,
+            "tiles": 166,
+            "yolo": 118
+          },
+          "jetson": {
+            "rtm": 416,
+            "tiles": 167,
+            "yolo": 118
+          },
+          "rtm_low": 632,
+          "tiles_low": 324,
+          "yolo_low": 387,
+          "yolo_raw_low": 388
+        },
+        "place": {
+          "frames": 353,
+          "host": {
+            "rtm": 214,
+            "tiles": 83,
+            "yolo": 123
+          },
+          "jetson": {
+            "rtm": 214,
+            "tiles": 83,
+            "yolo": 123
+          },
+          "rtm_low": 250,
+          "tiles_low": 181,
+          "yolo_low": 187,
+          "yolo_raw_low": 200
+        },
+        "pour": {
+          "frames": 74,
+          "host": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "rtm_low": 26,
+          "tiles_low": 0,
+          "yolo_low": 0,
+          "yolo_raw_low": 0
+        },
+        "push": {
+          "frames": 41,
+          "host": {
+            "rtm": 9,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 8,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "rtm_low": 37,
+          "tiles_low": 0,
+          "yolo_low": 0,
+          "yolo_raw_low": 0
+        },
+        "transfer": {
+          "frames": 448,
+          "host": {
+            "rtm": 119,
+            "tiles": 48,
+            "yolo": 51
+          },
+          "jetson": {
+            "rtm": 119,
+            "tiles": 48,
+            "yolo": 51
+          },
+          "rtm_low": 177,
+          "tiles_low": 109,
+          "yolo_low": 112,
+          "yolo_raw_low": 118
+        }
+      },
+      "rtm_pair": {
+        "both": 756,
+        "first_only": 2,
+        "neither": 1223,
+        "second_only": 1
+      },
+      "size": {
+        "short_ge16": {
+          "frames": 1242,
+          "host": {
+            "rtm": 616,
+            "tiles": 224,
+            "yolo": 198
+          },
+          "jetson": {
+            "rtm": 615,
+            "tiles": 225,
+            "yolo": 198
+          },
+          "rtm_low": 779,
+          "tiles_low": 484,
+          "yolo_low": 474,
+          "yolo_raw_low": 494
+        },
+        "short_lt16": {
+          "frames": 740,
+          "host": {
+            "rtm": 142,
+            "tiles": 73,
+            "yolo": 94
+          },
+          "jetson": {
+            "rtm": 142,
+            "tiles": 73,
+            "yolo": 94
+          },
+          "rtm_low": 343,
+          "tiles_low": 130,
+          "yolo_low": 212,
+          "yolo_raw_low": 212
+        }
+      },
+      "tiles_pair": {
+        "both": 297,
+        "first_only": 0,
+        "neither": 1684,
+        "second_only": 1
+      },
+      "yolo_pair": {
+        "both": 292,
+        "first_only": 0,
+        "neither": 1690,
+        "second_only": 0
+      }
+    },
+    "pilot": {
+      "category": {
+        "bottle": {
+          "frames": 242,
+          "host": {
+            "rtm": 55,
+            "tiles": 58,
+            "yolo": 54
+          },
+          "jetson": {
+            "rtm": 55,
+            "tiles": 58,
+            "yolo": 54
+          },
+          "rtm_low": 73,
+          "tiles_low": 60,
+          "yolo_low": 61,
+          "yolo_raw_low": 61
+        },
+        "bowl": {
+          "frames": 145,
+          "host": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "jetson": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "rtm_low": 145,
+          "tiles_low": 100,
+          "yolo_low": 102,
+          "yolo_raw_low": 102
+        },
+        "cup": {
+          "frames": 700,
+          "host": {
+            "rtm": 238,
+            "tiles": 163,
+            "yolo": 135
+          },
+          "jetson": {
+            "rtm": 238,
+            "tiles": 163,
+            "yolo": 134
+          },
+          "rtm_low": 461,
+          "tiles_low": 266,
+          "yolo_low": 212,
+          "yolo_raw_low": 234
+        }
+      },
+      "episodes": {
+        "273": {
+          "category": "cup",
+          "edge": 0,
+          "frames": 157,
+          "host": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "median_wh": [
+            15,
+            18
+          ],
+          "rtm_low": 55,
+          "tiles_low": 0,
+          "yolo_low": 2,
+          "yolo_raw_low": 2
+        },
+        "311": {
+          "category": "cup",
+          "edge": 59,
+          "frames": 387,
+          "host": {
+            "rtm": 108,
+            "tiles": 86,
+            "yolo": 32
+          },
+          "jetson": {
+            "rtm": 108,
+            "tiles": 86,
+            "yolo": 31
+          },
+          "median_wh": [
+            16,
+            21
+          ],
+          "rtm_low": 250,
+          "tiles_low": 150,
+          "yolo_low": 84,
+          "yolo_raw_low": 88
+        },
+        "391": {
+          "category": "cup",
+          "edge": 0,
+          "frames": 156,
+          "host": {
+            "rtm": 130,
+            "tiles": 77,
+            "yolo": 103
+          },
+          "jetson": {
+            "rtm": 130,
+            "tiles": 77,
+            "yolo": 103
+          },
+          "median_wh": [
+            33.0,
+            37.0
+          ],
+          "rtm_low": 156,
+          "tiles_low": 116,
+          "yolo_low": 126,
+          "yolo_raw_low": 144
+        },
+        "675": {
+          "category": "bottle",
+          "edge": 0,
+          "frames": 242,
+          "host": {
+            "rtm": 55,
+            "tiles": 58,
+            "yolo": 54
+          },
+          "jetson": {
+            "rtm": 55,
+            "tiles": 58,
+            "yolo": 54
+          },
+          "median_wh": [
+            26.0,
+            22.0
+          ],
+          "rtm_low": 73,
+          "tiles_low": 60,
+          "yolo_low": 61,
+          "yolo_raw_low": 61
+        },
+        "775": {
+          "category": "bowl",
+          "edge": 0,
+          "frames": 145,
+          "host": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "jetson": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "median_wh": [
+            26,
+            23
+          ],
+          "rtm_low": 145,
+          "tiles_low": 100,
+          "yolo_low": 102,
+          "yolo_raw_low": 102
+        }
+      },
+      "frames": 1087,
+      "host": {
+        "reasons": {
+          "below_threshold": 140,
+          "hit": 234,
+          "other_class": 55,
+          "remaining": 658
+        },
+        "rtm": {
+          "agnostic": 388,
+          "at25": 424,
+          "hit": 368,
+          "low": 671,
+          "n": 5751,
+          "n25": 9961,
+          "near": 0,
+          "nlow": 108700
+        },
+        "tiles": {
+          "agnostic": 275,
+          "at25": 238,
+          "hit": 238,
+          "low": 425,
+          "n": 3356,
+          "n25": 3356,
+          "near": 0,
+          "nlow": 19392
+        },
+        "yolo": {
+          "agnostic": 295,
+          "at25": 234,
+          "hit": 234,
+          "low": 374,
+          "n": 2082,
+          "n25": 2082,
+          "near": 0,
+          "nlow": 11096,
+          "raw_low": 397
+        },
+        "yolo_vs_rtm": {
+          "both": 231,
+          "first_only": 3,
+          "neither": 716,
+          "second_only": 137
+        },
+        "yolo_vs_tiles": {
+          "both": 167,
+          "first_only": 67,
+          "neither": 782,
+          "second_only": 71
+        }
+      },
+      "jetson": {
+        "reasons": {
+          "below_threshold": 142,
+          "hit": 233,
+          "other_class": 55,
+          "remaining": 657
+        },
+        "rtm": {
+          "agnostic": 388,
+          "at25": 423,
+          "hit": 368,
+          "low": 679,
+          "n": 5717,
+          "n25": 10025,
+          "near": 0,
+          "nlow": 108700
+        },
+        "tiles": {
+          "agnostic": 274,
+          "at25": 238,
+          "hit": 238,
+          "low": 426,
+          "n": 3342,
+          "n25": 3342,
+          "near": 0,
+          "nlow": 19317
+        },
+        "yolo": {
+          "agnostic": 294,
+          "at25": 233,
+          "hit": 233,
+          "low": 375,
+          "n": 2085,
+          "n25": 2085,
+          "near": 0,
+          "nlow": 11027,
+          "raw_low": 397
+        },
+        "yolo_vs_rtm": {
+          "both": 230,
+          "first_only": 3,
+          "neither": 716,
+          "second_only": 138
+        },
+        "yolo_vs_tiles": {
+          "both": 166,
+          "first_only": 67,
+          "neither": 782,
+          "second_only": 72
+        }
+      },
+      "phase": {
+        "pick": {
+          "frames": 509,
+          "host": {
+            "rtm": 97,
+            "tiles": 60,
+            "yolo": 82
+          },
+          "jetson": {
+            "rtm": 97,
+            "tiles": 60,
+            "yolo": 82
+          },
+          "rtm_low": 244,
+          "tiles_low": 117,
+          "yolo_low": 92,
+          "yolo_raw_low": 106
+        },
+        "place": {
+          "frames": 196,
+          "host": {
+            "rtm": 157,
+            "tiles": 130,
+            "yolo": 97
+          },
+          "jetson": {
+            "rtm": 157,
+            "tiles": 130,
+            "yolo": 96
+          },
+          "rtm_low": 181,
+          "tiles_low": 163,
+          "yolo_low": 145,
+          "yolo_raw_low": 145
+        },
+        "pour": {
+          "frames": 98,
+          "host": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "jetson": {
+            "rtm": 0,
+            "tiles": 0,
+            "yolo": 0
+          },
+          "rtm_low": 24,
+          "tiles_low": 2,
+          "yolo_low": 1,
+          "yolo_raw_low": 1
+        },
+        "push": {
+          "frames": 145,
+          "host": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "jetson": {
+            "rtm": 75,
+            "tiles": 17,
+            "yolo": 45
+          },
+          "rtm_low": 145,
+          "tiles_low": 100,
+          "yolo_low": 102,
+          "yolo_raw_low": 102
+        },
+        "slide": {
+          "frames": 16,
+          "host": {
+            "rtm": 5,
+            "tiles": 4,
+            "yolo": 4
+          },
+          "jetson": {
+            "rtm": 5,
+            "tiles": 4,
+            "yolo": 4
+          },
+          "rtm_low": 16,
+          "tiles_low": 9,
+          "yolo_low": 9,
+          "yolo_raw_low": 13
+        },
+        "transfer": {
+          "frames": 123,
+          "host": {
+            "rtm": 34,
+            "tiles": 27,
+            "yolo": 6
+          },
+          "jetson": {
+            "rtm": 34,
+            "tiles": 27,
+            "yolo": 6
+          },
+          "rtm_low": 69,
+          "tiles_low": 35,
+          "yolo_low": 26,
+          "yolo_raw_low": 30
+        }
+      },
+      "rtm_pair": {
+        "both": 368,
+        "first_only": 0,
+        "neither": 719,
+        "second_only": 0
+      },
+      "size": {
+        "short_ge16": {
+          "frames": 764,
+          "host": {
+            "rtm": 331,
+            "tiles": 208,
+            "yolo": 217
+          },
+          "jetson": {
+            "rtm": 331,
+            "tiles": 208,
+            "yolo": 216
+          },
+          "rtm_low": 524,
+          "tiles_low": 350,
+          "yolo_low": 344,
+          "yolo_raw_low": 363
+        },
+        "short_lt16": {
+          "frames": 323,
+          "host": {
+            "rtm": 37,
+            "tiles": 30,
+            "yolo": 17
+          },
+          "jetson": {
+            "rtm": 37,
+            "tiles": 30,
+            "yolo": 17
+          },
+          "rtm_low": 155,
+          "tiles_low": 76,
+          "yolo_low": 31,
+          "yolo_raw_low": 34
+        }
+      },
+      "tiles_pair": {
+        "both": 238,
+        "first_only": 0,
+        "neither": 849,
+        "second_only": 0
+      },
+      "yolo_pair": {
+        "both": 233,
+        "first_only": 1,
+        "neither": 853,
+        "second_only": 0
+      }
+    }
+  },
+  "runs": {
+    "host": {
+      "rtm": {
+        "backend": "ORT CUDA",
+        "detector": "rtm",
+        "first_frame_kernels": {
+          "CUDAExecutionProvider": 217
+        },
+        "floor": 0.05,
+        "model": "7073920079fae86c7a341eedd10be88ede80ec8832501d76b0116faed24b35b0",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "ort": "1.22.0",
+        "scalar_avutil": "libavutil-a0a0531e.so.57.28.100",
+        "sha256": "4c2b1cb3aadb613b7244fc55407914f508f70e05976ffb0cde07f9e311335be8",
+        "tf32": false,
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      },
+      "tiles": {
+        "backend": "ORT CUDA",
+        "detector": "tiles",
+        "first_frame_kernels": {
+          "CUDAExecutionProvider": 177
+        },
+        "floor": 0.05,
+        "model": "e4b6513441dd6ba0976b5ab2b9702811f5a2265342baa0aca0c082cffdea7940",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "ort": "1.22.0",
+        "scalar_avutil": "libavutil-a0a0531e.so.57.28.100",
+        "sha256": "23c28d572ab9d9c87ab0fc859f2f6a66e9f629e3eacbcdc000a8f19545d6c2d4",
+        "tf32": false,
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      },
+      "yolo": {
+        "backend": "ORT CUDA",
+        "detector": "yolo",
+        "first_frame_kernels": {
+          "CUDAExecutionProvider": 177
+        },
+        "floor": 0.05,
+        "model": "e4b6513441dd6ba0976b5ab2b9702811f5a2265342baa0aca0c082cffdea7940",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "ort": "1.22.0",
+        "scalar_avutil": "libavutil-a0a0531e.so.57.28.100",
+        "sha256": "ae76d0251b86ac3a1c28695f4df16c3302e021a48d07c3b309a00460d4e195c8",
+        "tf32": false,
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      }
+    },
+    "jetson": {
+      "rtm": {
+        "backend": "TensorRT",
+        "detector": "rtm",
+        "floor": 0.05,
+        "model": "396512e891fec6b4c750f9566181a4ba3b7d85a8c8bdb8cb991cdc2ca21b6adf",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "sha256": "135ffb9d3bd11577dddc7c2634f10ec36f8ee1e3a581586d1371284ca288c34d",
+        "trt": "10.3.0",
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      },
+      "tiles": {
+        "backend": "TensorRT",
+        "detector": "tiles",
+        "floor": 0.05,
+        "model": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "sha256": "53bacd675b81cb61baf2e94a96b274d8eaff4bed6b5c606a9ebffe306109cee5",
+        "trt": "10.3.0",
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      },
+      "yolo": {
+        "backend": "TensorRT",
+        "detector": "yolo",
+        "floor": 0.05,
+        "model": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "sha256": "38aa491a178780dee628b94ec78a4a01e0fea6a96164d1c03853b49618a4c1d9",
+        "trt": "10.3.0",
+        "watch": [
+          39,
+          41,
+          45
+        ]
+      }
+    }
+  },
+  "sources": {
+    "confirm": {
+      "boxes_sha256": "a822313630f820d4ba9dbfcefb35165bda814fdbc3402e33dfa86877e831ecae",
+      "engine": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+      "episodes": 9,
+      "frames": 1982,
+      "meta_sha256": "d538e54b61ae3d39b2a26d7b8f49e9dfa0d8c441ada412fd8d47395f65fb2416",
+      "original_b0": "2158ccf2f8e70b5bfecdac0689479530b594accbced2e58181aac8f6c1495b17",
+      "primary_frames": 1982
+    },
+    "pilot": {
+      "boxes_sha256": "36121dcf2106ae0176ad0474c8294980e2e61d608a304b6e596bf1ccf09ae455",
+      "engine": "2925e839f38ff81f186db6284e6e369c23399fdd50914b10526fd8a8c0474519",
+      "episodes": 5,
+      "frames": 1087,
+      "meta_sha256": "f1dd0284e7c06be74903c392afdfb6232d5bd370e340a1487a9bdf8126be9953",
+      "original_b0": "3fcedce53759e28aad0215bd0f64f6aec05d18f6a7f3cb836d41d8af7a781428",
+      "primary_frames": 1087
+    }
+  }
+}

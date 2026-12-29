@@ -1,5 +1,9 @@
 # Upstream & contribution ledger
 
+2026-12-29 · [J04 机器人目标框回放](projects/edgevision/docs/j04-robot-misses.md)复用冻结的 YOLOv8n、RTMDet-Ins-tiny 与 RoboInter-DROID 14 段。拆分 NumPy 框处理，新增匿名双端回放、固定切片和主机配对计分。无新权重、视频或标注入库。
+
+2026-12-29 · [J01 双端复测](projects/edgevision/docs/j01-dual.md)复用冻结的 YOLOv8n、COCO、自采与合成输入，补充 GPU 直接对照和阈值差异记录。只纳入汇总与摘要。
+
 2026-12-28 · J09 与 J12 复用相同 MiDaS、J03/J04 和 DROID 输入做同期限优先级对照，未新增权重或图像。
 
 2026-12-28 · J12 采用 isl-org/MiDaS v2.1 Small 官方 ONNX（MIT），SHA-256、出处和预处理见 projects/edgevision/docs/j12-rgbd.md。引擎和权重未入库。

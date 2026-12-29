@@ -14,3 +14,5 @@ description: J10 本地 Qwen3-VL、EdgeQwen 桥接、视觉剪枝与历史 M7 �
 - 同输入比较命中、错认、拒答、首 token、峰值、恢复和实时空窗，单列冷启动与整次请求。模型变化、提示和调度分别消融，保留回退。资源紧张时跳过，GPU 完成前不回收。
 - 历史 M7 只按需查 `docs/m7-agent.md`、`src/agent/vlm_process.cc` 或 `src/agent/agent_tools.cc`。桥接探针不计入 `tests/agent_tasks_v1.json` 的 22 项验收。
 - 旧工具链保持注册 schema 和唯一 ControlRouter。计划最多 6 步，排队初值 1，逐步与全程限时，仅幂等且可重试请求有限重试。模型文本不直接进入 shell 或控制路径，快照和权重不入 Git。
+
+纯端侧为 P0，默认关闭[端边协同 P1](../../../projects/edgevision/docs/aerial-vlm.md#edge-option)。固定同源模型、输入与解码契约，仅切换语义执行位置。单列命中、错认、拒答与 TTFT。继续保留本地模型级优化与回退。方案尚未上线，离线双端对照单独报告。

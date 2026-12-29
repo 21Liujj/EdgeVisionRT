@@ -24,3 +24,5 @@ description: J09 检测与传播调度、首现诊断、按需感知、原生前
 RGB 源可显式通过 `board(..., mono_path=..., relative_period=6)` 启用低频相对逆深度。米制 `depth` 独立返回。对比逐帧与低频时分列统一 33.33 ms 时限、更新频率和最大间隔。
 
 单目优先实验 `tools/j09_mixed.py --relative mono.engine --depth-trial` 保持周期，改变相同时限与周期内的顺序。仅在需要空间提示时选 `depth_first`。检查手与姿态的首周期代价，结果见 `docs/j12-rgbd.md`。
+
+纯端侧为 P0，默认关闭[端边协同 P1](../../../projects/edgevision/docs/aerial-vlm.md#edge-option)。固定实时视觉留在板端。仅在纯端侧验收后另测局域网语义请求的排队、过期、断网回退和重连，分列冷启动和最长空窗。方案尚未上线，离线双端对照单独报告。

@@ -1,6 +1,6 @@
 ---
 name: edgevision-inspection
-description: J04 RTMDet 实例分割、掩膜解码、桌面锚点与后处理优化。
+description: J04 机器人操作物体漏检、RTMDet 实例分割、掩膜解码、桌面锚点与后处理优化。
 ---
 
 # J04 物体实例与定位
@@ -10,3 +10,9 @@ description: J04 RTMDet 实例分割、掩膜解码、桌面锚点与后处理�
 - 运行 `python3 -B tests/test_j04_instances.py` 检查构造输入。改模型或解码后重跑 M3 200 图，分别报框 AP、掩膜 AP 和逐实例 IoU。
 - `tools/j04_optimize.py` 按 `bench`、`accuracy`、`report` 比较 `e0` 与 `gpu-pre`。历史整帧 P95 从 409.6 降至 29.5 ms，功率和 RSS 上升，保留回退。
 - 高物体质心和悬空目标不输出桌面毫米位置。无效标定保留像素及原因。相似物长遮挡仍需独立留出集。
+
+## 机器人操作目标漏检
+
+- 按[双端实验](../../../projects/edgevision/docs/j04-robot-misses.md)重放。先跑 `python3 -B tests/test_j04_robot.py`。仅向 `tools/j04_robot_probe.py` 提供匿名 MP4 和对应模型，主机保留真值，用 `tools/j04_robot_score.py` 复算。每轮使用新目录。
+- 逐帧核对解码 BGR 和各模型输入摘要。主机 Linux OpenCV 轮子可用 `--ffmpeg-scalar` 排除 CPU 路径差异。YOLO 居中填充，RTMDet 左上对齐，框解码共用 `perception/edgevision_perception/rtmdet_boxes.py` 中的 RTMDet 实现。
+- 按片段报告同类命中、候选量和新增与丢失。单个 Primary 框无法评估全图误报、遮挡身份或任务成功。不要把 J05 的杯瓶过滤条件用于评测碗。

@@ -61,9 +61,41 @@ def clearance():
                 gap=far['gap_px'][0])
 
 
+def host():
+    from statistics import median
+    import hashlib
+    rows = []
+    for key in ('base', 'goal', 'slim'):
+        run = read('j10-host/' + key)
+        report = read('j10-host/' + key + '-score')
+        digest = hashlib.sha256((PROJECT / ('evidence/2026-12-30/j10-host/' + key + '.json')).read_bytes()).hexdigest()
+        if (run['variant'] != key or report['host_run']['run_sha256'] != digest or
+                report['inputs_sha256'] != run['inputs_sha256'] or report['tasks'] != 130 or
+                report['groups'] != 28 or report['verified_jpegs'] != 77):
+            raise ValueError('mismatched scoring provenance')
+        metric = report['methods']['host']
+        if metric['positives'] != 21 or metric['negatives'] != 109:
+            raise ValueError('changed completion counts')
+        rows.append({k: metric[k] for k in ('correct', 'answered', 'tp', 'fp')})
+    cache = read('j10-host/cache')
+    base = read('j10-host/base')
+    if (cache['inputs_sha256'] != base['inputs_sha256'] or
+            any(read('j10-host/' + key)['inputs_sha256'] != base['inputs_sha256'] for key in ('slim', 'goal')) or
+            [x['cache'] for x in cache['trials']] != [False, True, True, False, False, True] or
+            any(x['predictions_sha256'] != base['predictions_sha256'] or x['hits'] != 53 * x['cache']
+                for x in cache['trials'])):
+        raise ValueError('review cache results')
+    times = [median(r['requests']['total_ms'] for r in cache['trials'] if r['cache'] == state)
+             for state in (False, True)]
+    j04 = read('j04-host-holdout')['results']['aggregate']
+    if j04['ranked']['added'] != j04['score']['added'] or j04['base']['frames'] != 2151:
+        raise ValueError('changed proposal budget or sample')
+    return dict(variants=rows, times=times, hits=[j04[k]['hits'] for k in ('base','weak10','score','ranked')])
+
+
 def build():
     # Only aggregate numbers and fixed keys. No raw images, session IDs, logs or private paths.
-    out = dict(bottles=bottles(), reopen=reopen(), clearance=clearance())
+    out = dict(bottles=bottles(), reopen=reopen(), clearance=clearance(), host=host())
     return 'const trials = ' + json.dumps(out, allow_nan=False, indent=2) + ';\n'
 
 
@@ -77,4 +109,4 @@ if __name__ == '__main__':
         dest.write_bytes(expected.encode())
     if dest.read_text(encoding='utf-8') != expected:
         cli.error('stale results.js, review the published evidence and run with --write')
-    print('J04, J06 and J14 public cards match the evidence')
+    print('J04, J06, J10, J11 and J14 public cards match the evidence')

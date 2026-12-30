@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EdgeVisionRT · 机器人端侧感知实验室</title>
+<title>EdgeVisionRT · 机器人视觉感知与端侧推理</title>
 <meta name="description" content="Jetson Orin Nano 和 STM32F407 的公开实验记录。对照 FP16、INT8 的精度与延迟，核验机器人任务进度和设备反馈。">
-<meta name="theme-color" content="#0b1014">
+<meta name="theme-color" content="#f7f9fc">
+<meta property="og:title" content="EdgeVisionRT · 机器人视觉感知与端侧推理">
+<meta property="og:description" content="回放真实机器人任务，在同一帧上切换检测精度，检查端侧推理的时延与失误。">
+<meta property="og:image" content="https://21liujj.github.io/EdgeVisionRT/media/2196-last.jpg">
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./style.css">
 <script src="./data.js" defer></script>
@@ -15,29 +18,43 @@
 <body>
 <header><div class="wrap top">
 <a class="brand" href="#overview"><img src="./mark.svg" alt="">EdgeVision<span>RT</span></a>
-<nav aria-label="章节"><a href="#overview" class="active">总览</a><a href="#deploy">部署对照</a><a href="#task">任务评测</a><a href="#device">设备时序</a><a href="#stages">进度</a></nav>
-<a class="git" href="https://github.com/21Liujj/EdgeVisionRT" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+<nav aria-label="章节"><a href="#overview" class="active">总览</a><a href="#system">系统架构</a><a href="#deploy">推理性能</a><a href="#task">任务评测</a><a href="#device">设备时序</a><a href="#stages">进度</a></nav>
+<a class="git" href="https://github.com/21Liujj/EdgeVisionRT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.13c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.97.11-.75.4-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.77 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.15v3.13c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub <span>↗</span></a>
 </div></header>
 <main>
-<section id="overview"><div class="wrap hero">
+<section id="overview">
+<div class="wrap hero">
 <div class="intro">
-<div class="tag"><i></i> JETSON ORIN NANO 8GB <b>+</b> STM32F407</div>
-<h1>机器人端侧感知<br><em>部署实验室</em></h1>
-<p>把同一段机器人操作交给两种精度的模型。看一只杯子的检测分数如何变化，再追踪任务判断和设备反馈。</p>
-<div class="actions"><a class="primary" href="#deploy">查看实测对照 <span>↓</span></a><a data-doc="milestone-2026-12-27">阶段报告 ↗</a></div>
+<div class="tag">EDGEVISIONRT &nbsp; / &nbsp; ROBOT PERCEPTION</div>
+<h1>机器人视觉感知<br><em>与端侧推理</em></h1>
+<p>在 Jetson Orin Nano 8GB 上追踪一次倾倒操作。切换推理精度，看看模型找到了哪只杯子，又漏掉了什么。</p>
+<div class="actions"><a class="primary" href="#task">查看任务评测 <span>↓</span></a><a href="#system">探索系统架构 <span>→</span></a></div>
 </div>
 <div class="viewer">
-<div class="viewhead"><span class="mono"><i></i> DROID <span id="frameid"></span></span><div class="switch" id="engines" aria-label="切换检测精度"><button aria-pressed="true">FP16</button><button aria-pressed="false">INT8 混合</button></div></div>
-<div class="frame"><img id="image" src="./media/2196-last.jpg" alt="机器人操作终帧"><div id="bbox"><strong id="label"></strong></div><span id="badge"></span></div>
-<div class="caption"><div><strong id="caseName"></strong><span id="caseNote"></span></div><div class="arrows"><button aria-label="上一例" id="prev">←</button><small id="page"></small><button aria-label="下一例" id="next">→</button></div></div>
-</div></div>
+<div class="viewhead"><span class="mono"><i></i> DROID <span id="frameid"></span></span><div class="switch" id="engines" role="group" aria-label="切换终帧检测精度"><button aria-pressed="true">FP16</button><button aria-pressed="false">INT8 混合</button></div></div>
+<div class="frame"><img id="image" src="./media/2196-last.jpg" alt="机器人操作终帧"><div id="sampleFrame" hidden></div><div id="bbox"><strong id="label"></strong></div><span id="badge"></span></div>
+<div class="scrub" role="group" aria-label="回放六张采样图，最后一张显示检测结果">
+<button id="play" aria-label="播放六帧" title="播放六帧">▶</button><div id="frames"></div>
+</div>
+<div class="caption"><div aria-live="polite"><strong id="caseName"></strong><span id="caseNote"></span></div><div class="arrows"><button aria-label="上一例" id="prev">←</button><small id="page"></small><button aria-label="下一例" id="next">→</button></div></div>
+</div>
+</div>
 <div class="wrap metrics">
-<div><span>轻量检测 · 稳态</span><b>30 <small>FPS</small></b><p>USB 单路短测 · 80 秒</p></div>
-<div><span>FP16 · GPU 计算</span><b>3.982 <small>ms</small></b><p>固定输入 · 三轮 P50 中位数</p></div>
-<div><span>机器人任务</span><b>130 <small>条</small></b><p>28 个源组 · 77 个视频</p></div>
-<div><span>实板对时配对</span><b>238 <small>/ 239</small></b><p>12 月 27 日 · 1 次运行中复位</p></div>
+<div><span>检测精度 · COCO</span><b>37.33<small>% AP</small></b><p>val2017 全量 5,000 张</p></div>
+<div><span>GPU 计算 · FP16</span><b>3.982 <small>ms</small></b><p>固定输入 · 三轮 P50 中位数</p></div>
+<div><span>按需裁剪 · 耗时减少</span><b>57.06<small>%</small></b><p>仅补推环节 · 两轮均值</p></div>
+<div><span>任务评测 · RoboReward</span><b>130 <small>条指令</small></b><p>28 个源组 · 77 个视频</p></div>
 </div>
 </section>
+<section id="system" class="wrap block">
+<div class="eyebrow">00 <b>/</b> SYSTEM ARCHITECTURE</div>
+<h2>一帧画面如何变成判断依据？</h2>
+<p class="lead">选择任一环节，查看主机、Jetson 和 STM32F407 各自的输入、处理方式和实测结果。</p>
+<div id="flow" role="group" aria-label="选择系统环节"></div>
+<article class="flowDetail" aria-live="polite">
+<div><div id="nodeMeta"></div><h3 id="nodeTitle"></h3></div>
+<div><p id="nodeInfo"></p><a id="nodeDoc">查看实验记录 ↗</a></div>
+</article></section>
 <section class="wrap block" id="deploy">
 <div class="eyebrow">01 <b>/</b> INFERENCE</div>
 <h2>公开精度基准与同板速度对照</h2>
@@ -62,7 +79,7 @@
 </div>
 </section>
 <section id="task" class="wrap block">
-<div class="eyebrow">02 <b>/</b> TASK REVIEW</div><h2>检测到杯子，任务就完成了吗？</h2>
+<div class="eyebrow">02 <b>/</b> TASK REVIEW</div><h2>看见杯子就算完成吗？</h2>
 <p class="lead">同一个视频可以对应不同指令。选一条任务，核对终帧检测、六帧证据和参考评分。5 分代表完全完成。</p>
 <div class="samples" id="examples"></div>
 <article class="review"><div><img id="strip" src="./media/2196-six.jpg" alt="按时间从左到右、从上到下排列的六帧输入"></div>
@@ -99,6 +116,31 @@
 <div class="between sources"><a data-doc="j14-clearance-audit">撤手复盘 ↗</a><a data-result="j14-jetson">板端记录 ↗</a></div>
 </article>
 </div>
+<div id="host" class="spacer"></div>
+<div class="eyebrow">02C <b>/</b> RTX 5070 · OFFLINE</div>
+<h2>更省的模型，能给出更好的判断吗？</h2>
+<p class="lead">在主机上为同一批 130 条指令重建六帧输入。比较完整权重、修改提示词和裁剪视觉网络的结果。旧板端拼图摘要不同，两组实验分开解读。</p>
+<div class="grid">
+<article>
+<div class="between"><h3>任务完成判断</h3><span class="flag">Qwen3-VL-2B</span></div>
+<div class="samples" id="hostModes" role="group" aria-label="切换主机模型实验"><button>原版</button><button>终态提示</button><button>视觉剪枝</button></div>
+<div aria-live="polite"><dl id="hostStats"></dl><p id="verdict"></p></div>
+<a data-doc="j10-host">查看实验与复现步骤 ↗</a>
+</article>
+<article>
+<div class="between"><h3>复用同图视觉特征</h3><span class="flag">离线分组</span></div>
+<div class="value" id="cacheSaving"></div>
+<div class="legend"><span>完整计算</span><span>单图缓存</span></div>
+<div id="timings"></div>
+<p class="note">每组各跑三轮，比较 130 次请求耗时之和的中位数。按图分组后每轮复用 53 次，预测全部一致。原顺序仅两次相邻重复。</p>
+<a data-result="j10-host/cache">六轮测量记录 ↗</a>
+</article>
+</div>
+<article class="host04"><div>
+<h3>同样的候选预算，排序学对了吗？</h3>
+<p>保留 10 段未参与拟合的机器人视频，以同类框 IoU ≥ 0.5 统计命中。两种三类策略各加 2,100 个候选，学习排序的命中反而更少。</p>
+<a data-doc="j04-host">查看杯、瓶、碗的分项结果 ↗</a></div>
+<div id="hostProposals" aria-label="独立留出集命中帧数，共 2151 帧"></div></article>
 </section>
 <section id="device" class="wrap block">
 <div class="eyebrow">03 <b>/</b> DUAL DISPLAY</div><h2>一份检测结果，两个显示端</h2>

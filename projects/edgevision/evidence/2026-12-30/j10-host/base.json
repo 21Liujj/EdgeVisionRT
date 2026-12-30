@@ -1,0 +1,47 @@
+{
+  "variant": "base",
+  "samples": 130,
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "model_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "inputs_sha256": "95eeff5bc2e4c2dc2879dff8e61e51a45ff1f26828d715f95c06a4090f87878f",
+  "runner_sha256": "8e9e39a37aa9f4c6ca5a8a7c6a589bcd26e8f5c3a2127fe4a8daa434ed9da8aa",
+  "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+  "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe",
+  "audit_sha256": "00782e52b0b84830e693e49e6516500da42200e059e3f92951b50bfbeef6219f",
+  "max_new_tokens": 16,
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "greedy": true,
+  "vision_parameters": 406957056,
+  "kept_channels_sha256": [],
+  "stats": {
+    "generation_ms": {
+      "p50": 85.303,
+      "p95": 89.445,
+      "max": 99.121
+    },
+    "request_ms": {
+      "p50": 90.204,
+      "p95": 94.887,
+      "max": 104.895
+    },
+    "visual_tokens": {
+      "p50": 288.0,
+      "p95": 288,
+      "max": 288
+    },
+    "output_tokens": {
+      "p50": 2.0,
+      "p95": 2,
+      "max": 2
+    }
+  },
+  "setup_s": 1.096,
+  "first_unscored_request_ms": 18100.69,
+  "peak_allocated_bytes": 4355778048,
+  "invalid": 0,
+  "abstain": 65
+}

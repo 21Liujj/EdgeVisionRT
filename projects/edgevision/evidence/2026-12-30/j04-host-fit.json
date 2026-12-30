@@ -1,0 +1,2155 @@
+{
+  "host": {
+    "aggregate": {
+      "base": {
+        "added": 0,
+        "frames": 3069,
+        "gains": 0,
+        "hits": 1126,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 217,
+        "won_vs_score": 0
+      },
+      "ranked": {
+        "added": 2954,
+        "frames": 3069,
+        "gains": 271,
+        "hits": 1397,
+        "longest_miss_frames": 232,
+        "lost_vs_score": 34,
+        "won_vs_score": 88
+      },
+      "score": {
+        "added": 2954,
+        "frames": 3069,
+        "gains": 217,
+        "hits": 1343,
+        "longest_miss_frames": 232,
+        "lost_vs_score": 0,
+        "won_vs_score": 0
+      },
+      "union10": {
+        "added": 1959,
+        "frames": 3069,
+        "gains": 162,
+        "hits": 1288,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 166,
+        "won_vs_score": 111
+      },
+      "weak10": {
+        "added": 1362,
+        "frames": 3069,
+        "gains": 141,
+        "hits": 1267,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 166,
+        "won_vs_score": 90
+      }
+    },
+    "by_episode": {
+      "1": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 104,
+            "gains": 0,
+            "hits": 9,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 47,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 104,
+            "frames": 104,
+            "gains": 33,
+            "hits": 42,
+            "longest_miss_frames": 31,
+            "lost_vs_score": 17,
+            "won_vs_score": 3
+          },
+          "score": {
+            "added": 104,
+            "frames": 104,
+            "gains": 47,
+            "hits": 56,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 28,
+            "frames": 104,
+            "gains": 0,
+            "hits": 9,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 47,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 18,
+            "frames": 104,
+            "gains": 0,
+            "hits": 9,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 47,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 75
+      },
+      "29": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 124,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 124,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 23,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 0,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 0
+      },
+      "42": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 312,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 312,
+            "frames": 312,
+            "gains": 1,
+            "hits": 303,
+            "longest_miss_frames": 7,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 249,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 173,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 312
+      },
+      "101": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 242,
+            "frames": 242,
+            "gains": 2,
+            "hits": 33,
+            "longest_miss_frames": 206,
+            "lost_vs_score": 0,
+            "won_vs_score": 2
+          },
+          "score": {
+            "added": 242,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 199,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 172,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 37
+      },
+      "110": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 278,
+            "gains": 0,
+            "hits": 176,
+            "longest_miss_frames": 88,
+            "lost_vs_score": 7,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 278,
+            "frames": 278,
+            "gains": 20,
+            "hits": 196,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 0,
+            "won_vs_score": 13
+          },
+          "score": {
+            "added": 278,
+            "frames": 278,
+            "gains": 7,
+            "hits": 183,
+            "longest_miss_frames": 85,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 278,
+            "frames": 278,
+            "gains": 0,
+            "hits": 176,
+            "longest_miss_frames": 88,
+            "lost_vs_score": 7,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 95,
+            "frames": 278,
+            "gains": 0,
+            "hits": 176,
+            "longest_miss_frames": 88,
+            "lost_vs_score": 7,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 227
+      },
+      "130": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 86,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 86,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 61,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 61,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 86
+      },
+      "240": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 269,
+            "gains": 0,
+            "hits": 19,
+            "longest_miss_frames": 145,
+            "lost_vs_score": 52,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 264,
+            "frames": 269,
+            "gains": 74,
+            "hits": 93,
+            "longest_miss_frames": 49,
+            "lost_vs_score": 7,
+            "won_vs_score": 29
+          },
+          "score": {
+            "added": 264,
+            "frames": 269,
+            "gains": 52,
+            "hits": 71,
+            "longest_miss_frames": 48,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 239,
+            "frames": 269,
+            "gains": 162,
+            "hits": 181,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 1,
+            "won_vs_score": 111
+          },
+          "weak10": {
+            "added": 156,
+            "frames": 269,
+            "gains": 141,
+            "hits": 160,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 1,
+            "won_vs_score": 90
+          }
+        },
+        "oracle_pool_hits": 163
+      },
+      "245": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 304,
+            "frames": 304,
+            "gains": 11,
+            "hits": 41,
+            "longest_miss_frames": 136,
+            "lost_vs_score": 1,
+            "won_vs_score": 7
+          },
+          "score": {
+            "added": 304,
+            "frames": 304,
+            "gains": 5,
+            "hits": 35,
+            "longest_miss_frames": 151,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 195,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 77,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 76
+      },
+      "273": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 157,
+            "frames": 157,
+            "gains": 13,
+            "hits": 13,
+            "longest_miss_frames": 142,
+            "lost_vs_score": 0,
+            "won_vs_score": 11
+          },
+          "score": {
+            "added": 157,
+            "frames": 157,
+            "gains": 2,
+            "hits": 2,
+            "longest_miss_frames": 155,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 35,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 35,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 55
+      },
+      "311": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 387,
+            "frames": 387,
+            "gains": 45,
+            "hits": 153,
+            "longest_miss_frames": 134,
+            "lost_vs_score": 0,
+            "won_vs_score": 3
+          },
+          "score": {
+            "added": 387,
+            "frames": 387,
+            "gains": 42,
+            "hits": 150,
+            "longest_miss_frames": 171,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 345,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 345,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 241
+      },
+      "391": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 154,
+            "frames": 156,
+            "gains": 23,
+            "hits": 153,
+            "longest_miss_frames": 1,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 154,
+            "frames": 156,
+            "gains": 24,
+            "hits": 154,
+            "longest_miss_frames": 1,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 50,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 29,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 155
+      },
+      "462": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 155,
+            "gains": 0,
+            "hits": 105,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 155,
+            "frames": 155,
+            "gains": 8,
+            "hits": 113,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 4,
+            "won_vs_score": 6
+          },
+          "score": {
+            "added": 155,
+            "frames": 155,
+            "gains": 6,
+            "hits": 111,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 102,
+            "frames": 155,
+            "gains": 0,
+            "hits": 105,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 102,
+            "frames": 155,
+            "gains": 0,
+            "hits": 105,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 133
+      },
+      "675": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 242,
+            "gains": 0,
+            "hits": 55,
+            "longest_miss_frames": 187,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 242,
+            "frames": 242,
+            "gains": 5,
+            "hits": 60,
+            "longest_miss_frames": 135,
+            "lost_vs_score": 0,
+            "won_vs_score": 4
+          },
+          "score": {
+            "added": 242,
+            "frames": 242,
+            "gains": 1,
+            "hits": 56,
+            "longest_miss_frames": 186,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 49,
+            "frames": 242,
+            "gains": 0,
+            "hits": 55,
+            "longest_miss_frames": 187,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 1,
+            "frames": 242,
+            "gains": 0,
+            "hits": 55,
+            "longest_miss_frames": 187,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 62
+      },
+      "775": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 30,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 145,
+            "frames": 145,
+            "gains": 37,
+            "hits": 112,
+            "longest_miss_frames": 17,
+            "lost_vs_score": 3,
+            "won_vs_score": 10
+          },
+          "score": {
+            "added": 145,
+            "frames": 145,
+            "gains": 30,
+            "hits": 105,
+            "longest_miss_frames": 17,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 106,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 30,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 98,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 30,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 143
+      }
+    },
+    "by_phase": {
+      "pick": {
+        "base": {
+          "added": 0,
+          "frames": 1575,
+          "gains": 0,
+          "hits": 513,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 125,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 1514,
+          "frames": 1575,
+          "gains": 145,
+          "hits": 658,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 21,
+          "won_vs_score": 41
+        },
+        "score": {
+          "added": 1514,
+          "frames": 1575,
+          "gains": 125,
+          "hits": 638,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 949,
+          "frames": 1575,
+          "gains": 148,
+          "hits": 661,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 81,
+          "won_vs_score": 104
+        },
+        "weak10": {
+          "added": 681,
+          "frames": 1575,
+          "gains": 127,
+          "hits": 640,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 81,
+          "won_vs_score": 83
+        }
+      },
+      "place": {
+        "base": {
+          "added": 0,
+          "frames": 549,
+          "gains": 0,
+          "hits": 371,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 15,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 525,
+          "frames": 549,
+          "gains": 28,
+          "hits": 399,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 4,
+          "won_vs_score": 17
+        },
+        "score": {
+          "added": 525,
+          "frames": 549,
+          "gains": 15,
+          "hits": 386,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 328,
+          "frames": 549,
+          "gains": 3,
+          "hits": 374,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 12,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 200,
+          "frames": 549,
+          "gains": 3,
+          "hits": 374,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 12,
+          "won_vs_score": 0
+        }
+      },
+      "pour": {
+        "base": {
+          "added": 0,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 172,
+          "frames": 172,
+          "gains": 3,
+          "hits": 3,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 3
+        },
+        "score": {
+          "added": 172,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 165,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 125,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        }
+      },
+      "push": {
+        "base": {
+          "added": 0,
+          "frames": 186,
+          "gains": 0,
+          "hits": 84,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 54,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 186,
+          "frames": 186,
+          "gains": 59,
+          "hits": 143,
+          "longest_miss_frames": 17,
+          "lost_vs_score": 6,
+          "won_vs_score": 11
+        },
+        "score": {
+          "added": 186,
+          "frames": 186,
+          "gains": 54,
+          "hits": 138,
+          "longest_miss_frames": 17,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 120,
+          "frames": 186,
+          "gains": 0,
+          "hits": 84,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 54,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 112,
+          "frames": 186,
+          "gains": 0,
+          "hits": 84,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 54,
+          "won_vs_score": 0
+        }
+      },
+      "slide": {
+        "base": {
+          "added": 0,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 15,
+          "frames": 16,
+          "gains": 10,
+          "hits": 15,
+          "longest_miss_frames": 1,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "score": {
+          "added": 15,
+          "frames": 16,
+          "gains": 10,
+          "hits": 15,
+          "longest_miss_frames": 1,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 1,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 0,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        }
+      },
+      "transfer": {
+        "base": {
+          "added": 0,
+          "frames": 571,
+          "gains": 0,
+          "hits": 153,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 13,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 542,
+          "frames": 571,
+          "gains": 26,
+          "hits": 179,
+          "longest_miss_frames": 134,
+          "lost_vs_score": 3,
+          "won_vs_score": 16
+        },
+        "score": {
+          "added": 542,
+          "frames": 571,
+          "gains": 13,
+          "hits": 166,
+          "longest_miss_frames": 149,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 396,
+          "frames": 571,
+          "gains": 11,
+          "hits": 164,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 9,
+          "won_vs_score": 7
+        },
+        "weak10": {
+          "added": 244,
+          "frames": 571,
+          "gains": 11,
+          "hits": 164,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 9,
+          "won_vs_score": 7
+        }
+      }
+    },
+    "conditional_crop": {
+      "crop_candidates": 597,
+      "crop_gains": 21,
+      "crops": 1306
+    },
+    "oracle_pool_hits": 1765
+  },
+  "jetson": {
+    "aggregate": {
+      "base": {
+        "added": 0,
+        "frames": 3069,
+        "gains": 0,
+        "hits": 1125,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 213,
+        "won_vs_score": 0
+      },
+      "ranked": {
+        "added": 2942,
+        "frames": 3069,
+        "gains": 279,
+        "hits": 1404,
+        "longest_miss_frames": 232,
+        "lost_vs_score": 30,
+        "won_vs_score": 96
+      },
+      "score": {
+        "added": 2942,
+        "frames": 3069,
+        "gains": 213,
+        "hits": 1338,
+        "longest_miss_frames": 232,
+        "lost_vs_score": 0,
+        "won_vs_score": 0
+      },
+      "union10": {
+        "added": 1958,
+        "frames": 3069,
+        "gains": 163,
+        "hits": 1288,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 162,
+        "won_vs_score": 112
+      },
+      "weak10": {
+        "added": 1360,
+        "frames": 3069,
+        "gains": 144,
+        "hits": 1269,
+        "longest_miss_frames": 233,
+        "lost_vs_score": 162,
+        "won_vs_score": 93
+      }
+    },
+    "by_episode": {
+      "1": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 104,
+            "gains": 0,
+            "hits": 8,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 104,
+            "frames": 104,
+            "gains": 36,
+            "hits": 44,
+            "longest_miss_frames": 31,
+            "lost_vs_score": 11,
+            "won_vs_score": 5
+          },
+          "score": {
+            "added": 104,
+            "frames": 104,
+            "gains": 42,
+            "hits": 50,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 30,
+            "frames": 104,
+            "gains": 0,
+            "hits": 8,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 19,
+            "frames": 104,
+            "gains": 0,
+            "hits": 8,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 42,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 75
+      },
+      "29": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 118,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 118,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 24,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 0,
+            "frames": 232,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 232,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 0
+      },
+      "42": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 312,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 312,
+            "frames": 312,
+            "gains": 1,
+            "hits": 303,
+            "longest_miss_frames": 7,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 244,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 170,
+            "frames": 312,
+            "gains": 0,
+            "hits": 302,
+            "longest_miss_frames": 9,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 312
+      },
+      "101": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 242,
+            "frames": 242,
+            "gains": 3,
+            "hits": 34,
+            "longest_miss_frames": 204,
+            "lost_vs_score": 0,
+            "won_vs_score": 3
+          },
+          "score": {
+            "added": 242,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 199,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 175,
+            "frames": 242,
+            "gains": 0,
+            "hits": 31,
+            "longest_miss_frames": 210,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 37
+      },
+      "110": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 278,
+            "gains": 0,
+            "hits": 175,
+            "longest_miss_frames": 90,
+            "lost_vs_score": 9,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 278,
+            "frames": 278,
+            "gains": 21,
+            "hits": 196,
+            "longest_miss_frames": 71,
+            "lost_vs_score": 0,
+            "won_vs_score": 12
+          },
+          "score": {
+            "added": 278,
+            "frames": 278,
+            "gains": 9,
+            "hits": 184,
+            "longest_miss_frames": 85,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 278,
+            "frames": 278,
+            "gains": 0,
+            "hits": 175,
+            "longest_miss_frames": 90,
+            "lost_vs_score": 9,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 90,
+            "frames": 278,
+            "gains": 0,
+            "hits": 175,
+            "longest_miss_frames": 90,
+            "lost_vs_score": 9,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 227
+      },
+      "130": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 86,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 86,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 61,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 61,
+            "frames": 86,
+            "gains": 0,
+            "hits": 86,
+            "longest_miss_frames": 0,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 86
+      },
+      "240": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 269,
+            "gains": 0,
+            "hits": 19,
+            "longest_miss_frames": 145,
+            "lost_vs_score": 52,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 257,
+            "frames": 269,
+            "gains": 78,
+            "hits": 97,
+            "longest_miss_frames": 49,
+            "lost_vs_score": 9,
+            "won_vs_score": 35
+          },
+          "score": {
+            "added": 257,
+            "frames": 269,
+            "gains": 52,
+            "hits": 71,
+            "longest_miss_frames": 48,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 236,
+            "frames": 269,
+            "gains": 162,
+            "hits": 181,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 1,
+            "won_vs_score": 111
+          },
+          "weak10": {
+            "added": 158,
+            "frames": 269,
+            "gains": 143,
+            "hits": 162,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 1,
+            "won_vs_score": 92
+          }
+        },
+        "oracle_pool_hits": 165
+      },
+      "245": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 304,
+            "frames": 304,
+            "gains": 12,
+            "hits": 42,
+            "longest_miss_frames": 136,
+            "lost_vs_score": 0,
+            "won_vs_score": 7
+          },
+          "score": {
+            "added": 304,
+            "frames": 304,
+            "gains": 5,
+            "hits": 35,
+            "longest_miss_frames": 151,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 200,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 86,
+            "frames": 304,
+            "gains": 0,
+            "hits": 30,
+            "longest_miss_frames": 233,
+            "lost_vs_score": 5,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 80
+      },
+      "273": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 157,
+            "frames": 157,
+            "gains": 13,
+            "hits": 13,
+            "longest_miss_frames": 142,
+            "lost_vs_score": 0,
+            "won_vs_score": 11
+          },
+          "score": {
+            "added": 157,
+            "frames": 157,
+            "gains": 2,
+            "hits": 2,
+            "longest_miss_frames": 155,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 29,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 29,
+            "frames": 157,
+            "gains": 0,
+            "hits": 0,
+            "longest_miss_frames": 157,
+            "lost_vs_score": 2,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 55
+      },
+      "311": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 40,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 387,
+            "frames": 387,
+            "gains": 44,
+            "hits": 152,
+            "longest_miss_frames": 134,
+            "lost_vs_score": 0,
+            "won_vs_score": 4
+          },
+          "score": {
+            "added": 387,
+            "frames": 387,
+            "gains": 40,
+            "hits": 148,
+            "longest_miss_frames": 171,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 345,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 40,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 345,
+            "frames": 387,
+            "gains": 0,
+            "hits": 108,
+            "longest_miss_frames": 177,
+            "lost_vs_score": 40,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 241
+      },
+      "391": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 155,
+            "frames": 156,
+            "gains": 23,
+            "hits": 153,
+            "longest_miss_frames": 1,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "score": {
+            "added": 155,
+            "frames": 156,
+            "gains": 24,
+            "hits": 154,
+            "longest_miss_frames": 1,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 47,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 27,
+            "frames": 156,
+            "gains": 0,
+            "hits": 130,
+            "longest_miss_frames": 13,
+            "lost_vs_score": 24,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 155
+      },
+      "462": {
+        "category": "cup",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 155,
+            "gains": 0,
+            "hits": 106,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 155,
+            "frames": 155,
+            "gains": 8,
+            "hits": 114,
+            "longest_miss_frames": 28,
+            "lost_vs_score": 3,
+            "won_vs_score": 5
+          },
+          "score": {
+            "added": 155,
+            "frames": 155,
+            "gains": 6,
+            "hits": 112,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 95,
+            "frames": 155,
+            "gains": 0,
+            "hits": 106,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 95,
+            "frames": 155,
+            "gains": 0,
+            "hits": 106,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 6,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 133
+      },
+      "675": {
+        "category": "bottle",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 242,
+            "gains": 0,
+            "hits": 55,
+            "longest_miss_frames": 187,
+            "lost_vs_score": 1,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 242,
+            "frames": 242,
+            "gains": 6,
+            "hits": 61,
+            "longest_miss_frames": 117,
+            "lost_vs_score": 0,
+            "won_vs_score": 5
+          },
+          "score": {
+            "added": 242,
+            "frames": 242,
+            "gains": 1,
+            "hits": 56,
+            "longest_miss_frames": 186,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 56,
+            "frames": 242,
+            "gains": 1,
+            "hits": 56,
+            "longest_miss_frames": 122,
+            "lost_vs_score": 1,
+            "won_vs_score": 1
+          },
+          "weak10": {
+            "added": 2,
+            "frames": 242,
+            "gains": 1,
+            "hits": 56,
+            "longest_miss_frames": 122,
+            "lost_vs_score": 1,
+            "won_vs_score": 1
+          }
+        },
+        "oracle_pool_hits": 64
+      },
+      "775": {
+        "category": "bowl",
+        "modes": {
+          "base": {
+            "added": 0,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 31,
+            "won_vs_score": 0
+          },
+          "ranked": {
+            "added": 145,
+            "frames": 145,
+            "gains": 35,
+            "hits": 110,
+            "longest_miss_frames": 17,
+            "lost_vs_score": 5,
+            "won_vs_score": 9
+          },
+          "score": {
+            "added": 145,
+            "frames": 145,
+            "gains": 31,
+            "hits": 106,
+            "longest_miss_frames": 17,
+            "lost_vs_score": 0,
+            "won_vs_score": 0
+          },
+          "union10": {
+            "added": 114,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 31,
+            "won_vs_score": 0
+          },
+          "weak10": {
+            "added": 103,
+            "frames": 145,
+            "gains": 0,
+            "hits": 75,
+            "longest_miss_frames": 34,
+            "lost_vs_score": 31,
+            "won_vs_score": 0
+          }
+        },
+        "oracle_pool_hits": 143
+      }
+    },
+    "by_phase": {
+      "pick": {
+        "base": {
+          "added": 0,
+          "frames": 1575,
+          "gains": 0,
+          "hits": 513,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 118,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 1510,
+          "frames": 1575,
+          "gains": 153,
+          "hits": 666,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 17,
+          "won_vs_score": 52
+        },
+        "score": {
+          "added": 1510,
+          "frames": 1575,
+          "gains": 118,
+          "hits": 631,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 942,
+          "frames": 1575,
+          "gains": 149,
+          "hits": 662,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 74,
+          "won_vs_score": 105
+        },
+        "weak10": {
+          "added": 671,
+          "frames": 1575,
+          "gains": 130,
+          "hits": 643,
+          "longest_miss_frames": 179,
+          "lost_vs_score": 74,
+          "won_vs_score": 86
+        }
+      },
+      "place": {
+        "base": {
+          "added": 0,
+          "frames": 549,
+          "gains": 0,
+          "hits": 371,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 15,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 518,
+          "frames": 549,
+          "gains": 29,
+          "hits": 400,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 3,
+          "won_vs_score": 17
+        },
+        "score": {
+          "added": 518,
+          "frames": 549,
+          "gains": 15,
+          "hits": 386,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 321,
+          "frames": 549,
+          "gains": 3,
+          "hits": 374,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 12,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 194,
+          "frames": 549,
+          "gains": 3,
+          "hits": 374,
+          "longest_miss_frames": 48,
+          "lost_vs_score": 12,
+          "won_vs_score": 0
+        }
+      },
+      "pour": {
+        "base": {
+          "added": 0,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 172,
+          "frames": 172,
+          "gains": 3,
+          "hits": 3,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 3
+        },
+        "score": {
+          "added": 172,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 165,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 123,
+          "frames": 172,
+          "gains": 0,
+          "hits": 0,
+          "longest_miss_frames": 98,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        }
+      },
+      "push": {
+        "base": {
+          "added": 0,
+          "frames": 186,
+          "gains": 0,
+          "hits": 83,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 56,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 186,
+          "frames": 186,
+          "gains": 58,
+          "hits": 141,
+          "longest_miss_frames": 17,
+          "lost_vs_score": 8,
+          "won_vs_score": 10
+        },
+        "score": {
+          "added": 186,
+          "frames": 186,
+          "gains": 56,
+          "hits": 139,
+          "longest_miss_frames": 17,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 128,
+          "frames": 186,
+          "gains": 0,
+          "hits": 83,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 56,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 117,
+          "frames": 186,
+          "gains": 0,
+          "hits": 83,
+          "longest_miss_frames": 34,
+          "lost_vs_score": 56,
+          "won_vs_score": 0
+        }
+      },
+      "slide": {
+        "base": {
+          "added": 0,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 15,
+          "frames": 16,
+          "gains": 10,
+          "hits": 15,
+          "longest_miss_frames": 1,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "score": {
+          "added": 15,
+          "frames": 16,
+          "gains": 10,
+          "hits": 15,
+          "longest_miss_frames": 1,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 1,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        },
+        "weak10": {
+          "added": 0,
+          "frames": 16,
+          "gains": 0,
+          "hits": 5,
+          "longest_miss_frames": 4,
+          "lost_vs_score": 10,
+          "won_vs_score": 0
+        }
+      },
+      "transfer": {
+        "base": {
+          "added": 0,
+          "frames": 571,
+          "gains": 0,
+          "hits": 153,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 14,
+          "won_vs_score": 0
+        },
+        "ranked": {
+          "added": 541,
+          "frames": 571,
+          "gains": 26,
+          "hits": 179,
+          "longest_miss_frames": 134,
+          "lost_vs_score": 2,
+          "won_vs_score": 14
+        },
+        "score": {
+          "added": 541,
+          "frames": 571,
+          "gains": 14,
+          "hits": 167,
+          "longest_miss_frames": 149,
+          "lost_vs_score": 0,
+          "won_vs_score": 0
+        },
+        "union10": {
+          "added": 401,
+          "frames": 571,
+          "gains": 11,
+          "hits": 164,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 10,
+          "won_vs_score": 7
+        },
+        "weak10": {
+          "added": 255,
+          "frames": 571,
+          "gains": 11,
+          "hits": 164,
+          "longest_miss_frames": 183,
+          "lost_vs_score": 10,
+          "won_vs_score": 7
+        }
+      }
+    },
+    "conditional_crop": {
+      "crop_candidates": 598,
+      "crop_gains": 19,
+      "crops": 1288
+    },
+    "oracle_pool_hits": 1773
+  },
+  "model": {
+    "detector": "7073920079fae86c7a341eedd10be88ede80ec8832501d76b0116faed24b35b0",
+    "features": [
+      "score",
+      "short_edge",
+      "abs_log_aspect",
+      "center_distance",
+      "previous_iou",
+      "other_class_iou",
+      "same_class_strong_iou"
+    ],
+    "gains": 699,
+    "l2": 10,
+    "mean": [
+      0.15497524329979107,
+      2.8823648156593054,
+      0.4733246497154108,
+      0.6182307775768573,
+      0.8577600893336277,
+      0.5062796794001815,
+      0.039069154410187774
+    ],
+    "proposals": 27144,
+    "scale": [
+      0.047559832901152205,
+      0.5345040898409832,
+      0.3109538628310591,
+      0.2855382147320494,
+      0.24981440010527498,
+      0.4054731853101189,
+      0.12661626949883933
+    ],
+    "weights": [
+      -4.329978277360291,
+      0.6085119619041613,
+      0.0984416615296797,
+      0.16814221467798918,
+      -0.8929460395177123,
+      -0.37504883221341595,
+      -0.1464588815524927,
+      -0.6467994509213674
+    ]
+  }
+}

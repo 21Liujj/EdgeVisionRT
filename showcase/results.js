@@ -85,5 +85,37 @@ const trials = {
       428
     ],
     "gap": 139.5
+  },
+  "host": {
+    "variants": [
+      {
+        "correct": 9,
+        "answered": 65,
+        "tp": 0,
+        "fp": 0
+      },
+      {
+        "correct": 12,
+        "answered": 59,
+        "tp": 2,
+        "fp": 6
+      },
+      {
+        "correct": 2,
+        "answered": 10,
+        "tp": 0,
+        "fp": 0
+      }
+    ],
+    "times": [
+      11620.684,
+      10170.394
+    ],
+    "hits": [
+      272,
+      370,
+      397,
+      344
+    ]
   }
 };

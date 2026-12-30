@@ -13,3 +13,5 @@ description: 评估 J11 机器人任务进度、完成召回、拒答和换指�
 - 最小回归用 `python3 -B tests/test_j13_compare.py` 与 `python3 -B tests/test_j13_flow_score.py`。改进后查被纠正、改错和转拒答的行，在独立轨迹上复验。
 
 [完成漏检审计](../../../projects/edgevision/docs/j11-completion-audit.md)用 `python3 -B tools/j11_completion_audit.py`。分别查同片换指令、同指令较短片和两类缺失，配对数与独立源组分列。
+
+[J11 主机评分](../../../projects/edgevision/docs/j11-host.md)使用 tools/j11_host.py score --run，核查输入、预测、审计哈希及 EOS。对照用 --control-run，区分回答率、完成漏判和误报。运行 python3 -B tests/test_j11_host.py。

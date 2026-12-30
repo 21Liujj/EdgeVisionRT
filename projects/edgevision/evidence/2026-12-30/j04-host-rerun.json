@@ -1,0 +1,15 @@
+{
+  "frames": 2151,
+  "input_differences": 0,
+  "raw_boxes_different": 2151,
+  "class_order_changed": 23,
+  "target_count_changes": 0,
+  "matched_pairs": 41008,
+  "max_score_delta": 4.470348358154297e-06,
+  "max_coordinate_delta_px": 0.0015716552734375,
+  "probe_sha256": [
+    "efa10acbf909b26deb86ebfebc67bbcb6cc11c8327dc622124a086857dfeb6d8",
+    "c1791874ea62a02dfa9241ca07a550763083f4656df259c6070bbc01900905f5"
+  ],
+  "identical_task_metrics": true
+}

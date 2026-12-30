@@ -2,7 +2,7 @@
 
 **2026-12-25 · perception-v2**　[J08 姿态与 J10 多模态](aerial-roadmap.md#route) · [内存与精度](aerial-vlm.md) · [实验卡](aerial-experiment.md)
 
-Jetson 侧仅保留两项正式跨平台对照。RK3588 的人像跟拍、重捕、构图、成片沿用其独立规划。旧普通 YOLOv8n B0 与 Jetson M3 仅作各自历史回归和 J01 通路验证。这里不更改 RK 的排期、环境或验收状态。
+2026-12-30 复核后，X01-A 是当前跨平台主对照。X01-B 仅在 RK 端有同源实现时启动。RK3588 的人像跟拍、重捕、构图、成片沿用其独立规划。旧普通 YOLOv8n B0 与 Jetson M3 仅作各自历史回归和 J01 通路验证。这里不更改 RK 的排期、环境或验收状态。
 
 ## X01-A · YOLOv8n-Pose（J03 / J08）
 
@@ -11,7 +11,9 @@ Jetson 侧仅保留两项正式跨平台对照。RK3588 的人像跟拍、重捕
 3. 复用 RK G02 的 P3b 设计供验证。各尺度分开 34 个 xy 通道和 17 个置信通道，三张检测图和六张关键点图单独解码。先比原始与还原张量，再比关键点及 OKS AP。历史小样本的等价结果和 RK 端加速不能代替 Jetson 实测。TensorRT 必须单独构建。
 4. dev64 仅开发，eval500 和独立校准清单须核对版本后再用。按尺度、遮挡、关键点类别和置信误差分桶。验证图改写、量化与混合精度时每次改一项。蒸馏或结构化剪枝须重训并单列预算。
 
-## X01-B · Qwen3-VL-2B-Instruct（J10）
+## X01-B · Qwen3-VL-2B-Instruct（条件性扩展）
+
+[EdgeCamOS 公开交接](https://github.com/21Liujj/EdgeCamOS/blob/main/docs/release/HANDOFF_S5B.md)当前聚焦稳像与遮挡重入。Jetson [J10 主机实验](j10-host.md)独立进行。
 
 - 先独立完成 Jetson J10。RK 侧已知 R13 资料中的 5070 Qwen2-VL-2B-Instruct 样例、算子试验和板端兼容检查只能作为准备记录。无同源 Qwen3 真机结果时，双板栏填待验证及缺项。
 - 冻结同一 checkpoint、processor、分词器、图像字节和尺寸、视觉 token 规则、提示模板、候选 ID、生成参数及输出上限。先做各端都能执行的单图问题集，覆盖属性、空间指代、缺失目标与歧义。

@@ -16,3 +16,5 @@ description: J10 本地 Qwen3-VL、EdgeQwen 桥接、视觉剪枝与历史 M7 �
 - 旧工具链保持注册 schema 和唯一 ControlRouter。计划最多 6 步，排队初值 1，逐步与全程限时，仅幂等且可重试请求有限重试。模型文本不直接进入 shell 或控制路径，快照和权重不入 Git。
 
 纯端侧为 P0，默认关闭[端边协同 P1](../../../projects/edgevision/docs/aerial-vlm.md#edge-option)。固定同源模型、输入与解码契约，仅切换语义执行位置。单列命中、错认、拒答与 TTFT。继续保留本地模型级优化与回退。方案尚未上线，离线双端对照单独报告。
+
+[J10 主机实验](../../../projects/edgevision/docs/j10-host.md)用 tools/j10_host.py 比较完整权重、终态提示与剪枝。tools/j10_host_cache.py 仅用于固定模型和按图分组的离线请求。测试入口 python3 -B tests/test_j10_host.py。主机复现查 [GPU 环境](../../../projects/edgevision/docs/host-5070.md)。

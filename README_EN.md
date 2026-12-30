@@ -1,105 +1,36 @@
-# EdgeVisionRT — 3-Stage Cascaded Perception on Jetson Orin Nano
+# EdgeVisionRT
 
-> Single Jetson Orin Nano Super 8GB + single USB camera: **4ms persistent detection → open-vocabulary补检 → VLM semantic confirmation**.
-> Three edge-AI projects fused into one repo, evaluated on full COCO val2017, shipped as one Docker container.
+**On-device visual perception for robots** · [Interactive demo](https://21liujj.github.io/EdgeVisionRT/) · [中文](README.md) · [Source](projects/edgevision/)
 
-[中文版](./README.md) | **English**
+A gripper tips a dish toward two cups. Which cup did the instruction specify, and is the transfer visible? EdgeVisionRT connects detection, temporal evidence and vision-language scoring to make those questions inspectable.
 
-## In One Sentence
+[![Replay six sampled frames and compare detection precision](docs/assets/edgevision-preview.jpg)](https://21liujj.github.io/EdgeVisionRT/)
 
-On a Jetson with 8GB unified memory, YOLOv8-n (4.3ms) stands guard, NanoOWL (open-vocabulary) recovers misses, and Qwen2-VL (2B) confirms semantics — three stages in series, only one model alive at a time, no VRAM blowup.
+## System
 
-## Architecture
+| Platform | Role | Evidence |
+|---|---|---|
+| Jetson Orin Nano 8 GB | USB camera, CUDA, TensorRT and local Qwen3-VL inference | [Deployment](projects/edgevision/docs/edge-deployment.md) |
+| RTX 5070 | Offline model experiments and controlled replay | [Host setup](projects/edgevision/docs/host-5070.md) |
+| STM32F407 | Independent UART timing bench | [Startup experiment](projects/edgevision/docs/j06-reopen.md) |
 
-```
-USB camera → edgevisiond (C++, persistent YOLOv8-n FP16, 4.3ms/frame)
-   │ low-conf / miss (streak>=3)
-   ▼ pending_review/<stamp>/ (crop.jpg + meta.json, atomic write)
-agent.py → nanoowl_worker (throwaway subprocess, exits when done)
-         → qwen_worker → qwen_ask (throwaway subprocess, exits when done)
-```
+The public demo runs on static records. Robot actions come from public recordings. Predictions do not drive actuators.
 
-```text
-edgevisionrt/                  ← single repo
-├── apps/edgevisiond/          C++ daemon: persistent YOLOv8-n FP16 + review trigger
-├── control_service/           Python dispatch: agent / scheduler / worker_dispatch
-│   ├── paths.py               Unified path resolution (config + env + repo fallback)
-│   └── workers/               nanoowl_worker / qwen_worker (temp subprocesses)
-├── vendors/                   Fused donor sources (code only, no engines)
-│   ├── nanoowl/               run_nanoowl.py / eval_nanoowl_coco.py / NanoSAM C++ sources
-│   └── edgeqwen/              runtime.cpp / memory_monitor / qwen_ask.cpp
-├── models/MANIFEST.md         Large TensorRT engine manifest (not in git, on-board)
-├── third_party/               nanoowl python pkg + torch2trt-0.5.0-py3.10.egg
-├── config/device_config.json  Single source of config
-├── eval/                      COCO dual-run harness (run_yolo_coco.sh / run_owl_coco.sh / compare.py)
-└── deploy/                    Dockerfile + entrypoint.sh + run_board.sh (single container)
-```
+## Selected measurements
 
-**Design principle**: code goes into the repo (`vendors/`), large engines are manifest-managed; one container, one CUDA context, serial worker subprocesses that exit when done.
+- [COCO val2017](projects/edgevision/docs/j01-coco-full.md) · Jetson FP16 YOLOv8n achieved 37.33% AP over 5,000 images. The first mixed INT8 build lost 2.59 AP points on a separate 168-image evaluation, so FP16 remains the baseline.
+- [Small objects](projects/edgevision/docs/j04-union.md) · Conditional crops preserved the same proposals across 14 clips while reducing extra passes from 3,069 to 1,288. The crop stage took 57.06% less time over two runs.
+- [Task progress](projects/edgevision/docs/j11-completion-audit.md) · The six-frame Jetson baseline recognized 0 of 21 completed tasks and reported zero false completions in 109 other tasks. Human review is still needed.
+- [Clock alignment](projects/edgevision/docs/j06-reopen.md) · Median time from HELLO to first clock association after a host serial reopen fell from 2,086 to 453 ms over three runs per configuration. The MCU stayed powered.
 
-## Measured Numbers (on-board, Jetson Orin Nano Super, MAXN_SUPER)
+## Run locally
 
-Full COCO val2017, 5000 images:
+~~~sh
+cmake -S projects/edgevision -B build/perception -DBUILD_TESTING=ON
+cmake --build build/perception --parallel 4
+ctest --test-dir build/perception --output-on-failure
+python3 -B showcase/build_results.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory showcase
+~~~
 
-| Model | AP | AP50 | APsmall | Latency/img |
-|---|---|---|---|---|
-| YOLOv8-n FP16 (persistent) | 0.216 | 0.301 | 0.070 | 4.34ms |
-| NanoOWL open-vocab (recovery) | 0.259 | 0.408 | 0.095 | ~28ms amortized |
-
-Live cup test (real cup in front of the lens): YOLO missed → OWL empty (hard case) → Qwen correctly answered "Yes, there is a cup. It is on the right side of the image."
-
-## Quick Start (on-board)
-
-```bash
-# 1. Native run
-cmake --preset board-native && cmake --build build/board
-./build/board/edgevisiond --engine models/yolov8n_fp16.engine \
-  --device /dev/video-edgevision --sock /tmp/edgevisiond.sock \
-  --sessions ./sessions --http 8080
-python3 control_service/agent.py --sock /tmp/edgevisiond.sock
-
-# 2. Docker single container (recommended)
-docker build -f deploy/Dockerfile -t edgevisionrt:board .
-bash deploy/run_board.sh   # CDI GPU + engine/session mounts, daemon+agent in one container
-
-# 3. COCO dual-run eval
-bash eval/run_yolo_coco.sh   # YOLO full set
-bash eval/run_owl_coco.sh    # NanoOWL full set (needs pycocotools)
-```
-
-## Live Monitor (M10: H.264 + RTSP)
-
-> `/snapshot.jpg` polling still works. New: **H.264 / RTSP live stream** — the same
-> annotated 480px boxed frames go straight to `rtsp://<board-ip>:8554/live`.
-> The inference thread never blocks (`appsrc max-buffers=2 drop=true`).
-
-- Pipeline: `appsrc(BGR) → videoconvert → x264enc(ultrafast/zerolatency, 800kbps) → rtph264pay`, embedded `gst-rtsp-server`, no external mediamtx needed
-- Jetson HW encode: one-flag switch `--rtsp-encoder nvv4l2h264` (`nvvideoconvert + nvv4l2h264enc`, auto-falls-back to x264 when absent)
-- Implementation: `include/edgevision/rtsp_server.h` + `src/stream/rtsp_server.cc` (`edgevision_stream` static lib, `EDGEVISION_ENABLE_RTSP` switch)
-- Hook: lazy-started in `update_snapshot` in `apps/edgevisiond/main.cc` on the first real frame size + `rtsp.push`
-- Flags: `--rtsp <port>` (default 8554, `0` disables), `--rtsp-encoder x264|nvv4l2h264`; in Docker override via `EDGEVISION_RTSP` / `EDGEVISION_RTSP_ENCODER`
-- Docker already ships the runtime libs (`gstreamer1.0-plugins-*` + `libgstrtspserver-1.0-0`); `run_board.sh` maps `-p 8554:8554`
-
-```bash
-# Native on-board: RTSP is on by default
-./build/board/edgevisiond --engine models/yolov8n_fp16.engine \
-  --device /dev/video-edgevision --sock /tmp/edgevisiond.sock \
-  --sessions ./sessions --http 8080 --rtsp 8554
-# Disable: --rtsp 0; HW encode: --rtsp-encoder nvv4l2h264
-
-# Watch (either works)
-ffplay -rtsp_transport tcp rtsp://<board-ip>:8554/live
-gst-launch-1.0 rtspsrc location=rtsp://<board-ip>:8554/live latency=0 ! rtph264depay ! avdec_h264 ! autovideosink
-```
-
-## Docs
-
-- Progress (single source of truth): `docs/progress.md`
-- Fusion report: `docs/m8_fusion_report.md`
-- Milestone analyses: `docs/m1~m7_tech_analysis.md`
-
-## Engineering Rules
-
-- `sent != accepted != completed` for every start/stop/record op.
-- No VideoCapture shortcuts, no fixed sleeps for device state, no fake inference results.
-- Mock/Replay must be explicit and never counts as on-device acceptance.
+Open [localhost:8000](http://127.0.0.1:8000/). The default tests require no camera or model. The [earlier cascade](docs/legacy-cascade-en.md) has a separate build at the repository root. See [upstream notes](UPSTREAM.md), [dataset sources](projects/edgevision/docs/j13-public.md) and [license](LICENSE.md).

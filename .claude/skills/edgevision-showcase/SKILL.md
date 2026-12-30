@@ -11,3 +11,5 @@ description: 维护 GitHub Pages 展示、公开证据转换和 J14 私有离线
 - 本机私有审阅用 `tools/j14_viewer.py`，见 [格式说明](../../../projects/edgevision/docs/j14-viewer.md)。它把整段视频嵌入 HTML，勿放入站点。离线执行 `python3 -B tests/test_j14_viewer.py`。屏幕协议转 `edgevision-display`。
 
 12 月 30 日卡片单独用根目录 `python3 -B showcase/build_results.py` 校验，添加 `--write` 从已核对的 J04、J06、J14 汇总重建 `results.js`。检查 #continuity、#clearance、#reopen 的窄屏与键盘操作。gh-pages 仅发布静态文件，包含 results.js，排除 Python 脚本。
+
+主机证据由 showcase/build_results.py 核对 J04 预算、三组评分、缓存预测和输入摘要。验证 #system、#host、六帧暂停与终帧检测切换。README 预览只取公开演示页面。

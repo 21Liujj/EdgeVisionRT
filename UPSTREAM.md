@@ -1,5 +1,7 @@
 # Upstream & contribution ledger
 
+2026-12-30 · [主机对照](projects/edgevision/docs/host-5070.md)复用 RTMDet-Ins-tiny、RoboInter-DROID、RoboReward 与 Qwen3-VL-2B-Instruct。新增候选排序与独立留出、视觉前馈层切片、同图编码复用、匿名任务评分绑定和 [站点](showcase/) 回放。早期级联说明和 [九个板端快照](archive/board-snapshot/)已归档，未修改上游权重、驱动或固件。
+
 2026-12-30 · [交付复核](projects/edgevision/docs/home-2026-12-30.md)对应 661dde0 的实板测试。仅同步脱敏结果清单，原始日志和固件构建物仍留在各自实验目录。
 
 2026-12-30 · [J01 量化回退](projects/edgevision/docs/j01-dfl.md)复用旧 M3、COCO 子集与 DROID 终帧。新增 ONNX 变换、匹配及负对照脚本、汇总、测试与 CTest 入口。模型、输入和构建日志未入库。

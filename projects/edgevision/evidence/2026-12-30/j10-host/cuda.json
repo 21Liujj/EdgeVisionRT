@@ -1,0 +1,23 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "torchvision": "0.23.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070",
+  "capability": [
+    12,
+    0
+  ],
+  "loss": [
+    6.928271293640137,
+    4.355231285095215,
+    2.7542479038238525,
+    1.7575740814208984
+  ],
+  "cuda_nms": [
+    0
+  ],
+  "ort": "1.22.0",
+  "add": [
+    "CUDAExecutionProvider"
+  ]
+}

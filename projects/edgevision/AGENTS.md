@@ -1,5 +1,7 @@
 # 机器人感知开发索引
 
+**主机入口**　[RTX 5070 隔离环境](docs/host-5070.md) · J04 独立留出与排序 `inspection` · J10 权重与同图复用 `vlm-agent` · J11 匿名清单 `datasets` 与评分 `task-eval` · 公开站点 `showcase`。主机成绩与板端分列。
+
 在 `projects/edgevision/` 工作。按任务选下表中的一个短名，读仓库根 `.agents/skills/edgevision-<短名>/SKILL.md`。例如定位 INT8 精度损失读 [quantization](../../.agents/skills/edgevision-quantization/SKILL.md)。技能中的项目路径从本目录算起。跨模块再按故障边界补读。
 
 **当前交接**　[12 月 30 日验收表](docs/home-2026-12-30.md)列出实板、模拟和未测范围。主实验用公开机器人视频，USB 相机只调设备链路。任务完成召回仍为 0/21。用户已暂停板端诊断 Agent 和策略扩展，保留实验记录，接手时不自动启动。不要把查进度理解成启动设备或继续开发。

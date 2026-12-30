@@ -22,3 +22,5 @@ description: J04 机器人操作物体漏检、RTMDet 实例分割、掩膜解�
 [候选连续性](../../../projects/edgevision/docs/j04-continuity.md)用 `python3 -B tools/j04_continuity.py --verify evidence/2026-12-30/j04-continuity.json`。分片统计强框、副候选、段长、跳变和中断。全片无目标的内中断可为零。无独立标注时不报命中率。
 
 [union10 按需裁剪](../../../projects/edgevision/docs/j04-union.md)先跑 `python3 -B tests/test_j04_union_bench.py` 及 `python3 -B tools/j04_union_bench.py --verify evidence/2026-12-30/j04-union.json`。整轮含解码与查缓存，未含全图推理。需要独立 center10 时不能省略裁剪。
+
+[J04 独立留出](../../../projects/edgevision/docs/j04-host.md)用 tools/j04_host_data.py 固定轨迹，再运行 tools/j04_host.py 拟合和复核。按相同候选预算报命中和最长漏检。运行 python3 -B tests/test_j04_host.py。

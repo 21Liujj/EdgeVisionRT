@@ -1,0 +1,81 @@
+{
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "inputs_sha256": "95eeff5bc2e4c2dc2879dff8e61e51a45ff1f26828d715f95c06a4090f87878f",
+  "images": 77,
+  "requests": 130,
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "runner_sha256": "f184adc6dd2856018f81c72d0abe70c6d4bffc9e9bddda3f2f060a80c1ce227d",
+  "inference_sha256": "8e9e39a37aa9f4c6ca5a8a7c6a589bcd26e8f5c3a2127fe4a8daa434ed9da8aa",
+  "natural_adjacent": 2,
+  "trials": [
+    {
+      "cache": false,
+      "hits": 0,
+      "requests": {
+        "total_ms": 11487.012,
+        "p50_ms": 88.233,
+        "p95_ms": 90.709
+      },
+      "peak_allocated_bytes": 4355778048,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    },
+    {
+      "cache": true,
+      "hits": 53,
+      "requests": {
+        "total_ms": 10115.209,
+        "p50_ms": 87.261,
+        "p95_ms": 90.359
+      },
+      "peak_allocated_bytes": 4363360256,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    },
+    {
+      "cache": true,
+      "hits": 53,
+      "requests": {
+        "total_ms": 10170.394,
+        "p50_ms": 87.697,
+        "p95_ms": 90.833
+      },
+      "peak_allocated_bytes": 4363360256,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    },
+    {
+      "cache": false,
+      "hits": 0,
+      "requests": {
+        "total_ms": 11706.628,
+        "p50_ms": 89.091,
+        "p95_ms": 94.63
+      },
+      "peak_allocated_bytes": 4355778048,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    },
+    {
+      "cache": false,
+      "hits": 0,
+      "requests": {
+        "total_ms": 11620.684,
+        "p50_ms": 89.161,
+        "p95_ms": 92.073
+      },
+      "peak_allocated_bytes": 4355778048,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    },
+    {
+      "cache": true,
+      "hits": 53,
+      "requests": {
+        "total_ms": 10290.397,
+        "p50_ms": 88.6,
+        "p95_ms": 92.477
+      },
+      "peak_allocated_bytes": 4363360256,
+      "predictions_sha256": "0a36f01411bad397880b069855e74583973352c3212c5ec7d01ff42b2f325afe"
+    }
+  ],
+  "identical": true
+}

@@ -173,7 +173,8 @@ if(BUILD_TESTING)
         j01_preflight j01_engine_profile j01_tensor_error j01_ptq_pairs j01_ptq_restore
         j01_dfl_control j01_dfl_replay j01_dfl_report j04_continuity j04_union_bench
         j06_holdover j06_imu_report j06_pty_faults j06_reopen j09_balance
-        j11_completion_audit j12_near j14_clearance_audit)
+        j11_completion_audit j12_near j14_clearance_audit
+        j04_host j10_host j11_host)
       add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_${name}.py")
       set_tests_properties(${name} PROPERTIES LABELS "evidence" TIMEOUT 120 SKIP_RETURN_CODE 77)

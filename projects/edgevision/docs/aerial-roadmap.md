@@ -55,6 +55,6 @@ EdgeVisionRT — Embedded Multimodal Perception for Robotic Manipulation
 
 ## 工程边界
 
-RK3588 关注人像跟拍、人物重捕、构图与成片。Jetson 关注物体、手、空间关系和任务结果。正式跨板对照只有 YOLOv8n-Pose 和 Qwen3-VL-2B-Instruct。第二项须等待 RK 端有同源实测，Jetson 的 J10 独立推进。
+RK3588 关注人像跟拍、人物重捕、构图与成片。Jetson 关注物体、手、空间关系和任务结果。当前跨板主对照为 YOLOv8n-Pose。[EdgeCamOS 公开交接](https://github.com/21Liujj/EdgeCamOS/blob/main/docs/release/HANDOFF_S5B.md)安排稳像与遮挡重入。Qwen3-VL-2B-Instruct 在 Jetson J10 独立推进，RK 同源对照只保留为条件性扩展。
 
 每次优化先写业务失败，再定位函数和算子。按 U 原版、E 等价适配、V 单项修改、R 回退保留原始数据、精度、任务收益、失败与代价。见[实验卡](aerial-experiment.md)、[数据规范](aerial-data.md)、[统计口径](aerial-metrics.md)。旧版 J11 长稳改到 J14，示教回放和实物执行分别归 J13 与 J15。历史实验按原版本解释。

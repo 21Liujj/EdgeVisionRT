@@ -1,26 +1,25 @@
-# EdgeVisionRT · 机器人端侧视觉感知
+# 机器人视觉感知工程
 
-[阶段总结与验收目标](docs/milestone-2026-12-27.md) · [复算业务结果](evidence/2026-12-27/README.md) · [端侧部署对照与 INT8 验收](docs/edge-deployment.md)
+[演示](https://21liujj.github.io/EdgeVisionRT/) · [系统架构](docs/aerial-indoor.md) · [进度与验收](docs/aerial-progress.md) · [开发索引](AGENTS.md) · [主机实验](docs/host-5070.md)
 
-[全量视频回放、千问剪枝与跳检](docs/j13-flow.md) · [公开基线与限时任务命中](docs/business-baselines.md) · [原版 28 组 DROID 轨迹与 130 条指令](docs/j13-droid28.md)
+从本目录进入 Jetson 与 F407 工程。先用冻结输入定位问题，再在目标硬件复测时延、功耗和异常恢复。
 
-**优先入口**　[光轮智能与 RoboReward 公开数据实验](docs/j13-public.md)。Jetson 使用公开机器人任务做算法实验，USB 相机用于采集、驱动和链路验证。
+| 环节 | 实现 | 复现与验证 |
+|---|---|---|
+| 采集、缓冲和推理 | [src](src/) · [include](include/) · [kernel](kernel/) | [公开基线](docs/j01-coco-full.md) · [PTQ](docs/j01-ptq.md) |
+| 物体定位和连续性 | [perception](perception/) · [J04 排序](tools/j04_host.py) | [候选与跳变](docs/j04-continuity.md) · [留出实验](docs/j04-host.md) |
+| 多模态复核 | [板端桥接](apps/vlm_bridge.cpp) · [主机版](tools/j10_host.py) | [模型对照](docs/j10-host.md) · [完成漏判](docs/j11-completion-audit.md) |
+| 输出与时序 | [ROS 2](ros2/) · [固件](firmware/) | [回放](docs/j14-replay.md) · [实板串口](docs/j06-reopen.md) |
+| 测试与交付 | [tests](tests/) · [脚本](tools/) · [公开汇总](evidence/) | [公开展示](../../showcase/) · [依赖与原始证据](docs/dependency-and-evidence.md) |
 
-[J01–J15 当前进度](docs/aerial-progress.md) · [Jetson 离线全流程](docs/j14-replay.md) · [USB-CAN 与 RS-485 台架](docs/j06-workcell.md)
+## 运行基础测试
 
-基于 Jetson Orin Nano 8GB 和单目 USB 摄像头，输出手物事件、同类物体身份和任务判断所需的视觉证据。
+在本目录执行，使用独立构建目录。GPU 和实物验收另行运行。
 
-[系统分工与 2027 投递建议](docs/roadmap-2027.md) · [蓝瓶实拍回放](docs/j05-real-replay.md) · [F407 联调](docs/aerial-robot-comms.md) · [CAN 离线提案](docs/j06-can.md)
+~~~sh
+cmake -S . -B ../../build/perception -DBUILD_TESTING=ON
+cmake --build ../../build/perception --parallel 4
+ctest --test-dir ../../build/perception --output-on-failure
+~~~
 
-- 换电脑或开新 Codex 窗口，从 [接管提示词](docs/prompts/HANDOFF.md) 开始。
-- 周末用 Jetson 和 STM32F407，按 [J02 和 J06-C0/C1 任务单](docs/prompts/Weekend_2026-12-26_27_J02-calibration-and-F407.md) 进行。
-- 进度和实验边界见 [台账](docs/aerial-progress.md) 和 [J01–J15 路线](docs/aerial-roadmap.md)。
-- 从仓库根目录构建和运行功能测试。
-
-```bash
-cmake -S projects/edgevision -B build/perception -DBUILD_TESTING=ON
-cmake --build build/perception --parallel
-ctest --test-dir build/perception --output-on-failure
-```
-
-板端完整推理需要已核对的上游 TensorRT 构建和对应模型。相机、推理依赖与历史证据入口见 [工作树、推理库与实验数据](docs/dependency-and-evidence.md)。个人代码只在此目录开发。
+[换机接管](docs/prompts/HANDOFF.md) · [阶段路线](docs/aerial-roadmap.md) · [实板交接](docs/home-2026-12-30.md) · [根目录历史服务](../../docs/legacy-cascade.md)

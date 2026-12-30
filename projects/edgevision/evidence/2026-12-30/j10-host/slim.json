@@ -1,0 +1,72 @@
+{
+  "variant": "slim",
+  "samples": 130,
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "model_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "inputs_sha256": "95eeff5bc2e4c2dc2879dff8e61e51a45ff1f26828d715f95c06a4090f87878f",
+  "runner_sha256": "8e9e39a37aa9f4c6ca5a8a7c6a589bcd26e8f5c3a2127fe4a8daa434ed9da8aa",
+  "system_sha256": "c47dd17c973c37e22434b6c9feb340d25c891ed5ef60a7fdd78dc1679de562c9",
+  "predictions_sha256": "59842ce0043dd94b4c905a09201500d66425a85f51e096c2e56e0bc18d682819",
+  "audit_sha256": "008a3bba520c92ad2e82bd17187c008a16884d05f0e2990af9fa863be1215ccf",
+  "max_new_tokens": 16,
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "greedy": true,
+  "vision_parameters": 400662528,
+  "kept_channels_sha256": [
+    "8119e0a963d67515edf7b908cd05c0b853f47f3327b06e860c0417f5c46136c6",
+    "7c895529443022ea5064e7f570014289ee0fcb74a53064f63ea9b8b480ab9ce3",
+    "96e2ae9ffe860dff691f21190f3b604bf3168d5efc896365fea9c3265ccff6b2",
+    "60ce5f18a9ef435afb125165a54b95e596c5b9cce854c9761c5a520227c03f92",
+    "e2c4d1a365192d5559c6c0dd5efca59aa12649c054e8c37a0bdf5fd3f99f8412",
+    "da3bdfed51688a74b5ff1d348a7a80f57d99115ed369587b1a0e538ce671832f",
+    "84c18c8113ede2ae9cbac36b458579f3cf7f742fe5e920bfe6310a7c29b9a115",
+    "86f87381c0fd47c0866bb7e9e8996ba71080091faeb60f45f71c26c2c217aad1",
+    "b9b1371c898a6af1f906a97d63f34a8b3a9136e86f2e826c28a60384c9d7b72c",
+    "41fc9eaaa624554c62009af375fa024ebbcbd091fd72cecc484e62fd98dcd5a2",
+    "2131d277bde5d9ab235f9c5942458d882eee6cbfbc6a5f9a90d1d9538bf697ad",
+    "0751b56b56d861fd2e2df2e973dd926eaf967a80cf9a0b9c58e88f182650e15d",
+    "b79da82dc4f5a0d29b28a6280aecc284202be7c99f87c04bb3f07647f5c84c25",
+    "c1e6f189331a18821e0f98da082097e1ae4fa8b0ba7bb283e98b6b733fc1d020",
+    "df91ddf437c4305080cfc042c3e1a6c63e72b81e866f8ad3b3abcd2637e43632",
+    "45f2431dcd7c6d652dd4b215749bd4fb47b3b680e391977b696cb99631e91e93",
+    "b6fa6e47e65c62486b25e487427eeb187b00cc0417dc87d5f3e3321d4dff4808",
+    "b7dba5a64d3e1fc551f9f137c50e5806b73ad6def1caf0fb317e062206ba4003",
+    "cbdaf38563436910aca79a16818479b5772b8f080a4938c0fa38ec21f164f2cf",
+    "79e838721cec42a3d9809ec47ff37e68f2a9453ff3fb9e2cb5aee487554ff268",
+    "b2ed3000edffa78e551995a6a795c886b5acd76803b7a677904d2bd1a0dbdf25",
+    "d9d54d633602f331c12a251469d1b61e788d0b69b6b87f40b40d09922c244fac",
+    "186a5d5fb91ce446cfdd9bcbea3750ea5d95914c7b0b3c113eb26b4a408766af",
+    "f37e0241697db6818221a04af3045f5ba673da29a25e71fafc37415d3ebae30d"
+  ],
+  "stats": {
+    "generation_ms": {
+      "p50": 83.207,
+      "p95": 85.823,
+      "max": 86.985
+    },
+    "request_ms": {
+      "p50": 87.867,
+      "p95": 90.56,
+      "max": 93.18
+    },
+    "visual_tokens": {
+      "p50": 288.0,
+      "p95": 288,
+      "max": 288
+    },
+    "output_tokens": {
+      "p50": 2.0,
+      "p95": 2,
+      "max": 2
+    }
+  },
+  "setup_s": 1.508,
+  "first_unscored_request_ms": 2162.896,
+  "peak_allocated_bytes": 4354565632,
+  "invalid": 0,
+  "abstain": 120
+}

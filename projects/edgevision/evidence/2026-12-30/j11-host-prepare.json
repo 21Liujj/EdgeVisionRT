@@ -1,0 +1,21 @@
+{
+  "source_sha256": "862c53c9aa15f953e473ba1acd1bc5cd0a6b7a55ccb38ed4fb5c07fa2a6ad983",
+  "verified_jpegs": 77,
+  "images": 77,
+  "episodes_sha256": "5b1c600340ecfe75f04ca8432fd43f25bae2f8a13a81277b0d26077d685064e7",
+  "inputs_sha256": "95eeff5bc2e4c2dc2879dff8e61e51a45ff1f26828d715f95c06a4090f87878f",
+  "archived_inputs_sha256": "732a003d131e3fd39530237c311e5da4c47f78b9d6e54fa412978d93e664da78",
+  "archived_source_sha256": "fa263cb06f75bf82591394c53b835eee7cd926a508fe21a05feaf53bc829423c",
+  "matches_archived_inputs": false,
+  "matches_archived_source": false,
+  "tasks": 130,
+  "groups": 28,
+  "positive_rows": 21,
+  "tail_gap_rows": 17,
+  "catalog_sha256": "95f9f2d9e8290a7707f9ef839e86b607e5f2445e4bc9eb34e9b2d6f7223cc9be",
+  "metadata_sha256": "73710f1ad522050b46e0b7f6e0ca35d6e7c0c61221b20f3f239b2dee878fdaec",
+  "revision": "469b9af76e8539e8d2ac553b081307738fd92ca5",
+  "video_bytes": 27696911,
+  "av": "19.1.0",
+  "pillow": "13.0.0"
+}

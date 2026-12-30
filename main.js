@@ -13,13 +13,13 @@ const captions = [
   '这张图里有多个相似的容器。此处对照瓶子分数的变化，任务核验还需定位指定配色的杯子和台面边缘。']
 ];
 const steps = [
- ['J01','轻量检测','同板实测','已完成全量 COCO、168 张留出图的量化对照与单图 CUDA Graph 实验。机器人逐帧检测待验。'],
+ ['J01','轻量检测','同板实测','已完成全量 COCO、168 张留出图的量化对照与单图 CUDA Graph 实验。另有独立的机器人视频回放。'],
  ['J02','相机几何','原位验证','原位 4 点最大误差 3.16 mm。相机移动后需重建桌面映射。'],
  ['J03 – J05','手物感知与事件','离线验证','手腕候选、关键点、掩膜、目标关联与撤手事件已联调。遮挡后身份仍会变化。'],
  ['J06','STM32 与总线','实板 + 模拟','USB 串口实测，CAN 与 Modbus RTU 通过虚拟台架。实物总线、以太网和屏幕仍待联调。'],
  ['J07','SDK 与 ROS 2','离线验证','C++ 消费 480 帧，MCAP 读回 497 条。新版消息的在线发布和慢订阅待验。'],
  ['J08 – J09','跨平台与并发','部分验证','多模型干扰、帧龄、整板能耗和热稳态需要统一负载复测。'],
- ['J10 – J11','语义与任务判断','板端回放','390 次模型请求。六帧对进度有帮助，仍未正确识别 21 个完全完成的任务。'],
+ ['J10 – J11','语义与任务判断','双端独立回放','Jetson 六帧基线漏掉 21 个完成任务。另在 RTX 5070 评估提示、视觉剪枝和特征缓存。'],
  ['J12','深度与位姿','待验证','尚未验证 RGB-D 配准或六自由度位姿。'],
  ['J13','公开机器人数据','已接入','光轮智能双视角动作与状态检查，RoboReward 的 DROID 子集进度评分。'],
  ['J14','交付与回归','部分验证','CPU 缓存回放 38,400 帧，不能代替相机与 GPU 的在线长稳。'],
@@ -30,7 +30,65 @@ let scenario=0, engine=0, profile=0;
 const press = (selector,index)=>all(selector+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
 const pair = (selector,fn)=>all(selector+' button').forEach((b,i)=>b.onclick=()=>fn(i));
 const grade = v=>v==='UNKNOWN'?'拒答':v+' / 5';
+const pipeline=[
+ ['01','视频输入','USB  /  DROID','Jetson · UVC · V4L2','分开验证采集与算法','USB 相机检查缓冲归还、丢帧和帧龄。固定的公开机器人视频用于复现漏检与任务评分，让每个模型看到同一段操作。','j13-public','M3 6h13v12H3z M16 10l5-3v10l-5-3z'],
+ ['02','物体感知','TensorRT','Jetson · RTMDet-Ins','按需补算小物体','先跑全图，再决定是否补算中央裁剪。14 段视频上保留原策略的逐帧候选，补推从 3,069 次减到 1,288 次。候选一致仍可能漏掉目标。','j04-union','M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6 M8 8h8v8H8z'],
+ ['03','语义复核','Qwen3-VL','Jetson · EdgeQwen','根据指令判断任务进度','在 130 条任务上，板端六帧方案没能认出 21 个完成样本中的任何一个。将同一视频换指令，再将同一指令换成较短片段，分别检查模型对目标和进度的区分能力。','j11-completion-audit','M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 13h6'],
+ ['04','结果交付','C++  /  ROS 2','SDK · MCAP · 离线回放','保留证据不足的结果','同一段 480 帧回放中，原来的手消失，新编号的手离开画面。系统无法证明两次观测来自同一只手，因此保留 UNKNOWN。','j14-clearance-audit','M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5'],
+ ['05','设备对时','STM32F407','独立台架 · UART','重开串口后何时恢复对时？','在实板上只改变启动时前两次对时的请求间隔。逐轮查看从 HELLO 到首次时钟关联的时间、应答延迟和串口发送开销。','j06-reopen','M2 12h5l3-8 4 16 3-8h5']
+];
+$('#flow').innerHTML=pipeline.map(([n,label,tech,,,,,path])=>
+ '<button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><span>'+n+'</span><strong>'+label+'</strong><small>'+tech+'</small></button>').join('');
+function describe(i){
+ const [,,,meta,title,body,doc]=pipeline[i];
+ press('#flow',i);
+ $('#nodeMeta').textContent=meta;
+ $('#nodeTitle').textContent=title;
+ $('#nodeInfo').textContent=body;
+ $('#nodeDoc').href=root+doc+'.md';
+}
+pair('#flow',describe);
+describe(1);
+
+let timer, position=5;
+const play=$('#play');
+$('#frames').innerHTML=Array.from({length:6},(_,i)=>
+ '<button aria-label="采样帧 '+(i+1)+'" style="background-position:'+((i%3)*50)+'% '+(i<3?0:100)+'%"></button>').join('');
+function stop(){
+ clearTimeout(timer);
+ timer=null;
+ play.textContent='▶';
+ play.title='播放六帧';
+ play.setAttribute('aria-label',play.title);
+}
+function drawFrame(i){
+ position=i;
+ const last=i===5, item=evidence.cases[scenario], pred=item.engines[engine];
+ press('#frames',i);
+ $('#image').style.visibility=last?'visible':'hidden';
+ $('#sampleFrame').hidden=last;
+ $('#sampleFrame').style.backgroundPosition=(i%3)*50+'% '+(i<3?0:100)+'%';
+ $('#bbox').hidden=!last;
+ $('#badge').textContent=last?'FRAME '+item.frames+' / '+item.frames:'SAMPLE 0'+(i+1)+' / 06';
+ $('#caseNote').textContent=last?(pred.lcd?'实线为最高分框，超过 0.25 阈值':'虚线为候选，未通过 0.25 阈值'):'六帧回放 · 切换精度查看终帧检测';
+}
+pair('#frames',i=>{stop();drawFrame(i)});
+function tick(){
+ drawFrame((position+1)%6);
+ if(position===5){stop();return}
+ timer=setTimeout(tick,820);
+}
+play.onclick=()=>{
+ if(timer){stop();return}
+ play.textContent='Ⅱ';
+ play.title='暂停回放';
+ play.setAttribute('aria-label',play.title);
+ tick();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+
 function showCase(i){
+ stop();
  scenario=(i+captions.length)%captions.length;
  const item=evidence.cases[scenario], title=captions[scenario];
  const pred=item.engines[engine], valid=Boolean(pred.lcd);
@@ -40,8 +98,8 @@ function showCase(i){
  $('#page').textContent='0'+(1+scenario)+' / 03';
  $('#frameid').textContent='/ '+item.row;
  $('#caseName').textContent=title[0]+' · '+(item.target==='cup'?'杯子':'瓶子');
- $('#caseNote').textContent=valid?'实线为最高分框，超过 0.25 阈值':'虚线为候选，未通过 0.25 阈值';
- $('#badge').textContent='FRAME '+item.frames+' / '+item.frames;
+ $('.viewer').style.setProperty('--film','url("./media/'+item.row+'-six.jpg")');
+ drawFrame(5);
  const [x,y,w,h]=pred.box;
  for(const box of [$('#bbox'),$('#mirror')]){
   box.classList.toggle('dim',!valid);
@@ -150,3 +208,23 @@ function active(){
  links.forEach(a=>a.classList.toggle('active',a===focus))
 }
 window.addEventListener('scroll', active, {passive:true});active();
+
+function showHost(i){
+ const r=trials.host.variants[i];
+ const commentary=[
+  '完整权重也会犹豫。65 条指令得到评分，其余均为明确拒答，没有格式错误。',
+  '提示模型核对最终状态后识别出两个完成任务，同时错报六次，仍需人工复核。',
+  '将 24 层视觉前馈网络的宽度从 4,096 缩到 3,968 后，模型在 120 条指令上拒答。保留完整权重。'
+ ];
+ press('#hostModes',i);
+ $('#hostStats').innerHTML=[['有效回答',r.answered,130],['等级正确',r.correct,130],['识别完成',r.tp,21],['误报完成',r.fp,109]]
+   .map(([k,v,n])=>'<div><dt>'+k+'</dt><dd>'+v+'<small> / '+n+'</small></dd></div>').join('');
+ $('#verdict').textContent=commentary[i];
+}
+pair('#hostModes',showHost);
+showHost(0);
+const [beforeMs,afterMs]=trials.host.times;
+$('#cacheSaving').textContent='−'+(100*(beforeMs-afterMs)/beforeMs).toFixed(2)+'%';
+$('#timings').innerHTML=chart('每轮请求耗时之和',beforeMs/1000,afterMs/1000,' s',3);
+$('#hostProposals').innerHTML=trials.host.hits.map((v,i)=>
+ '<div><span>'+['仅强框','小瓶弱框','三类最高分','三类学习排序'][i]+'</span><div><i style="width:'+(v/Math.max(...trials.host.hits)*100)+'%"></i></div><b>'+v+' 帧</b></div>').join('');
